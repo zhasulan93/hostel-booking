@@ -1,1 +1,226 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qamqor Home — Қазақстандағы жылжымайтын мүлік</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f7fa; color: #1a1a2e; }
 
+    /* Header */
+    .header {
+      background: #fff; padding: 16px 20px; display: flex; justify-content: space-between;
+      align-items: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 22px; font-weight: 700; color: #1e3a5f; }
+    .logo span { color: #e67e22; }
+    .header-btn {
+      background: #e67e22; color: #fff; border: none; padding: 10px 18px;
+      border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8a 100%);
+      padding: 50px 20px 40px; text-align: center; color: #fff;
+    }
+    .hero h1 { font-size: 28px; margin-bottom: 10px; }
+    .hero p { font-size: 15px; opacity: 0.85; margin-bottom: 24px; }
+
+    /* Search Box */
+    .search-box {
+      background: #fff; border-radius: 14px; padding: 16px; max-width: 480px;
+      margin: 0 auto; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+    .search-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .search-row select, .search-row input {
+      flex: 1; padding: 12px 10px; border: 1px solid #dce1e8; border-radius: 8px;
+      font-size: 14px; background: #f9fafb;
+    }
+    .search-row select:focus, .search-row input:focus { outline: none; border-color: #e67e22; }
+
+    .deal-buttons { display: flex; gap: 10px; margin-bottom: 14px; }
+    .deal-btn {
+      flex: 1; padding: 12px; border-radius: 8px; border: 2px solid #dce1e8;
+      background: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .deal-btn.active { background: #e67e22; color: #fff; border-color: #e67e22; }
+
+    .search-btn {
+      width: 100%; padding: 14px; background: #e67e22; color: #fff;
+      border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Filters */
+    .filters {
+      max-width: 480px; margin: 16px auto 0; display: flex; gap: 8px; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-chip {
+      background: rgba(255,255,255,0.15); color: #fff; padding: 8px 14px;
+      border-radius: 20px; font-size: 13px; border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* Section */
+    .section { padding: 30px 16px; max-width: 900px; margin: 0 auto; }
+    .section-title { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #1e3a5f; }
+
+    /* Property Cards */
+    .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07); transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card-img {
+      height: 160px; background: #dce1e8; display: flex; align-items: center;
+      justify-content: center; color: #8899aa; font-size: 13px;
+    }
+    .card-body { padding: 14px; }
+    .card-price { font-size: 18px; font-weight: 700; color: #e67e22; margin-bottom: 6px; }
+    .card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .card-meta { font-size: 13px; color: #6b7a8f; margin-bottom: 8px; }
+    .card-phone { font-size: 13px; color: #1e3a5f; font-weight: 600; }
+
+    /* Footer */
+    .footer {
+      background: #1e3a5f; color: #fff; text-align: center; padding: 24px 16px;
+      font-size: 13px; opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">Qamqor <span>Home</span></div>
+    <button class="header-btn">+ Жарнама беру</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Қамқор Үй</h1>
+    <p>Қазақстан бойынша үй, пәтер, жер және коммерциялық нысандар</p>
+
+    <div class="search-box">
+      <div class="deal-buttons">
+        <button class="deal-btn active" onclick="setDeal(this, 'sat')">Сату</button>
+        <button class="deal-btn" onclick="setDeal(this, 'jal')">Жалға беру</button>
+      </div>
+      <div class="search-row">
+        <select id="city">
+          <option value="">Қала таңдаңыз</option>
+          <option>Алматы</option>
+          <option>Астана</option>
+          <option>Шымкент</option>
+          <option>Қарағанды</option>
+          <option>Ақтөбе</option>
+          <option>Тараз</option>
+          <option>Павлодар</option>
+          <option>Өскемен</option>
+        </select>
+        <select id="rooms">
+          <option value="">Бөлме саны</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4+</option>
+        </select>
+      </div>
+      <div class="search-row">
+        <input type="number" id="priceMin" placeholder="Баға (мин ₸)">
+        <input type="number" id="priceMax" placeholder="Баға (макс ₸)">
+      </div>
+      <button class="search-btn" onclick="searchProperties()">Үй іздеу</button>
+    </div>
+
+    <div class="filters">
+      <span class="filter-chip">Пәтер</span>
+      <span class="filter-chip">Үй</span>
+      <span class="filter-chip">Жер учаскесі</span>
+      <span class="filter-chip">Коммерциялық</span>
+    </div>
+  </section>
+
+  <!-- Listings -->
+  <section class="section">
+    <h2 class="section-title">Соңғы хабарландырулар</h2>
+    <div class="cards" id="propertyList">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-img">📷 Фото</div>
+        <div class="card-body">
+          <div class="card-price">18 500 000 ₸</div>
+          <div class="card-title">2 бөлмелі пәтер, Алматы</div>
+          <div class="card-meta">Алмалы ауданы · 65 м² · 5-қабат</div>
+          <div class="card-phone">📞 +7 701 123 45 67</div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-img">📷 Фото</div>
+        <div class="card-body">
+          <div class="card-price">150 000 ₸/ай</div>
+          <div class="card-title">1 бөлмелі пәтер, Астана</div>
+          <div class="card-meta">Есіл ауданы · 38 м² · 3-қабат</div>
+          <div class="card-phone">📞 +7 702 987 65 43</div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-img">📷 Фото</div>
+        <div class="card-body">
+          <div class="card-price">35 000 000 ₸</div>
+          <div class="card-title">Жеке үй, Шымкент</div>
+          <div class="card-meta">Абай ауданы · 120 м² · 4 бөлме</div>
+          <div class="card-phone">📞 +7 705 555 11 22</div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="card-img">📷 Фото</div>
+        <div class="card-body">
+          <div class="card-price">8 000 000 ₸</div>
+          <div class="card-title">Жер учаскесі, Қарағанды</div>
+          <div class="card-meta">6 сотық · Коммуникация бар</div>
+          <div class="card-phone">📞 +7 707 333 44 55</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Qamqor Home © 2026 · Қазақстан жылжымайтын мүлік платформасы
+  </footer>
+
+  <script>
+    let currentDeal = 'sat';
+
+    function setDeal(btn, deal) {
+      document.querySelectorAll('.deal-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentDeal = deal;
+    }
+
+    function searchProperties() {
+      const city = document.getElementById('city').value;
+      const rooms = document.getElementById('rooms').value;
+      const min = document.getElementById('priceMin').value;
+      const max = document.getElementById('priceMax').value;
+
+      let msg = 'Іздеу сүзгісі:\n';
+      msg += 'Мәміле: ' + (currentDeal === 'sat' ? 'Сату' : 'Жалға беру') + '\n';
+      msg += 'Қала: ' + (city || 'Барлығы') + '\n';
+      msg += 'Бөлме: ' + (rooms || 'Барлығы') + '\n';
+      msg += 'Баға: ' + (min || '0') + ' — ' + (max || 'Шексіз') + ' ₸';
+      alert(msg);
+      // Кейін бұл жерге Supabase-тен нақты іздеу қосамыз
+    }
+  </script>
+</body>
+</html>
