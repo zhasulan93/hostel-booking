@@ -189,6 +189,26 @@
   <div class="results-list" id="resultsList"></div>
 </div>
 
+<!-- FAVORITES VIEW -->
+<div class="results-view" id="favView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeFav()">←</button>
+    <div class="results-title">Таңдаулылар</div>
+  </div>
+  <div class="results-count" id="favCount">0 хабарландыру</div>
+  <div class="results-list" id="favList"></div>
+</div>
+
+<!-- CABINET VIEW -->
+<div class="results-view" id="cabinetView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeCabinet()">←</button>
+    <div class="results-title">Менің кабинетім</div>
+  </div>
+  <div class="results-count" id="cabinetCount">0 хабарландыру</div>
+  <div class="results-list" id="cabinetList"></div>
+</div>
+
 <!-- FILTER MODAL -->
 <div class="modal" id="filterModal">
   <div class="modal-header">
@@ -301,11 +321,11 @@
 </div>
 
 <nav class="bottom-nav">
-  <div class="nav-item active" onclick="closeAllViews()">
+  <div class="nav-item active" id="navHome" onclick="closeAllViews()">
     <span class="nav-icon">🏠</span>
     <span>Басты бет</span>
   </div>
-  <div class="nav-item" onclick="alert('Таңдаулылар кейін қосылады 🤍')">
+  <div class="nav-item" id="navFav" onclick="openFav()">
     <span class="nav-icon">🤍</span>
     <span>Таңдаулы</span>
   </div>
@@ -316,7 +336,7 @@
     <span class="nav-icon">💬</span>
     <span>Хабарлама</span>
   </div>
-  <div class="nav-item" onclick="alert('Кабинет кейін қосылады 👤')">
+  <div class="nav-item" id="navCabinet" onclick="openCabinet()">
     <span class="nav-icon">👤</span>
     <span>Кабинет</span>
   </div>
@@ -324,12 +344,12 @@
 
 <script>
   const DEFAULT_PROPERTIES = [
-    {id:1, title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", areaNum:65, rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату", fav:false},
-    {id:2, title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", areaNum:38, rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға", fav:false},
-    {id:3, title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", areaNum:120, rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату", fav:false},
-    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false},
-    {id:5, title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", areaNum:82, rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату", fav:false},
-    {id:6, title:"Коммерциялық ғимарат", type:"Коммерциялық ғимарат", deal:"jal", city:"Алматы", area:"210 м²", areaNum:210, rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға", fav:false}
+    {id:1, title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", areaNum:65, rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату", fav:false, mine:false},
+    {id:2, title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", areaNum:38, rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға", fav:false, mine:false},
+    {id:3, title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", areaNum:120, rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату", fav:false, mine:false},
+    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false, mine:false},
+    {id:5, title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", areaNum:82, rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату", fav:false, mine:false},
+    {id:6, title:"Коммерциялық ғимарат", type:"Коммерциялық ғимарат", deal:"jal", city:"Алматы", area:"210 м²", areaNum:210, rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға", fav:false, mine:false}
   ];
 
   let properties = [];
@@ -356,15 +376,8 @@
     return type === "Үй" ? "🏡" : type === "Жер учаскесі" ? "🌍" : type === "Коммерциялық ғимарат" ? "🏢" : "🏠";
   }
 
-  /* ===== БАСТЫ БЕТ КАРТОЧКАЛАРЫ ===== */
-  function renderHomeCards(){
-    const box = document.getElementById("propertyList");
-    if(!box) return;
-    if(!properties.length){
-      box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔</div>';
-      return;
-    }
-    box.innerHTML = properties.slice(0,4).map(p => `
+  function cardHTML(p, showDelete){
+    return `
       <div class="card">
         <div class="card-img">${iconFor(p.type)}
           <span class="badge">${p.badge}</span>
@@ -375,29 +388,47 @@
           <div class="card-title">${p.title}, ${p.city}</div>
           <div class="card-meta">${p.area || "—"} ${p.rooms ? "· " + p.rooms + " бөлме" : ""}</div>
           <div class="card-phone">📞 ${p.phone}</div>
+          ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" onclick="deleteAd(${p.id})">Өшіру</button>` : ""}
         </div>
       </div>
-    `).join("");
+    `;
+  }
+
+  function renderHomeCards(){
+    const box = document.getElementById("propertyList");
+    if(!box) return;
+    if(!properties.length){
+      box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔</div>';
+      return;
+    }
+    box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
 
   function toggleFav(id, btn){
     const p = properties.find(x => x.id === id);
-    if(p){ p.fav = !p.fav; saveProperties(); btn.textContent = p.fav ? "❤️" : "🤍"; }
+    if(p){
+      p.fav = !p.fav;
+      saveProperties();
+      btn.textContent = p.fav ? "❤️" : "🤍";
+      renderFav();
+    }
   }
 
-  /* ===== МОДАЛЬДАР ===== */
-  function openModal(id){
-    document.getElementById(id).classList.add("open");
-    document.body.style.overflow = "hidden";
+  function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
+  function closeModal(id){ document.getElementById(id).classList.remove("open"); document.body.style.overflow=""; }
+
+  function setActiveNav(id){
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    if(id) document.getElementById(id).classList.add("active");
   }
-  function closeModal(id){
-    document.getElementById(id).classList.remove("open");
-    document.body.style.overflow = "";
-  }
+
   function closeAllViews(){
     document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
     document.getElementById("resultsView").classList.remove("open");
+    document.getElementById("favView").classList.remove("open");
+    document.getElementById("cabinetView").classList.remove("open");
     document.body.style.overflow = "";
+    setActiveNav("navHome");
   }
 
   /* ===== САТУ / ЖАЛҒА ТІЗІМІ ===== */
@@ -429,7 +460,7 @@
     openModal("dealModal");
   }
 
-  /* ===== НӘТИЖЕЛЕР БЕТІ ===== */
+  /* ===== НӘТИЖЕЛЕР ===== */
   function openResults(type){
     currentType = type;
     document.getElementById("resultsTitle").textContent = type;
@@ -468,20 +499,7 @@
       box.innerHTML = '<div class="empty-state">Ештеңе табылмады 😔<br>Сүзгіні өзгертіп көріңіз.</div>';
       return;
     }
-    box.innerHTML = list.map(p => `
-      <div class="card">
-        <div class="card-img">${iconFor(p.type)}
-          <span class="badge">${p.badge}</span>
-          <button class="fav" onclick="toggleFav(${p.id}, this)">${p.fav ? "❤️" : "🤍"}</button>
-        </div>
-        <div class="card-body">
-          <div class="card-price">${formatPrice(p.price, p.deal)}</div>
-          <div class="card-title">${p.title}, ${p.city}</div>
-          <div class="card-meta">${p.area || "—"} ${p.rooms ? "· " + p.rooms + " бөлме" : ""}</div>
-          <div class="card-phone">📞 ${p.phone}</div>
-        </div>
-      </div>
-    `).join("");
+    box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
   /* ===== СҮЗГІ ===== */
@@ -520,13 +538,60 @@
     renderResults();
   }
 
-  // Бөлме чиптері
   document.querySelectorAll("#fRooms .filter-chip").forEach(chip => {
     chip.addEventListener("click", () => {
       document.querySelectorAll("#fRooms .filter-chip").forEach(c => c.classList.remove("active"));
       chip.classList.add("active");
     });
   });
+
+  /* ===== ТАҢДАУЛЫ ===== */
+  function openFav(){
+    closeAllViews();
+    document.getElementById("favView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setActiveNav("navFav");
+    renderFav();
+  }
+  function closeFav(){ document.getElementById("favView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
+  function renderFav(){
+    const list = properties.filter(p => p.fav);
+    document.getElementById("favCount").textContent = list.length + " хабарландыру";
+    const box = document.getElementById("favList");
+    if(!list.length){
+      box.innerHTML = '<div class="empty-state">Таңдаулы әзірге бос 🤍<br>Жүрекшені басып, үйлерді сақтаңыз.</div>';
+      return;
+    }
+    box.innerHTML = list.map(p => cardHTML(p, false)).join("");
+  }
+
+  /* ===== КАБИНЕТ ===== */
+  function openCabinet(){
+    closeAllViews();
+    document.getElementById("cabinetView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setActiveNav("navCabinet");
+    renderCabinet();
+  }
+  function closeCabinet(){ document.getElementById("cabinetView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
+  function renderCabinet(){
+    const list = properties.filter(p => p.mine);
+    document.getElementById("cabinetCount").textContent = list.length + " хабарландыру";
+    const box = document.getElementById("cabinetList");
+    if(!list.length){
+      box.innerHTML = '<div class="empty-state">Сіз әзірге хабарландыру қоспадыңыз 👤<br>+ Жарнама батырмасын басыңыз.</div>';
+      return;
+    }
+    box.innerHTML = list.map(p => cardHTML(p, true)).join("");
+  }
+
+  function deleteAd(id){
+    if(!confirm("Бұл хабарландыруды өшіргіңіз келе ме?")) return;
+    properties = properties.filter(p => p.id !== id);
+    saveProperties();
+    renderCabinet();
+    renderHomeCards();
+  }
 
   /* ===== ЖАРНАМА ФОРМАСЫ ===== */
   function openAdForm(){ openModal("adModal"); }
@@ -549,7 +614,7 @@
       title: (rooms ? rooms + " бөлмелі " : "") + type,
       type, deal, city, address, area: areaRaw, areaNum, rooms, price, desc, phone,
       badge: deal === "sat" ? "Сату" : "Жалға",
-      fav: false
+      fav: false, mine: true
     };
 
     properties.unshift(newProp);
@@ -557,7 +622,7 @@
     renderHomeCards();
     closeModal("adModal");
     document.getElementById("adForm").reset();
-    alert("✅ Хабарландыру сәтті қосылды!");
+    alert("✅ Хабарландыру сәтті қосылды! Оны «Кабинет» бөлімінен көре аласыз.");
   }
 
   /* ===== ІСКЕ ҚОСУ ===== */
