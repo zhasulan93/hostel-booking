@@ -6,9 +6,8 @@
 <title>Qamqor Home — Қазақстандағы жылжымайтын мүлік</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#16213e;line-height:1.5;padding-bottom:70px;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#16213e;line-height:1.5;padding-bottom:76px;}
 
-  /* HEADER */
   .header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #eef1f7;}
   .logo{font-size:20px;font-weight:800;color:#16213e;letter-spacing:-.5px;}
   .logo span{color:#f39c12;}
@@ -17,10 +16,8 @@
   .add-btn{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(243,156,18,.35);}
   .add-btn:active{transform:scale(.96);}
 
-  /* MAIN */
   .main{padding:14px 16px;max-width:960px;margin:0 auto;}
 
-  /* CATEGORY GRID */
   .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
   .cat-card{background:#fff;border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;transition:transform .2s;min-height:88px;}
   .cat-card:active{transform:scale(.97);}
@@ -28,25 +25,21 @@
   .cat-text{font-size:15px;font-weight:700;color:#16213e;}
   .cat-icon{font-size:30px;}
 
-  /* QUICK ACTIONS */
   .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
   .quick-item{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;transition:transform .2s;}
   .quick-item:active{transform:scale(.96);}
   .quick-icon{font-size:24px;margin-bottom:6px;display:block;}
   .quick-label{font-size:11px;color:#5a6b85;font-weight:600;}
 
-  /* BANNER */
   .banner{background:linear-gradient(135deg,#ffd54f,#ffb300);border-radius:16px;padding:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 18px rgba(255,179,0,.3);}
   .banner-text h3{font-size:15px;font-weight:800;color:#16213e;margin-bottom:6px;}
   .banner-text p{font-size:11.5px;color:#5a6b85;margin-bottom:10px;}
   .banner-btn{background:#16213e;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;}
   .banner-icon{font-size:40px;}
 
-  /* SECTION */
   .section-title{font-size:17px;font-weight:800;margin-bottom:12px;color:#16213e;}
   .section-title::before{content:"";display:inline-block;width:4px;height:16px;background:linear-gradient(#f39c12,#e67e22);border-radius:2px;margin-right:8px;vertical-align:middle;}
 
-  /* CARDS */
   .cards{display:grid;grid-template-columns:1fr;gap:14px;}
   @media(min-width:640px){.cards{grid-template-columns:1fr 1fr;}}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(22,33,62,.08);transition:transform .2s;position:relative;}
@@ -60,14 +53,12 @@
   .card-meta{font-size:12px;color:#6b7a8f;margin-bottom:8px;}
   .card-phone{font-size:12.5px;color:#16213e;font-weight:700;display:flex;align-items:center;gap:5px;padding-top:8px;border-top:1px dashed #e3e8f0;}
 
-  /* BOTTOM NAV */
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 0 10px;box-shadow:0 -4px 20px rgba(22,33,62,.08);z-index:100;border-top:1px solid #eef1f7;}
   .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8496b0;cursor:pointer;font-weight:600;flex:1;}
   .nav-item.active{color:#f39c12;}
   .nav-icon{font-size:20px;}
   .nav-add{background:linear-gradient(135deg,#f39c12,#e67e22);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:300;margin-top:-18px;box-shadow:0 6px 16px rgba(243,156,18,.45);}
 
-  /* MODAL */
   .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:200;overflow-y:auto;display:none;flex-direction:column;}
   .modal.open{display:flex;}
   .modal-header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f7;position:sticky;top:0;z-index:10;}
@@ -75,7 +66,6 @@
   .modal-close{background:#eef1f7;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#5a6b85;}
   .modal-body{padding:16px;max-width:640px;margin:0 auto;width:100%;}
 
-  /* SUB CATEGORIES */
   .sub-list{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(22,33,62,.06);margin-bottom:16px;}
   .sub-item{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f7;cursor:pointer;transition:background .2s;}
   .sub-item:last-child{border-bottom:none;}
@@ -83,7 +73,6 @@
   .sub-item-name{font-size:15px;font-weight:600;color:#16213e;}
   .sub-item-count{font-size:13px;color:#8496b0;font-weight:500;}
 
-  /* FORM */
   .form-group{margin-bottom:14px;}
   .form-label{font-size:12.5px;font-weight:700;color:#5a6b85;margin-bottom:6px;display:block;}
   .form-input,.form-select,.form-textarea{width:100%;padding:13px 14px;border:1.5px solid #e3e8f0;border-radius:10px;font-size:14px;background:#fff;color:#16213e;font-family:inherit;}
@@ -94,20 +83,18 @@
   .submit-btn{width:100%;padding:15px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(243,156,18,.4);margin-top:8px;}
   .submit-btn:active{transform:scale(.98);}
 
-  /* RESULTS VIEW (ішкі бет) */
-  .results-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:150;overflow-y:auto;display:none;padding-bottom:70px;}
+  .results-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:150;overflow-y:auto;display:none;padding-bottom:76px;}
   .results-view.open{display:block;}
   .results-header{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eef1f7;position:sticky;top:0;z-index:10;}
   .back-btn{background:#eef1f7;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#5a6b85;}
   .results-title{font-size:17px;font-weight:800;flex:1;}
-  .results-tabs{display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #eef1f7;position:sticky;top:58px;z-index:9;}
+  .results-tabs{display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #eef1f7;}
   .results-tab{flex:1;padding:10px;border-radius:10px;border:none;background:#eef1f7;font-weight:700;font-size:13px;color:#5a6b85;cursor:pointer;}
   .results-tab.active{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;}
   .results-count{padding:10px 16px;font-size:12px;color:#6b7a8f;font-weight:600;}
   .results-list{padding:0 16px 16px;display:grid;grid-template-columns:1fr;gap:14px;max-width:960px;margin:0 auto;}
   @media(min-width:640px){.results-list{grid-template-columns:1fr 1fr;}}
 
-  /* FILTER MODAL */
   .filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
   .filter-chip{padding:10px 16px;border-radius:10px;border:1.5px solid #e3e8f0;background:#fff;font-size:13px;font-weight:600;color:#5a6b85;cursor:pointer;}
   .filter-chip.active{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border-color:transparent;}
@@ -118,7 +105,6 @@
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="header">
   <div class="logo">Qamqor <span>Home</span></div>
   <div class="header-right">
@@ -127,10 +113,7 @@
   </div>
 </header>
 
-<!-- MAIN -->
 <main class="main">
-
-  <!-- CATEGORY GRID -->
   <div class="cat-grid">
     <div class="cat-card" onclick="openDeal('sat')">
       <div class="cat-text">Сату</div>
@@ -146,37 +129,34 @@
     </div>
   </div>
 
-  <!-- QUICK ACTIONS -->
   <div class="quick-actions">
-    <div class="quick-item" onclick="alert('Жаңалықтар бөлімі 4-қадамда қосылады 📰')">
+    <div class="quick-item" onclick="alert('Жаңалықтар бөлімі кейін қосылады 📰')">
       <span class="quick-icon">📰</span>
       <span class="quick-label">Жаңалықтар</span>
     </div>
-    <div class="quick-item" onclick="alert('Бағалау бөлімі 4-қадамда қосылады 📊')">
+    <div class="quick-item" onclick="alert('Бағалау бөлімі кейін қосылады 📊')">
       <span class="quick-icon">📊</span>
       <span class="quick-label">Бағалау</span>
     </div>
-    <div class="quick-item" onclick="alert('Агенттер бөлімі 4-қадамда қосылады 👥')">
+    <div class="quick-item" onclick="alert('Агенттер бөлімі кейін қосылады 👥')">
       <span class="quick-icon">👥</span>
       <span class="quick-label">Агенттер</span>
     </div>
-    <div class="quick-item" onclick="alert('Гид бөлімі 4-қадамда қосылады 💡')">
+    <div class="quick-item" onclick="alert('Гид бөлімі кейін қосылады 💡')">
       <span class="quick-icon">💡</span>
       <span class="quick-label">Гид</span>
     </div>
   </div>
 
-  <!-- BANNER -->
   <div class="banner">
     <div class="banner-text">
       <h3>Пәтерді тәулікке брондау</h3>
       <p>Онлайн брондау — ыңғайлы және жылдам</p>
-      <button class="banner-btn" onclick="alert('Брондау бөлімі 4-қадамда қосылады 📅')">Күндерді таңдау</button>
+      <button class="banner-btn" onclick="alert('Брондау бөлімі кейін қосылады 📅')">Күндерді таңдау</button>
     </div>
     <div class="banner-icon">📅</div>
   </div>
 
-  <!-- HOT OFFERS -->
   <h2 class="section-title">Ыстық ұсыныстар</h2>
   <div class="cards" id="propertyList"></div>
 
@@ -203,7 +183,7 @@
   </div>
   <div class="results-tabs">
     <button class="results-tab active">Тізім</button>
-    <button class="results-tab" onclick="alert('Карта 4-қадамда қосылады 🗺️')">Карта</button>
+    <button class="results-tab" onclick="alert('Карта кейін қосылады 🗺️')">Карта</button>
   </div>
   <div class="results-count" id="resultsCount">0 хабарландыру</div>
   <div class="results-list" id="resultsList"></div>
@@ -320,42 +300,50 @@
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <div class="nav-item active" onclick="closeAllViews()">
     <span class="nav-icon">🏠</span>
     <span>Басты бет</span>
   </div>
-  <div class="nav-item" onclick="alert('Таңдаулылар 5-қадамда қосылады 🤍')">
+  <div class="nav-item" onclick="alert('Таңдаулылар кейін қосылады 🤍')">
     <span class="nav-icon">🤍</span>
     <span>Таңдаулы</span>
   </div>
   <div class="nav-item" onclick="openAdForm()">
     <div class="nav-add">+</div>
   </div>
-  <div class="nav-item" onclick="alert('Хабарламалар 5-қадамда қосылады 💬')">
+  <div class="nav-item" onclick="alert('Хабарламалар кейін қосылады 💬')">
     <span class="nav-icon">💬</span>
     <span>Хабарлама</span>
   </div>
-  <div class="nav-item" onclick="alert('Кабинет 5-қадамда қосылады 👤')">
+  <div class="nav-item" onclick="alert('Кабинет кейін қосылады 👤')">
     <span class="nav-icon">👤</span>
     <span>Кабинет</span>
   </div>
 </nav>
 
 <script>
-  /* ====== ДЕРЕКТЕР ====== */
   const DEFAULT_PROPERTIES = [
     {id:1, title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", areaNum:65, rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату", fav:false},
     {id:2, title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", areaNum:38, rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға", fav:false},
     {id:3, title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", areaNum:120, rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату", fav:false},
-    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false}
+    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false},
+    {id:5, title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", areaNum:82, rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату", fav:false},
+    {id:6, title:"Коммерциялық ғимарат", type:"Коммерциялық ғимарат", deal:"jal", city:"Алматы", area:"210 м²", areaNum:210, rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға", fav:false}
   ];
 
-  let properties = JSON.parse(localStorage.getItem("qamqor_properties") || "null") || DEFAULT_PROPERTIES;
-  function saveProperties(){ localStorage.setItem("qamqor_properties", JSON.stringify(properties)); }
+  let properties = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem("qamqor_properties"));
+    properties = Array.isArray(saved) && saved.length ? saved : DEFAULT_PROPERTIES;
+  } catch(e) {
+    properties = DEFAULT_PROPERTIES;
+  }
 
-  /* ====== АҒЫМДЫҒЫ КҮЙ ====== */
+  function saveProperties(){
+    try { localStorage.setItem("qamqor_properties", JSON.stringify(properties)); } catch(e){}
+  }
+
   let currentDeal = "sat";
   let currentType = "";
   let filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
@@ -368,16 +356,18 @@
     return type === "Үй" ? "🏡" : type === "Жер учаскесі" ? "🌍" : type === "Коммерциялық ғимарат" ? "🏢" : "🏠";
   }
 
-  /* ====== БАСТЫ БЕТТЕГІ КАРТОЧКАЛАР ====== */
+  /* ===== БАСТЫ БЕТ КАРТОЧКАЛАРЫ ===== */
   function renderHomeCards(){
     const box = document.getElementById("propertyList");
+    if(!box) return;
     if(!properties.length){
       box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔</div>';
       return;
     }
     box.innerHTML = properties.slice(0,4).map(p => `
       <div class="card">
-        <div class="card-img">${iconFor(p.type)}<span class="badge">${p.badge}</span>
+        <div class="card-img">${iconFor(p.type)}
+          <span class="badge">${p.badge}</span>
           <button class="fav" onclick="toggleFav(${p.id}, this)">${p.fav ? "❤️" : "🤍"}</button>
         </div>
         <div class="card-body">
@@ -395,16 +385,22 @@
     if(p){ p.fav = !p.fav; saveProperties(); btn.textContent = p.fav ? "❤️" : "🤍"; }
   }
 
-  /* ====== МОДАЛЬДАР ====== */
-  function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
-  function closeModal(id){ document.getElementById(id).classList.remove("open"); document.body.style.overflow=""; }
+  /* ===== МОДАЛЬДАР ===== */
+  function openModal(id){
+    document.getElementById(id).classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(id){
+    document.getElementById(id).classList.remove("open");
+    document.body.style.overflow = "";
+  }
   function closeAllViews(){
-    document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+    document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
     document.getElementById("resultsView").classList.remove("open");
-    document.body.style.overflow="";
+    document.body.style.overflow = "";
   }
 
-  /* ====== САТУ / ЖАЛҒА ТІЗІМІ ====== */
+  /* ===== САТУ / ЖАЛҒА ТІЗІМІ ===== */
   function openDeal(deal){
     const list = document.getElementById("dealList");
     const title = document.getElementById("dealTitle");
@@ -433,18 +429,19 @@
     openModal("dealModal");
   }
 
-  /* ====== НӘТИЖЕЛЕР БЕТІ ====== */
+  /* ===== НӘТИЖЕЛЕР БЕТІ ===== */
   function openResults(type){
     currentType = type;
     document.getElementById("resultsTitle").textContent = type;
     closeModal("dealModal");
     document.getElementById("resultsView").classList.add("open");
+    document.body.style.overflow = "hidden";
     renderResults();
   }
 
   function closeResults(){
     document.getElementById("resultsView").classList.remove("open");
-    document.body.style.overflow="";
+    document.body.style.overflow = "";
   }
 
   function getFiltered(){
@@ -473,3 +470,98 @@
     }
     box.innerHTML = list.map(p => `
       <div class="card">
+        <div class="card-img">${iconFor(p.type)}
+          <span class="badge">${p.badge}</span>
+          <button class="fav" onclick="toggleFav(${p.id}, this)">${p.fav ? "❤️" : "🤍"}</button>
+        </div>
+        <div class="card-body">
+          <div class="card-price">${formatPrice(p.price, p.deal)}</div>
+          <div class="card-title">${p.title}, ${p.city}</div>
+          <div class="card-meta">${p.area || "—"} ${p.rooms ? "· " + p.rooms + " бөлме" : ""}</div>
+          <div class="card-phone">📞 ${p.phone}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  /* ===== СҮЗГІ ===== */
+  function openFilter(){
+    document.getElementById("fCity").value = filter.city;
+    document.getElementById("fMin").value = filter.min || "";
+    document.getElementById("fMax").value = filter.max === Infinity ? "" : filter.max;
+    document.getElementById("fArea").value = filter.areaMin || "";
+    document.querySelectorAll("#fRooms .filter-chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.rooms === filter.rooms);
+    });
+    openModal("filterModal");
+  }
+
+  function applyFilter(){
+    filter.city = document.getElementById("fCity").value;
+    const activeRoom = document.querySelector("#fRooms .filter-chip.active");
+    filter.rooms = activeRoom ? activeRoom.dataset.rooms : "";
+    filter.min = parseInt(document.getElementById("fMin").value) || 0;
+    const maxVal = parseInt(document.getElementById("fMax").value);
+    filter.max = maxVal ? maxVal : Infinity;
+    filter.areaMin = parseInt(document.getElementById("fArea").value) || 0;
+    closeModal("filterModal");
+    renderResults();
+  }
+
+  function resetFilter(){
+    filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
+    document.getElementById("fCity").value = "";
+    document.getElementById("fMin").value = "";
+    document.getElementById("fMax").value = "";
+    document.getElementById("fArea").value = "";
+    document.querySelectorAll("#fRooms .filter-chip").forEach(c => c.classList.remove("active"));
+    document.querySelector('#fRooms .filter-chip[data-rooms=""]').classList.add("active");
+    closeModal("filterModal");
+    renderResults();
+  }
+
+  // Бөлме чиптері
+  document.querySelectorAll("#fRooms .filter-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#fRooms .filter-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+    });
+  });
+
+  /* ===== ЖАРНАМА ФОРМАСЫ ===== */
+  function openAdForm(){ openModal("adModal"); }
+
+  function submitAd(e){
+    e.preventDefault();
+    const deal = document.getElementById("adDeal").value;
+    const type = document.getElementById("adType").value;
+    const city = document.getElementById("adCity").value;
+    const address = document.getElementById("adAddress").value;
+    const price = parseInt(document.getElementById("adPrice").value) || 0;
+    const rooms = parseInt(document.getElementById("adRooms").value) || 0;
+    const areaRaw = document.getElementById("adArea").value || "—";
+    const areaNum = parseInt(areaRaw.replace(/\D/g, "")) || 0;
+    const desc = document.getElementById("adDesc").value;
+    const phone = document.getElementById("adPhone").value;
+
+    const newProp = {
+      id: Date.now(),
+      title: (rooms ? rooms + " бөлмелі " : "") + type,
+      type, deal, city, address, area: areaRaw, areaNum, rooms, price, desc, phone,
+      badge: deal === "sat" ? "Сату" : "Жалға",
+      fav: false
+    };
+
+    properties.unshift(newProp);
+    saveProperties();
+    renderHomeCards();
+    closeModal("adModal");
+    document.getElementById("adForm").reset();
+    alert("✅ Хабарландыру сәтті қосылды!");
+  }
+
+  /* ===== ІСКЕ ҚОСУ ===== */
+  renderHomeCards();
+</script>
+</body>
+</html>
