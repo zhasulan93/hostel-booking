@@ -52,12 +52,17 @@
   .card-title{font-size:14px;font-weight:700;margin-bottom:3px;color:#16213e;}
   .card-meta{font-size:12px;color:#6b7a8f;margin-bottom:8px;}
   .card-phone{font-size:12.5px;color:#16213e;font-weight:700;display:flex;align-items:center;gap:5px;padding-top:8px;border-top:1px dashed #e3e8f0;}
+  .card-btn-row{display:flex;gap:8px;margin-top:10px;}
+  .card-btn{flex:1;padding:9px;border-radius:8px;border:none;font-weight:700;font-size:12px;cursor:pointer;}
+  .card-btn.call{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;}
+  .card-btn.chat{background:#eef1f7;color:#16213e;}
 
   .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 0 10px;box-shadow:0 -4px 20px rgba(22,33,62,.08);z-index:100;border-top:1px solid #eef1f7;}
-  .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8496b0;cursor:pointer;font-weight:600;flex:1;}
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8496b0;cursor:pointer;font-weight:600;flex:1;position:relative;}
   .nav-item.active{color:#f39c12;}
   .nav-icon{font-size:20px;}
   .nav-add{background:linear-gradient(135deg,#f39c12,#e67e22);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:300;margin-top:-18px;box-shadow:0 6px 16px rgba(243,156,18,.45);}
+  .nav-badge{position:absolute;top:-2px;right:30%;background:#e74c3c;color:#fff;font-size:9px;font-weight:800;padding:2px 5px;border-radius:10px;min-width:16px;}
 
   .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:200;overflow-y:auto;display:none;flex-direction:column;}
   .modal.open{display:flex;}
@@ -124,13 +129,11 @@
   .article-body p{font-size:14.5px;color:#3a4a63;margin-bottom:12px;line-height:1.7;}
   .article-body .article-icon{font-size:48px;text-align:center;margin-bottom:12px;}
 
-  /* VALUATION RESULT */
   .valuation-result{background:linear-gradient(135deg,#16213e,#2c5f8a);border-radius:16px;padding:24px;color:#fff;text-align:center;margin-top:16px;box-shadow:0 8px 24px rgba(22,33,62,.25);}
   .valuation-result h2{font-size:14px;opacity:.8;margin-bottom:8px;font-weight:600;}
   .valuation-price{font-size:28px;font-weight:800;color:#ffd54f;margin-bottom:6px;}
   .valuation-range{font-size:13px;opacity:.85;}
 
-  /* AGENTS */
   .agent-card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(22,33,62,.06);margin-bottom:14px;}
   .agent-top{display:flex;gap:14px;align-items:center;margin-bottom:12px;}
   .agent-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -141,6 +144,26 @@
   .agent-stat b{display:block;font-size:15px;color:#e67e22;font-weight:800;}
   .agent-stat span{font-size:10.5px;color:#6b7a8f;}
   .agent-phone{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:14px;cursor:pointer;}
+
+  /* MESSAGES */
+  .chat-item{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;display:flex;gap:12px;align-items:center;}
+  .chat-item:active{transform:scale(.98);}
+  .chat-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .chat-info{flex:1;min-width:0;}
+  .chat-name{font-size:14.5px;font-weight:700;margin-bottom:2px;color:#16213e;}
+  .chat-preview{font-size:12.5px;color:#8496b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .chat-time{font-size:11px;color:#8496b0;flex-shrink:0;}
+
+  .chat-messages{padding:16px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:8px;}
+  .msg-bubble{max-width:80%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;}
+  .msg-me{align-self:flex-end;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border-bottom-right-radius:4px;}
+  .msg-other{align-self:flex-start;background:#fff;color:#16213e;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(22,33,62,.06);}
+  .msg-time{font-size:10px;opacity:.7;margin-top:4px;display:block;}
+
+  .chat-input-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px 12px;display:flex;gap:8px;border-top:1px solid #eef1f7;z-index:5;}
+  .chat-input{flex:1;padding:12px 14px;border:1.5px solid #e3e8f0;border-radius:24px;font-size:14px;font-family:inherit;}
+  .chat-input:focus{outline:none;border-color:#f39c12;}
+  .chat-send{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -161,18 +184,10 @@
   </div>
 
   <div class="quick-actions">
-    <div class="quick-item" onclick="openNews()">
-      <span class="quick-icon">📰</span><span class="quick-label">Жаңалықтар</span>
-    </div>
-    <div class="quick-item" onclick="openValuation()">
-      <span class="quick-icon">📊</span><span class="quick-label">Бағалау</span>
-    </div>
-    <div class="quick-item" onclick="openAgents()">
-      <span class="quick-icon">👥</span><span class="quick-label">Агенттер</span>
-    </div>
-    <div class="quick-item" onclick="openGuide()">
-      <span class="quick-icon">💡</span><span class="quick-label">Гид</span>
-    </div>
+    <div class="quick-item" onclick="openNews()"><span class="quick-icon">📰</span><span class="quick-label">Жаңалықтар</span></div>
+    <div class="quick-item" onclick="openValuation()"><span class="quick-icon">📊</span><span class="quick-label">Бағалау</span></div>
+    <div class="quick-item" onclick="openAgents()"><span class="quick-icon">👥</span><span class="quick-label">Агенттер</span></div>
+    <div class="quick-item" onclick="openGuide()"><span class="quick-icon">💡</span><span class="quick-label">Гид</span></div>
   </div>
 
   <div class="banner">
@@ -220,88 +235,49 @@
 
 <!-- CABINET -->
 <div class="results-view" id="cabinetView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeCabinet()">←</button>
-    <div class="results-title">Кабинет</div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeCabinet()">←</button><div class="results-title">Кабинет</div></div>
   <div id="cabinetContent" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <!-- NEWS VIEW -->
 <div class="results-view" id="newsView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeNews()">←</button>
-    <div class="results-title">Жаңалықтар</div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeNews()">←</button><div class="results-title">Жаңалықтар</div></div>
   <div id="newsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <!-- ARTICLE VIEW -->
 <div class="results-view" id="articleView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeArticle()">←</button>
-    <div class="results-title" id="articleTitle">Мақала</div>
-  </div>
-  <div style="padding:16px;max-width:640px;margin:0 auto;">
-    <div class="article-body" id="articleContent"></div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeArticle()">←</button><div class="results-title" id="articleTitle">Мақала</div></div>
+  <div style="padding:16px;max-width:640px;margin:0 auto;"><div class="article-body" id="articleContent"></div></div>
 </div>
 
 <!-- GUIDE VIEW -->
 <div class="results-view" id="guideView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeGuide()">←</button>
-    <div class="results-title">Гид</div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeGuide()">←</button><div class="results-title">Гид</div></div>
   <div id="guideList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <!-- VALUATION VIEW -->
 <div class="results-view" id="valuationView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeValuation()">←</button>
-    <div class="results-title">Пәтерді бағалау</div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeValuation()">←</button><div class="results-title">Пәтерді бағалау</div></div>
   <div style="padding:16px;max-width:640px;margin:0 auto;">
-    <div class="form-group">
-      <label class="form-label">Қала *</label>
+    <div class="form-group"><label class="form-label">Қала *</label>
       <select class="form-select" id="vCity">
-        <option value="Алматы">Алматы</option>
-        <option value="Астана">Астана</option>
-        <option value="Шымкент">Шымкент</option>
-        <option value="Қарағанды">Қарағанды</option>
-        <option value="Ақтөбе">Ақтөбе</option>
-        <option value="Тараз">Тараз</option>
+        <option value="Алматы">Алматы</option><option value="Астана">Астана</option><option value="Шымкент">Шымкент</option>
+        <option value="Қарағанды">Қарағанды</option><option value="Ақтөбе">Ақтөбе</option><option value="Тараз">Тараз</option>
       </select>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Бөлме саны *</label>
-        <select class="form-select" id="vRooms">
-          <option value="1">1</option>
-          <option value="2" selected>2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5+</option>
-        </select>
+      <div class="form-group"><label class="form-label">Бөлме саны *</label>
+        <select class="form-select" id="vRooms"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select>
       </div>
-      <div class="form-group">
-        <label class="form-label">Ауданы (м²) *</label>
-        <input type="number" class="form-input" id="vArea" placeholder="65" value="65" min="10">
-      </div>
+      <div class="form-group"><label class="form-label">Ауданы (м²) *</label><input type="number" class="form-input" id="vArea" value="65" min="10"></div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Қабат</label>
-        <input type="number" class="form-input" id="vFloor" placeholder="5" value="5" min="1">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Құрылыс жылы</label>
-        <input type="number" class="form-input" id="vYear" placeholder="2015" value="2015" min="1950" max="2026">
-      </div>
+      <div class="form-group"><label class="form-label">Қабат</label><input type="number" class="form-input" id="vFloor" value="5" min="1"></div>
+      <div class="form-group"><label class="form-label">Құрылыс жылы</label><input type="number" class="form-input" id="vYear" value="2015" min="1950" max="2026"></div>
     </div>
-    <div class="form-group">
-      <label class="form-label">Жөндеу жағдайы</label>
+    <div class="form-group"><label class="form-label">Жөндеу жағдайы</label>
       <select class="form-select" id="vCondition">
         <option value="1.0">Жақсы (еурожөндеу)</option>
         <option value="0.9">Орташа (қарапайым жөндеу)</option>
@@ -315,11 +291,27 @@
 
 <!-- AGENTS VIEW -->
 <div class="results-view" id="agentsView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeAgents()">←</button>
-    <div class="results-title">Агенттер</div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeAgents()">←</button><div class="results-title">Агенттер</div></div>
   <div id="agentsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
+</div>
+
+<!-- MESSAGES VIEW -->
+<div class="results-view" id="messagesView">
+  <div class="results-header"><button class="back-btn" onclick="closeMessages()">←</button><div class="results-title">Хабарламалар</div></div>
+  <div id="messagesList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
+</div>
+
+<!-- CHAT VIEW -->
+<div class="results-view" id="chatView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeChat()">←</button>
+    <div class="results-title" id="chatTitle">Чат</div>
+  </div>
+  <div class="chat-messages" id="chatMessages" style="padding-bottom:90px;"></div>
+  <div class="chat-input-bar" id="chatInputBar">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Хабарлама жазыңыз...">
+    <button class="chat-send" onclick="sendMessage()">➤</button>
+  </div>
 </div>
 
 <!-- FILTER MODAL -->
@@ -416,18 +408,18 @@
   <div class="nav-item active" id="navHome" onclick="closeAllViews()"><span class="nav-icon">🏠</span><span>Басты бет</span></div>
   <div class="nav-item" id="navFav" onclick="openFav()"><span class="nav-icon">🤍</span><span>Таңдаулы</span></div>
   <div class="nav-item" onclick="tryOpenAd()"><div class="nav-add">+</div></div>
-  <div class="nav-item" onclick="alert('Хабарламалар келесі қадамда 💬')"><span class="nav-icon">💬</span><span>Хабарлама</span></div>
+  <div class="nav-item" id="navMsg" onclick="openMessages()"><span class="nav-icon">💬</span><span>Хабарлама</span><span class="nav-badge" id="msgBadge" style="display:none;">0</span></div>
   <div class="nav-item" id="navCabinet" onclick="openCabinet()"><span class="nav-icon">👤</span><span>Кабинет</span></div>
 </nav>
 
 <script>
   const DEFAULT_PROPERTIES = [
-    {id:1, title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", areaNum:65, rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату", fav:false, mine:false},
-    {id:2, title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", areaNum:38, rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға", fav:false, mine:false},
-    {id:3, title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", areaNum:120, rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату", fav:false, mine:false},
-    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false, mine:false},
-    {id:5, title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", areaNum:82, rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату", fav:false, mine:false},
-    {id:6, title:"Коммерциялық ғимарат", type:"Коммерциялық ғимарат", deal:"jal", city:"Алматы", area:"210 м²", areaNum:210, rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға", fav:false, mine:false}
+    {id:1, title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", areaNum:65, rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату", fav:false, mine:false, ownerEmail:"demo1@qamqor.kz"},
+    {id:2, title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", areaNum:38, rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға", fav:false, mine:false, ownerEmail:"demo2@qamqor.kz"},
+    {id:3, title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", areaNum:120, rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату", fav:false, mine:false, ownerEmail:"demo3@qamqor.kz"},
+    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false, mine:false, ownerEmail:"demo4@qamqor.kz"},
+    {id:5, title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", areaNum:82, rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату", fav:false, mine:false, ownerEmail:"demo5@qamqor.kz"},
+    {id:6, title:"Коммерциялық ғимарат", type:"Коммерциялық ғимарат", deal:"jal", city:"Алматы", area:"210 м²", areaNum:210, rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға", fav:false, mine:false, ownerEmail:"demo6@qamqor.kz"}
   ];
 
   let properties = [];
@@ -463,9 +455,13 @@
 
   let users = [];
   try { users = JSON.parse(localStorage.getItem("qamqor_users")) || []; } catch(e) { users = []; }
-
   let currentUser = null;
   try { currentUser = JSON.parse(localStorage.getItem("qamqor_current_user")) || null; } catch(e) { currentUser = null; }
+
+  /* ===== ХАБАРЛАМАЛАР ===== */
+  let chats = [];
+  try { chats = JSON.parse(localStorage.getItem("qamqor_chats")) || []; } catch(e) { chats = []; }
+  let activeChatId = null;
 
   function saveProperties(){ try{ localStorage.setItem("qamqor_properties", JSON.stringify(properties)); }catch(e){} }
   function saveUsers(){ try{ localStorage.setItem("qamqor_users", JSON.stringify(users)); }catch(e){} }
@@ -473,6 +469,7 @@
     if(currentUser) localStorage.setItem("qamqor_current_user", JSON.stringify(currentUser));
     else localStorage.removeItem("qamqor_current_user");
   }catch(e){} }
+  function saveChats(){ try{ localStorage.setItem("qamqor_chats", JSON.stringify(chats)); }catch(e){} }
 
   let currentDeal = "sat";
   let currentType = "";
@@ -484,6 +481,10 @@
   }
   function iconFor(type){
     return type === "Үй" ? "🏡" : type === "Жер учаскесі" ? "🌍" : type === "Коммерциялық ғимарат" ? "🏢" : "🏠";
+  }
+  function formatTime(ts){
+    const d = new Date(ts);
+    return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
   }
 
   function cardHTML(p, showDelete){
@@ -498,6 +499,10 @@
           <div class="card-title">${p.title}, ${p.city}</div>
           <div class="card-meta">${p.area || "—"} ${p.rooms ? "· " + p.rooms + " бөлме" : ""}</div>
           <div class="card-phone">📞 ${p.phone}</div>
+          <div class="card-btn-row">
+            <button class="card-btn call" onclick="alert('📞 ${p.phone}')">📞 Қоңырау</button>
+            <button class="card-btn chat" onclick="startChat(${p.id})">💬 Жазу</button>
+          </div>
           ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" onclick="deleteAd(${p.id})">Өшіру</button>` : ""}
         </div>
       </div>
@@ -526,7 +531,7 @@
 
   function hideAllViews(){
     document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
-    ["resultsView","favView","cabinetView","newsView","articleView","guideView","valuationView","agentsView"].forEach(id => {
+    ["resultsView","favView","cabinetView","newsView","articleView","guideView","valuationView","agentsView","messagesView","chatView"].forEach(id => {
       const el = document.getElementById(id);
       if(el) el.classList.remove("open");
     });
@@ -676,8 +681,13 @@
     `;
     document.getElementById("newsView").classList.remove("open");
     document.getElementById("articleView").classList.add("open");
+    document.getElementById("articleView").dataset.from = "news";
   }
-  function closeArticle(){ document.getElementById("articleView").classList.remove("open"); document.getElementById("newsView").classList.add("open"); }
+  function closeArticle(){
+    document.getElementById("articleView").classList.remove("open");
+    const from = document.getElementById("articleView").dataset.from || "news";
+    document.getElementById(from === "guide" ? "guideView" : "newsView").classList.add("open");
+  }
 
   /* ===== ГИД ===== */
   function openGuide(){
@@ -710,6 +720,7 @@
     `;
     document.getElementById("guideView").classList.remove("open");
     document.getElementById("articleView").classList.add("open");
+    document.getElementById("articleView").dataset.from = "guide";
   }
 
   /* ===== БАҒАЛАУ ===== */
@@ -733,25 +744,17 @@
       "Алматы": 650000, "Астана": 580000, "Шымкент": 380000,
       "Қарағанды": 350000, "Ақтөбе": 330000, "Тараз": 300000
     };
-
     let basePrice = cityPrices[city] || 350000;
     let pricePerM2 = basePrice * condition;
-
-    // Қабат факторы
     if(floor === 1) pricePerM2 *= 0.95;
     else if(floor >= 10) pricePerM2 *= 0.97;
-
-    // Құрылыс жылы факторы
     const age = 2026 - year;
     if(age <= 5) pricePerM2 *= 1.08;
     else if(age <= 15) pricePerM2 *= 1.0;
     else if(age <= 30) pricePerM2 *= 0.92;
     else pricePerM2 *= 0.85;
-
-    // Бөлме факторы
     if(rooms === 1) pricePerM2 *= 1.02;
     else if(rooms >= 4) pricePerM2 *= 0.98;
-
     const total = Math.round(area * pricePerM2 / 100000) * 100000;
     const min = Math.round(total * 0.92 / 100000) * 100000;
     const max = Math.round(total * 1.08 / 100000) * 100000;
@@ -792,6 +795,144 @@
         <button class="agent-phone" onclick="alert('📞 ${a.phone}')">📞 Қоңырау шалу</button>
       </div>
     `).join("");
+  }
+
+  /* ===== ХАБАРЛАМАЛАР ===== */
+  function updateMsgBadge(){
+    const badge = document.getElementById("msgBadge");
+    if(!currentUser || !chats.length){ badge.style.display = "none"; return; }
+    const myChats = chats.filter(c => c.userEmail === currentUser.email);
+    const unread = myChats.reduce((sum, c) => sum + (c.unread || 0), 0);
+    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; }
+    else badge.style.display = "none";
+  }
+
+  function openMessages(){
+    if(!currentUser){
+      if(confirm("Хабарламаларды көру үшін кіру керек. Қазір кіру бетін ашайық па?")){
+        openModal("authModal"); switchAuth("login");
+      }
+      return;
+    }
+    hideAllViews();
+    document.getElementById("messagesView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    setActiveNav("navMsg");
+    renderMessages();
+  }
+  function closeMessages(){ document.getElementById("messagesView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
+
+  function renderMessages(){
+    const box = document.getElementById("messagesList");
+    const myChats = chats.filter(c => c.userEmail === currentUser.email).sort((a,b) => b.updatedAt - a.updatedAt);
+    if(!myChats.length){
+      box.innerHTML = '<div class="empty-state">Әзірге хабарлама жоқ 💬<br>Хабарландырудағы «💬 Жазу» батырмасын басыңыз.</div>';
+      return;
+    }
+    box.innerHTML = myChats.map(c => {
+      const last = c.messages[c.messages.length-1];
+      return `
+        <div class="chat-item" onclick="openChat('${c.id}')">
+          <div class="chat-avatar">${c.propTitle.charAt(0)}</div>
+          <div class="chat-info">
+            <div class="chat-name">${c.propTitle}</div>
+            <div class="chat-preview">${last ? last.text : "—"}</div>
+          </div>
+          <div class="chat-time">${last ? formatTime(last.time) : ""}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function startChat(propId){
+    if(!currentUser){
+      if(confirm("Жазу үшін кіру керек. Қазір кіру бетін ашайық па?")){
+        openModal("authModal"); switchAuth("login");
+      }
+      return;
+    }
+    const p = properties.find(x => x.id === propId);
+    if(!p) return;
+    if(p.ownerEmail === currentUser.email){ alert("Бұл сіздің хабарландыруыңыз."); return; }
+
+    let chat = chats.find(c => c.propId === propId && c.userEmail === currentUser.email);
+    if(!chat){
+      chat = {
+        id: "chat_" + Date.now(),
+        propId: propId,
+        propTitle: p.title + ", " + p.city,
+        userEmail: currentUser.email,
+        ownerEmail: p.ownerEmail || "owner",
+        messages: [],
+        unread: 0,
+        updatedAt: Date.now()
+      };
+      chats.push(chat);
+      saveChats();
+    }
+    openChat(chat.id);
+  }
+
+  function openChat(chatId){
+    activeChatId = chatId;
+    const chat = chats.find(c => c.id === chatId);
+    if(!chat) return;
+    document.getElementById("chatTitle").textContent = chat.propTitle;
+    document.getElementById("messagesView").classList.remove("open");
+    document.getElementById("chatView").classList.add("open");
+    chat.unread = 0;
+    saveChats();
+    updateMsgBadge();
+    renderChatMessages();
+  }
+
+  function closeChat(){
+    document.getElementById("chatView").classList.remove("open");
+    document.getElementById("messagesView").classList.add("open");
+    activeChatId = null;
+    renderMessages();
+  }
+
+  function renderChatMessages(){
+    const chat = chats.find(c => c.id === activeChatId);
+    const box = document.getElementById("chatMessages");
+    if(!chat || !chat.messages.length){
+      box.innerHTML = '<div class="empty-state">Хабарлама жазып, сатушымен байланысыңыз 💬</div>';
+      return;
+    }
+    box.innerHTML = chat.messages.map(m => `
+      <div class="msg-bubble ${m.me ? "msg-me" : "msg-other"}">
+        ${m.text}
+        <span class="msg-time">${formatTime(m.time)}</span>
+      </div>
+    `).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendMessage(){
+    if(!activeChatId) return;
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if(!text) return;
+    const chat = chats.find(c => c.id === activeChatId);
+    if(!chat) return;
+    chat.messages.push({text, time: Date.now(), me: true});
+    chat.updatedAt = Date.now();
+    saveChats();
+    input.value = "";
+    renderChatMessages();
+
+    // Автожауап (демо)
+    setTimeout(() => {
+      chat.messages.push({
+        text: "Рақмет хабарласқаныңызға! Мүлік туралы толығырақ айтып берейін бе?",
+        time: Date.now(),
+        me: false
+      });
+      chat.updatedAt = Date.now();
+      saveChats();
+      if(activeChatId === chat.id) renderChatMessages();
+    }, 1200);
   }
 
   /* ===== АККАУНТ ===== */
@@ -941,6 +1082,7 @@
 
   /* ===== ІСКЕ ҚОСУ ===== */
   renderHomeCards();
+  updateMsgBadge();
 </script>
 </body>
 </html>
