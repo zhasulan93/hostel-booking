@@ -1,226 +1,232 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Qamqor Home — Қазақстандағы жылжымайтын мүлік</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f7fa; color: #1a1a2e; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qamqor Home — Қазақстандағы жылжымайтын мүлік</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#16213e;line-height:1.5;}
 
-    /* Header */
-    .header {
-      background: #fff; padding: 16px 20px; display: flex; justify-content: space-between;
-      align-items: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100;
-    }
-    .logo { font-size: 22px; font-weight: 700; color: #1e3a5f; }
-    .logo span { color: #e67e22; }
-    .header-btn {
-      background: #e67e22; color: #fff; border: none; padding: 10px 18px;
-      border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;
-    }
+  /* HEADER */
+  .header{background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 14px rgba(0,0,0,.06);position:sticky;top:0;z-index:100;}
+  .logo{font-size:21px;font-weight:800;color:#16213e;letter-spacing:-.5px;}
+  .logo span{color:#f39c12;}
+  .add-btn{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 12px rgba(243,156,18,.35);}
+  .add-btn:active{transform:scale(.96);}
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #1e3a5f 0%, #2c5f8a 100%);
-      padding: 50px 20px 40px; text-align: center; color: #fff;
-    }
-    .hero h1 { font-size: 28px; margin-bottom: 10px; }
-    .hero p { font-size: 15px; opacity: 0.85; margin-bottom: 24px; }
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#16213e 0%,#1e3a5f 55%,#2c5f8a 100%);padding:44px 18px 40px;color:#fff;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(243,156,18,.18);border-radius:50%;}
+  .hero::after{content:"";position:absolute;bottom:-70px;left:-50px;width:180px;height:180px;background:rgba(255,255,255,.06);border-radius:50%;}
+  .hero h1{font-size:29px;font-weight:800;margin-bottom:8px;position:relative;z-index:1;}
+  .hero p{font-size:14px;opacity:.85;margin-bottom:22px;position:relative;z-index:1;}
 
-    /* Search Box */
-    .search-box {
-      background: #fff; border-radius: 14px; padding: 16px; max-width: 480px;
-      margin: 0 auto; box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-    }
-    .search-row { display: flex; gap: 10px; margin-bottom: 12px; }
-    .search-row select, .search-row input {
-      flex: 1; padding: 12px 10px; border: 1px solid #dce1e8; border-radius: 8px;
-      font-size: 14px; background: #f9fafb;
-    }
-    .search-row select:focus, .search-row input:focus { outline: none; border-color: #e67e22; }
+  /* SEARCH BOX */
+  .search-box{background:#fff;border-radius:18px;padding:16px;max-width:470px;margin:0 auto;box-shadow:0 14px 40px rgba(0,0,0,.22);position:relative;z-index:1;}
+  .deal-buttons{display:flex;gap:8px;margin-bottom:12px;background:#eef1f7;padding:5px;border-radius:12px;}
+  .deal-btn{flex:1;padding:11px;border-radius:9px;border:none;background:transparent;font-weight:700;font-size:14px;color:#5a6b85;cursor:pointer;transition:all .2s;}
+  .deal-btn.active{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;box-shadow:0 3px 10px rgba(243,156,18,.4);}
+  .search-row{display:flex;gap:10px;margin-bottom:10px;}
+  .search-row select,.search-row input{flex:1;padding:12px 10px;border:1.5px solid #e3e8f0;border-radius:10px;font-size:14px;background:#f9fafc;color:#16213e;min-width:0;}
+  .search-row select:focus,.search-row input:focus{outline:none;border-color:#f39c12;background:#fff;}
+  .search-btn{width:100%;padding:14px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;margin-top:4px;box-shadow:0 6px 18px rgba(243,156,18,.4);}
+  .search-btn:active{transform:scale(.98);}
 
-    .deal-buttons { display: flex; gap: 10px; margin-bottom: 14px; }
-    .deal-btn {
-      flex: 1; padding: 12px; border-radius: 8px; border: 2px solid #dce1e8;
-      background: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
-      transition: all 0.2s;
-    }
-    .deal-btn.active { background: #e67e22; color: #fff; border-color: #e67e22; }
+  .filters{max-width:470px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
+  .filter-chip{background:rgba(255,255,255,.14);color:#fff;padding:7px 14px;border-radius:20px;font-size:12.5px;border:1px solid rgba(255,255,255,.25);cursor:pointer;transition:.2s;}
+  .filter-chip.active{background:#f39c12;border-color:#f39c12;}
 
-    .search-btn {
-      width: 100%; padding: 14px; background: #e67e22; color: #fff;
-      border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
+  /* SECTIONS */
+  .section{padding:26px 16px;max-width:960px;margin:0 auto;}
+  .section-title{font-size:19px;font-weight:800;margin-bottom:16px;color:#16213e;display:flex;align-items:center;gap:8px;}
+  .section-title::before{content:"";width:5px;height:20px;background:linear-gradient(#f39c12,#e67e22);border-radius:3px;}
 
-    /* Filters */
-    .filters {
-      max-width: 480px; margin: 16px auto 0; display: flex; gap: 8px; flex-wrap: wrap;
-      justify-content: center;
-    }
-    .filter-chip {
-      background: rgba(255,255,255,0.15); color: #fff; padding: 8px 14px;
-      border-radius: 20px; font-size: 13px; border: 1px solid rgba(255,255,255,0.25);
-    }
+  /* CARDS */
+  .cards{display:grid;grid-template-columns:1fr;gap:16px;}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr;}}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(22,33,62,.08);transition:transform .2s,box-shadow .2s;position:relative;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(22,33,62,.14);}
+  .card-img{height:165px;background:linear-gradient(135deg,#dbe4f0,#c5d3e8);display:flex;align-items:center;justify-content:center;font-size:34px;color:#8496b0;position:relative;}
+  .badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2);}
+  .fav{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+  .card-body{padding:14px;}
+  .card-price{font-size:18px;font-weight:800;color:#e67e22;margin-bottom:5px;}
+  .card-title{font-size:15px;font-weight:700;margin-bottom:4px;color:#16213e;}
+  .card-meta{font-size:12.5px;color:#6b7a8f;margin-bottom:10px;}
+  .card-phone{font-size:13px;color:#16213e;font-weight:700;display:flex;align-items:center;gap:6px;padding-top:10px;border-top:1px dashed #e3e8f0;}
 
-    /* Section */
-    .section { padding: 30px 16px; max-width: 900px; margin: 0 auto; }
-    .section-title { font-size: 20px; font-weight: 700; margin-bottom: 18px; color: #1e3a5f; }
+  .empty{text-align:center;padding:40px 16px;color:#8496b0;font-size:14px;}
 
-    /* Property Cards */
-    .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+  /* STATS */
+  .stats{display:flex;gap:10px;max-width:960px;margin:0 auto;padding:0 16px;flex-wrap:wrap;justify-content:center;}
+  .stat{flex:1;min-width:100px;background:#fff;border-radius:14px;padding:16px 10px;text-align:center;box-shadow:0 4px 14px rgba(22,33,62,.06);}
+  .stat b{display:block;font-size:20px;color:#e67e22;font-weight:800;}
+  .stat span{font-size:11.5px;color:#6b7a8f;}
 
-    .card {
-      background: #fff; border-radius: 14px; overflow: hidden;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.07); transition: transform 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); }
-    .card-img {
-      height: 160px; background: #dce1e8; display: flex; align-items: center;
-      justify-content: center; color: #8899aa; font-size: 13px;
-    }
-    .card-body { padding: 14px; }
-    .card-price { font-size: 18px; font-weight: 700; color: #e67e22; margin-bottom: 6px; }
-    .card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .card-meta { font-size: 13px; color: #6b7a8f; margin-bottom: 8px; }
-    .card-phone { font-size: 13px; color: #1e3a5f; font-weight: 600; }
-
-    /* Footer */
-    .footer {
-      background: #1e3a5f; color: #fff; text-align: center; padding: 24px 16px;
-      font-size: 13px; opacity: 0.9;
-    }
-  </style>
+  /* FOOTER */
+  .footer{background:#16213e;color:#fff;text-align:center;padding:26px 16px;font-size:13px;margin-top:20px;}
+  .footer b{color:#f39c12;}
+</style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">Qamqor <span>Home</span></div>
-    <button class="header-btn">+ Жарнама беру</button>
-  </header>
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">Qamqor <span>Home</span></div>
+  <button class="add-btn" onclick="alert('Жарнама жариялау формасы келесі қадамда қосылады 👍')">+ Жарнама</button>
+</header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <h1>Қамқор Үй</h1>
-    <p>Қазақстан бойынша үй, пәтер, жер және коммерциялық нысандар</p>
+<!-- HERO -->
+<section class="hero">
+  <h1>Қамқор Үй</h1>
+  <p>Қазақстан бойынша үй, пәтер, жер және коммерциялық нысандар</p>
 
-    <div class="search-box">
-      <div class="deal-buttons">
-        <button class="deal-btn active" onclick="setDeal(this, 'sat')">Сату</button>
-        <button class="deal-btn" onclick="setDeal(this, 'jal')">Жалға беру</button>
-      </div>
-      <div class="search-row">
-        <select id="city">
-          <option value="">Қала таңдаңыз</option>
-          <option>Алматы</option>
-          <option>Астана</option>
-          <option>Шымкент</option>
-          <option>Қарағанды</option>
-          <option>Ақтөбе</option>
-          <option>Тараз</option>
-          <option>Павлодар</option>
-          <option>Өскемен</option>
-        </select>
-        <select id="rooms">
-          <option value="">Бөлме саны</option>
-          <option>1</option>
-          <option>2</option>
-          <option>3</option>
-          <option>4+</option>
-        </select>
-      </div>
-      <div class="search-row">
-        <input type="number" id="priceMin" placeholder="Баға (мин ₸)">
-        <input type="number" id="priceMax" placeholder="Баға (макс ₸)">
-      </div>
-      <button class="search-btn" onclick="searchProperties()">Үй іздеу</button>
+  <div class="search-box">
+    <div class="deal-buttons">
+      <button class="deal-btn active" data-deal="sat" onclick="setDeal(this)">Сату</button>
+      <button class="deal-btn" data-deal="jal" onclick="setDeal(this)">Жалға беру</button>
     </div>
-
-    <div class="filters">
-      <span class="filter-chip">Пәтер</span>
-      <span class="filter-chip">Үй</span>
-      <span class="filter-chip">Жер учаскесі</span>
-      <span class="filter-chip">Коммерциялық</span>
+    <div class="search-row">
+      <select id="city">
+        <option value="">Қала</option>
+        <option>Алматы</option><option>Астана</option><option>Шымкент</option>
+        <option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option>
+        <option>Павлодар</option><option>Өскемен</option><option>Атырау</option>
+        <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
+      </select>
+      <select id="rooms">
+        <option value="">Бөлме</option>
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+      </select>
     </div>
-  </section>
+    <div class="search-row">
+      <input type="number" id="priceMin" placeholder="Баға мин ₸">
+      <input type="number" id="priceMax" placeholder="Баға макс ₸">
+    </div>
+    <button class="search-btn" onclick="searchProperties()">🔍 Үй іздеу</button>
+  </div>
 
-  <!-- Listings -->
-  <section class="section">
-    <h2 class="section-title">Соңғы хабарландырулар</h2>
-    <div class="cards" id="propertyList">
-      <!-- Card 1 -->
-      <div class="card">
-        <div class="card-img">📷 Фото</div>
-        <div class="card-body">
-          <div class="card-price">18 500 000 ₸</div>
-          <div class="card-title">2 бөлмелі пәтер, Алматы</div>
-          <div class="card-meta">Алмалы ауданы · 65 м² · 5-қабат</div>
-          <div class="card-phone">📞 +7 701 123 45 67</div>
-        </div>
+  <div class="filters">
+    <span class="filter-chip active" onclick="filterType(this,'all')">Барлығы</span>
+    <span class="filter-chip" onclick="filterType(this,'Пәтер')">Пәтер</span>
+    <span class="filter-chip" onclick="filterType(this,'Үй')">Үй</span>
+    <span class="filter-chip" onclick="filterType(this,'Жер')">Жер учаскесі</span>
+    <span class="filter-chip" onclick="filterType(this,'Коммерциялық')">Коммерциялық</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" style="margin-top:20px;">
+  <div class="stat"><b>12 540</b><span>Хабарландыру</span></div>
+  <div class="stat"><b>16</b><span>Қала</span></div>
+  <div class="stat"><b>8 200+</b><span>Қолданушы</span></div>
+</div>
+
+<!-- LISTINGS -->
+<section class="section">
+  <h2 class="section-title">Соңғы хабарландырулар</h2>
+  <div class="cards" id="propertyList"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <b>Qamqor Home</b> © 2026 · Қазақстан жылжымайтын мүлік платформасы
+</footer>
+
+<script>
+/* ====== БАСТАПҚЫ ДЕРЕКТЕР (кейін Supabase-ке ауыстырамыз) ====== */
+const PROPERTIES = [
+  {title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату"},
+  {title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға"},
+  {title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату"},
+  {title:"Жер учаскесі", type:"Жер", deal:"sat", city:"Қарағанды", area:"6 сотық", rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату"},
+  {title:"Коммерциялық ғимарат", type:"Коммерциялық", deal:"jal", city:"Алматы", area:"210 м²", rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға"},
+  {title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату"}
+];
+
+let currentDeal = "sat";
+let currentType = "all";
+
+/* ====== ФОРМАТТАУ ====== */
+function formatPrice(p, deal){
+  if(deal === "jal") return p.toLocaleString("ru-RU") + " ₸/ай";
+  return p.toLocaleString("ru-RU") + " ₸";
+}
+
+/* ====== КАРТОЧКАЛАРДЫ ШЫҒАРУ ====== */
+function renderCards(list){
+  const box = document.getElementById("propertyList");
+  if(!list.length){
+    box.innerHTML = '<div class="empty">Өкінішке орай, ештеңе табылмады 😔<br>Сүзгіні өзгертіп көріңіз.</div>';
+    return;
+  }
+  box.innerHTML = list.map(p => `
+    <div class="card">
+      <div class="card-img">
+        🏠
+        <span class="badge">${p.badge}</span>
+        <button class="fav" onclick="toggleFav(this)">🤍</button>
       </div>
-      <!-- Card 2 -->
-      <div class="card">
-        <div class="card-img">📷 Фото</div>
-        <div class="card-body">
-          <div class="card-price">150 000 ₸/ай</div>
-          <div class="card-title">1 бөлмелі пәтер, Астана</div>
-          <div class="card-meta">Есіл ауданы · 38 м² · 3-қабат</div>
-          <div class="card-phone">📞 +7 702 987 65 43</div>
-        </div>
-      </div>
-      <!-- Card 3 -->
-      <div class="card">
-        <div class="card-img">📷 Фото</div>
-        <div class="card-body">
-          <div class="card-price">35 000 000 ₸</div>
-          <div class="card-title">Жеке үй, Шымкент</div>
-          <div class="card-meta">Абай ауданы · 120 м² · 4 бөлме</div>
-          <div class="card-phone">📞 +7 705 555 11 22</div>
-        </div>
-      </div>
-      <!-- Card 4 -->
-      <div class="card">
-        <div class="card-img">📷 Фото</div>
-        <div class="card-body">
-          <div class="card-price">8 000 000 ₸</div>
-          <div class="card-title">Жер учаскесі, Қарағанды</div>
-          <div class="card-meta">6 сотық · Коммуникация бар</div>
-          <div class="card-phone">📞 +7 707 333 44 55</div>
-        </div>
+      <div class="card-body">
+        <div class="card-price">${formatPrice(p.price, p.deal)}</div>
+        <div class="card-title">${p.title}, ${p.city}</div>
+        <div class="card-meta">${p.area} ${p.rooms ? "· " + p.rooms + " бөлме" : ""}</div>
+        <div class="card-phone">📞 ${p.phone}</div>
       </div>
     </div>
-  </section>
+  `).join("");
+}
 
-  <!-- Footer -->
-  <footer class="footer">
-    Qamqor Home © 2026 · Қазақстан жылжымайтын мүлік платформасы
-  </footer>
+/* ====== МӘМІЛЕ АУЫСТЫРУ ====== */
+function setDeal(btn){
+  document.querySelectorAll(".deal-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentDeal = btn.dataset.deal;
+  searchProperties();
+}
 
-  <script>
-    let currentDeal = 'sat';
+/* ====== ТИП СҮЗГІСІ ====== */
+function filterType(el, type){
+  document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  currentType = type;
+  searchProperties();
+}
 
-    function setDeal(btn, deal) {
-      document.querySelectorAll('.deal-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentDeal = deal;
-    }
+/* ====== ІЗДЕУ ====== */
+function searchProperties(){
+  const city = document.getElementById("city").value;
+  const rooms = document.getElementById("rooms").value;
+  const min = parseInt(document.getElementById("priceMin").value) || 0;
+  const max = parseInt(document.getElementById("priceMax").value) || Infinity;
 
-    function searchProperties() {
-      const city = document.getElementById('city').value;
-      const rooms = document.getElementById('rooms').value;
-      const min = document.getElementById('priceMin').value;
-      const max = document.getElementById('priceMax').value;
+  let list = PROPERTIES.filter(p => {
+    if(p.deal !== currentDeal) return false;
+    if(currentType !== "all" && p.type !== currentType) return false;
+    if(city && p.city !== city) return false;
+    if(rooms && (p.rooms === 0 || String(p.rooms) !== rooms)) return false;
+    if(p.price < min || p.price > max) return false;
+    return true;
+  });
 
-      let msg = 'Іздеу сүзгісі:\n';
-      msg += 'Мәміле: ' + (currentDeal === 'sat' ? 'Сату' : 'Жалға беру') + '\n';
-      msg += 'Қала: ' + (city || 'Барлығы') + '\n';
-      msg += 'Бөлме: ' + (rooms || 'Барлығы') + '\n';
-      msg += 'Баға: ' + (min || '0') + ' — ' + (max || 'Шексіз') + ' ₸';
-      alert(msg);
-      // Кейін бұл жерге Supabase-тен нақты іздеу қосамыз
-    }
-  </script>
+  renderCards(list);
+
+  // Нәтиже бөліміне жылжыту
+  document.querySelector(".section").scrollIntoView({behavior:"smooth"});
+}
+
+/* ====== ТАҢДАУЛЫ ====== */
+function toggleFav(btn){
+  if(btn.textContent.trim() === "🤍"){
+    btn.textContent = "❤️";
+  } else {
+    btn.textContent = "🤍";
+  }
+}
+
+/* ====== ІСКЕ ҚОСУ ====== */
+renderCards(PROPERTIES.filter(p => p.deal === currentDeal));
+</script>
 </body>
 </html>
