@@ -103,7 +103,6 @@
   .empty-state{text-align:center;padding:40px 16px;color:#8496b0;font-size:14px;}
   .footer{text-align:center;padding:20px 16px;font-size:12px;color:#8496b0;}
 
-  /* AUTH */
   .auth-tabs{display:flex;gap:8px;margin-bottom:16px;}
   .auth-tab{flex:1;padding:12px;border-radius:10px;border:none;background:#eef1f7;font-weight:700;font-size:14px;color:#5a6b85;cursor:pointer;}
   .auth-tab.active{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;}
@@ -112,6 +111,19 @@
   .profile-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
   .profile-name{font-size:18px;font-weight:800;margin-bottom:4px;}
   .profile-info{font-size:13px;color:#6b7a8f;margin-bottom:4px;}
+
+  /* NEWS & GUIDE */
+  .news-item{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;transition:transform .2s;display:flex;gap:12px;align-items:center;}
+  .news-item:active{transform:scale(.98);}
+  .news-icon{font-size:32px;flex-shrink:0;}
+  .news-text{flex:1;}
+  .news-title{font-size:15px;font-weight:700;margin-bottom:4px;color:#16213e;}
+  .news-date{font-size:11.5px;color:#8496b0;}
+
+  .article-body{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(22,33,62,.06);}
+  .article-body h1{font-size:20px;font-weight:800;margin-bottom:12px;color:#16213e;}
+  .article-body p{font-size:14.5px;color:#3a4a63;margin-bottom:12px;line-height:1.7;}
+  .article-body .article-icon{font-size:48px;text-align:center;margin-bottom:12px;}
 </style>
 </head>
 <body>
@@ -132,7 +144,7 @@
   </div>
 
   <div class="quick-actions">
-    <div class="quick-item" onclick="alert('Жаңалықтар бөлімі келесі қадамда 📰')">
+    <div class="quick-item" onclick="openNews()">
       <span class="quick-icon">📰</span><span class="quick-label">Жаңалықтар</span>
     </div>
     <div class="quick-item" onclick="alert('Бағалау бөлімі келесі қадамда 📊')">
@@ -141,7 +153,7 @@
     <div class="quick-item" onclick="alert('Агенттер бөлімі келесі қадамда 👥')">
       <span class="quick-icon">👥</span><span class="quick-label">Агенттер</span>
     </div>
-    <div class="quick-item" onclick="alert('Гид бөлімі келесі қадамда 💡')">
+    <div class="quick-item" onclick="openGuide()">
       <span class="quick-icon">💡</span><span class="quick-label">Гид</span>
     </div>
   </div>
@@ -196,6 +208,35 @@
     <div class="results-title">Кабинет</div>
   </div>
   <div id="cabinetContent" style="padding:16px;max-width:640px;margin:0 auto;"></div>
+</div>
+
+<!-- NEWS VIEW -->
+<div class="results-view" id="newsView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeNews()">←</button>
+    <div class="results-title">Жаңалықтар</div>
+  </div>
+  <div id="newsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
+</div>
+
+<!-- ARTICLE VIEW -->
+<div class="results-view" id="articleView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeArticle()">←</button>
+    <div class="results-title" id="articleTitle">Мақала</div>
+  </div>
+  <div style="padding:16px;max-width:640px;margin:0 auto;">
+    <div class="article-body" id="articleContent"></div>
+  </div>
+</div>
+
+<!-- GUIDE VIEW -->
+<div class="results-view" id="guideView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeGuide()">←</button>
+    <div class="results-title">Гид</div>
+  </div>
+  <div id="guideList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <!-- FILTER MODAL -->
@@ -314,16 +355,73 @@
     properties = Array.isArray(saved) && saved.length ? saved : DEFAULT_PROPERTIES;
   } catch(e) { properties = DEFAULT_PROPERTIES; }
 
-  /* ===== АККАУНТТАР ===== */
+  /* ===== ЖАҢАЛЫҚТАР ДЕРЕКТЕРІ ===== */
+  const NEWS_DATA = [
+    {
+      id: 1, icon: "📈",
+      title: "Қазақстанда баспана бағасы қалай өзгерді?",
+      date: "2026 жыл, желтоқсан",
+      content: "Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."
+    },
+    {
+      id: 2, icon: "🏗️",
+      title: "Жаңа тұрғын үй кешендері: неге назар аудару керек?",
+      date: "2026 жыл, қараша",
+      content: "Жаңа ғимараттардан пәтер сатып алу — тиімді инвестиция. Бірақ мердігердің сенімділігін тексеру маңызды.\n\nҚұрылыс рұқсаты, жобалық құжаттама, мердігердің бұрынғы нысандары — мұның бәрін тексеріп алыңыз.\n\nQamqor Home-да «Жаңа ғимараттар» бөлімі жақын арада іске қосылады."
+    },
+    {
+      id: 3, icon: "💰",
+      title: "Ипотека алу: қандай бағдарламалар бар?",
+      date: "2026 жыл, қазан",
+      content: "Қазақстанда бірнеше мемлекеттік ипотекалық бағдарлама жұмыс істейді. Олардың ішінде «7-20-25», «Баспана Хит», «Отбасы банк» бағдарламалары бар.\n\nӘр бағдарламаның талаптары әртүрлі: бастапқы жарна, пайыздық мөлшерлеме, мерзім.\n\nӨтініш бермес бұрын банкке барып, өз мүмкіндіктеріңізді алдын ала бағалатып алыңыз."
+    },
+    {
+      id: 4, icon: "🏘️",
+      title: "Жалға беру нарығындағы жаңа трендтер",
+      date: "2026 жыл, қыркүйек",
+      content: "Пәтер жалдау нарығында сұраныс артып келеді. Студенттер мен жас мамандар үшін шағын пәтерлерге сұраныс жоғары.\n\nЖалға берушілер үшін маңызды: келісімшарт жасау, депозит алу, коммуналдық төлемдерді нақтылау.\n\nЖалдаушыларға кеңес: пәтерді жалға алмас бұрын иесімен барлық шартты жазбаша бекітіңіз."
+    },
+    {
+      id: 5, icon: "📊",
+      title: "Жылжымайтын мүлікті бағалау: қалай дұрыс жасау керек?",
+      date: "2026 жыл, тамыз",
+      content: "Мүлікті сату немесе сатып алу алдында оның нақты нарықтық бағасын білу маңызды.\n\nБағалау үшін ұқсас мүліктердің бағасын салыстырыңыз, ауданның инфрақұрылымын ескеріңіз.\n\nQamqor Home-да «Бағалау» бөлімі жақын арада қосылады — ол сізге бағаны тез есептеуге көмектеседі."
+    }
+  ];
+
+  const GUIDE_DATA = [
+    {
+      id: 1, icon: "🏠",
+      title: "Үй сатып алу: қадамдық нұсқаулық",
+      content: "1. Бюджетті анықтаңыз.\n2. Ипотека мүмкіндігін тексеріңіз.\n3. Қала мен ауданды таңдаңыз.\n4. Үйлерді қарап шығыңыз.\n5. Құжаттарды тексеріңіз.\n6. Келісімшарт жасаңыз.\n7. Мәмілені тіркеңіз."
+    },
+    {
+      id: 2, icon: "🔑",
+      title: "Пәтер жалдау: неге назар аудару керек?",
+      content: "1. Иесінің жеке басын тексеріңіз.\n2. Келісімшартты жазбаша жасаңыз.\n3. Депозит мөлшерін нақтылаңыз.\n4. Коммуналдық төлемдерді кім төлейтінін сұраңыз.\n5. Пәтердің жағдайын суретке түсіріңіз.\n6. Төлемді банк арқылы жіберіңіз."
+    },
+    {
+      id: 3, icon: "💰",
+      title: "Ипотека: қалай дұрыс таңдау керек?",
+      content: "1. Бірнеше банктің ұсынысын салыстырыңыз.\n2. Пайыздық мөлшерлеме мен мерзімді қараңыз.\n3. Бастапқы жарна мөлшерін ескеріңіз.\n4. Жасырын төлемдерді сұраңыз.\n5. Мемлекеттік бағдарламаларды тексеріңіз.\n6. Өз мүмкіндіктеріңізді алдын ала бағалатыңыз."
+    },
+    {
+      id: 4, icon: "📝",
+      title: "Мәміле кезіндегі құжаттар",
+      content: "1. Жеке куәлік.\n2. Мүліктің техникалық паспорты.\n3. Меншік құқығы туралы куәлік.\n4. Салық берешегінің жоқтығы туралы анықтама.\n5. Отбасы мүшелерінің келісімі.\n6. Сату-сатып алу шарты."
+    },
+    {
+      id: 5, icon: "🛡️",
+      title: "Алаяқтықтан қалай қорғану керек?",
+      content: "1. Тым арзан баға — күдікті белгі.\n2. Құжаттарды нотариус арқылы тексеріңіз.\n3. Ақшаны банк арқылы аударыңыз.\n4. Бейтаныс адамға алдын ала төлем жасамаңыз.\n5. Мүлікті жеке көріңіз.\n6. Күдікті болса — полицияға хабарласыңыз."
+    }
+  ];
+
   let users = [];
-  try {
-    users = JSON.parse(localStorage.getItem("qamqor_users")) || [];
-  } catch(e) { users = []; }
+  try { users = JSON.parse(localStorage.getItem("qamqor_users")) || []; } catch(e) { users = []; }
 
   let currentUser = null;
-  try {
-    currentUser = JSON.parse(localStorage.getItem("qamqor_current_user")) || null;
-  } catch(e) { currentUser = null; }
+  try { currentUser = JSON.parse(localStorage.getItem("qamqor_current_user")) || null; } catch(e) { currentUser = null; }
 
   function saveProperties(){ try{ localStorage.setItem("qamqor_properties", JSON.stringify(properties)); }catch(e){} }
   function saveUsers(){ try{ localStorage.setItem("qamqor_users", JSON.stringify(users)); }catch(e){} }
@@ -382,11 +480,16 @@
     if(id) document.getElementById(id).classList.add("active");
   }
 
-  function closeAllViews(){
+  function hideAllViews(){
     document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
-    document.getElementById("resultsView").classList.remove("open");
-    document.getElementById("favView").classList.remove("open");
-    document.getElementById("cabinetView").classList.remove("open");
+    ["resultsView","favView","cabinetView","newsView","articleView","guideView"].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.classList.remove("open");
+    });
+  }
+
+  function closeAllViews(){
+    hideAllViews();
     document.body.style.overflow = "";
     setActiveNav("navHome");
   }
@@ -484,7 +587,7 @@
 
   /* ===== ТАҢДАУЛЫ ===== */
   function openFav(){
-    closeAllViews();
+    hideAllViews();
     document.getElementById("favView").classList.add("open");
     document.body.style.overflow = "hidden";
     setActiveNav("navFav");
@@ -498,7 +601,82 @@
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
-  /* ===== АККАУНТ: КІРУ / ТІРКЕЛУ ===== */
+  /* ===== ЖАҢАЛЫҚТАР ===== */
+  function openNews(){
+    hideAllViews();
+    document.getElementById("newsView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderNews();
+  }
+  function closeNews(){ document.getElementById("newsView").classList.remove("open"); document.body.style.overflow=""; }
+  function renderNews(){
+    const box = document.getElementById("newsList");
+    box.innerHTML = NEWS_DATA.map(n => `
+      <div class="news-item" onclick="openArticle(${n.id})">
+        <div class="news-icon">${n.icon}</div>
+        <div class="news-text">
+          <div class="news-title">${n.title}</div>
+          <div class="news-date">${n.date}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+  function openArticle(id){
+    const n = NEWS_DATA.find(x => x.id === id);
+    if(!n) return;
+    document.getElementById("articleTitle").textContent = n.title;
+    document.getElementById("articleContent").innerHTML = `
+      <div class="article-icon">${n.icon}</div>
+      <h1>${n.title}</h1>
+      <p style="color:#8496b0;font-size:12.5px;">${n.date}</p>
+      ${n.content.split("\n\n").map(p => `<p>${p}</p>`).join("")}
+    `;
+    document.getElementById("newsView").classList.remove("open");
+    document.getElementById("articleView").classList.add("open");
+  }
+  function closeArticle(){ document.getElementById("articleView").classList.remove("open"); document.getElementById("newsView").classList.add("open"); }
+
+  /* ===== ГИД ===== */
+  function openGuide(){
+    hideAllViews();
+    document.getElementById("guideView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderGuide();
+  }
+  function closeGuide(){ document.getElementById("guideView").classList.remove("open"); document.body.style.overflow=""; }
+  function renderGuide(){
+    const box = document.getElementById("guideList");
+    box.innerHTML = GUIDE_DATA.map(g => `
+      <div class="news-item" onclick="openGuideItem(${g.id})">
+        <div class="news-icon">${g.icon}</div>
+        <div class="news-text">
+          <div class="news-title">${g.title}</div>
+          <div class="news-date">Пайдалы кеңес</div>
+        </div>
+      </div>
+    `).join("");
+  }
+  function openGuideItem(id){
+    const g = GUIDE_DATA.find(x => x.id === id);
+    if(!g) return;
+    document.getElementById("articleTitle").textContent = g.title;
+    document.getElementById("articleContent").innerHTML = `
+      <div class="article-icon">${g.icon}</div>
+      <h1>${g.title}</h1>
+      ${g.content.split("\n").map(line => `<p>${line}</p>`).join("")}
+    `;
+    document.getElementById("guideView").classList.remove("open");
+    document.getElementById("articleView").classList.add("open");
+    // Артқа басу үшін гидке қайтару
+    document.getElementById("articleView").dataset.from = "guide";
+  }
+
+  // articleView back батырмасын реттеу
+  document.addEventListener("click", e => {
+    // ештеңе өзгертпейміз, closeArticle өзі news-ке қайтарады
+  });
+
+  /* ===== АККАУНТ ===== */
   function switchAuth(mode){
     document.getElementById("tabLogin").classList.toggle("active", mode==="login");
     document.getElementById("tabRegister").classList.toggle("active", mode==="register");
@@ -512,12 +690,8 @@
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const phone = document.getElementById("regPhone").value.trim();
     const pass = document.getElementById("regPass").value;
-
-    if(users.find(u => u.email === email)){
-      alert("Бұл email тіркеліп қойған. Кіру бетіне өтіңіз."); return;
-    }
-    const user = {name, email, phone, pass};
-    users.push(user);
+    if(users.find(u => u.email === email)){ alert("Бұл email тіркеліп қойған. Кіру бетіне өтіңіз."); return; }
+    users.push({name, email, phone, pass});
     saveUsers();
     currentUser = {name, email, phone};
     saveCurrentUser();
@@ -550,7 +724,7 @@
 
   /* ===== КАБИНЕТ ===== */
   function openCabinet(){
-    closeAllViews();
+    hideAllViews();
     document.getElementById("cabinetView").classList.add("open");
     document.body.style.overflow = "hidden";
     setActiveNav("navCabinet");
@@ -571,7 +745,6 @@
       `;
       return;
     }
-
     const myList = properties.filter(p => p.mine);
     box.innerHTML = `
       <div class="profile-box">
@@ -584,7 +757,6 @@
       <div class="cards" id="cabinetList"></div>
       <button class="submit-btn secondary" onclick="logout()" style="margin-top:16px;">Шығу</button>
     `;
-
     const listBox = document.getElementById("cabinetList");
     if(!myList.length){
       listBox.innerHTML = '<div class="empty-state">Сіз әзірге хабарландыру қоспадыңыз 👤<br>+ Жарнама батырмасын басыңыз.</div>';
