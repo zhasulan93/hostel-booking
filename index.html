@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Qamqor Home — Қазақстандағы жылжымайтын мүлік</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#16213e;line-height:1.5;padding-bottom:76px;}
@@ -145,7 +146,6 @@
   .agent-stat span{font-size:10.5px;color:#6b7a8f;}
   .agent-phone{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:14px;cursor:pointer;}
 
-  /* MESSAGES */
   .chat-item{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;display:flex;gap:12px;align-items:center;}
   .chat-item:active{transform:scale(.98);}
   .chat-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
@@ -200,18 +200,16 @@
   </div>
 
   <h2 class="section-title">Ыстық ұсыныстар</h2>
-  <div class="cards" id="propertyList"></div>
+  <div class="cards" id="propertyList"><div class="empty-state">Жүктелуде...</div></div>
 
   <div class="footer">Qamqor Home © 2026</div>
 </main>
 
-<!-- DEAL MODAL -->
 <div class="modal" id="dealModal">
   <div class="modal-header"><div class="modal-title" id="dealTitle">Сату</div><button class="modal-close" onclick="closeModal('dealModal')">✕</button></div>
   <div class="modal-body"><div class="sub-list" id="dealList"></div></div>
 </div>
 
-<!-- RESULTS -->
 <div class="results-view" id="resultsView">
   <div class="results-header">
     <button class="back-btn" onclick="closeResults()">←</button>
@@ -226,38 +224,32 @@
   <div class="results-list" id="resultsList"></div>
 </div>
 
-<!-- FAVORITES -->
 <div class="results-view" id="favView">
   <div class="results-header"><button class="back-btn" onclick="closeFav()">←</button><div class="results-title">Таңдаулылар</div></div>
   <div class="results-count" id="favCount">0 хабарландыру</div>
   <div class="results-list" id="favList"></div>
 </div>
 
-<!-- CABINET -->
 <div class="results-view" id="cabinetView">
   <div class="results-header"><button class="back-btn" onclick="closeCabinet()">←</button><div class="results-title">Кабинет</div></div>
   <div id="cabinetContent" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
-<!-- NEWS VIEW -->
 <div class="results-view" id="newsView">
   <div class="results-header"><button class="back-btn" onclick="closeNews()">←</button><div class="results-title">Жаңалықтар</div></div>
   <div id="newsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
-<!-- ARTICLE VIEW -->
 <div class="results-view" id="articleView">
   <div class="results-header"><button class="back-btn" onclick="closeArticle()">←</button><div class="results-title" id="articleTitle">Мақала</div></div>
   <div style="padding:16px;max-width:640px;margin:0 auto;"><div class="article-body" id="articleContent"></div></div>
 </div>
 
-<!-- GUIDE VIEW -->
 <div class="results-view" id="guideView">
   <div class="results-header"><button class="back-btn" onclick="closeGuide()">←</button><div class="results-title">Гид</div></div>
   <div id="guideList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
-<!-- VALUATION VIEW -->
 <div class="results-view" id="valuationView">
   <div class="results-header"><button class="back-btn" onclick="closeValuation()">←</button><div class="results-title">Пәтерді бағалау</div></div>
   <div style="padding:16px;max-width:640px;margin:0 auto;">
@@ -289,19 +281,16 @@
   </div>
 </div>
 
-<!-- AGENTS VIEW -->
 <div class="results-view" id="agentsView">
   <div class="results-header"><button class="back-btn" onclick="closeAgents()">←</button><div class="results-title">Агенттер</div></div>
   <div id="agentsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
-<!-- MESSAGES VIEW -->
 <div class="results-view" id="messagesView">
   <div class="results-header"><button class="back-btn" onclick="closeMessages()">←</button><div class="results-title">Хабарламалар</div></div>
   <div id="messagesList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
-<!-- CHAT VIEW -->
 <div class="results-view" id="chatView">
   <div class="results-header">
     <button class="back-btn" onclick="closeChat()">←</button>
@@ -314,7 +303,6 @@
   </div>
 </div>
 
-<!-- FILTER MODAL -->
 <div class="modal" id="filterModal">
   <div class="modal-header"><div class="modal-title">Сүзгі</div><button class="modal-close" onclick="closeModal('filterModal')">✕</button></div>
   <div class="modal-body">
@@ -346,7 +334,6 @@
   </div>
 </div>
 
-<!-- AUTH MODAL -->
 <div class="modal" id="authModal">
   <div class="modal-header"><div class="modal-title">Аккаунт</div><button class="modal-close" onclick="closeModal('authModal')">✕</button></div>
   <div class="modal-body">
@@ -369,7 +356,6 @@
   </div>
 </div>
 
-<!-- AD FORM MODAL -->
 <div class="modal" id="adModal">
   <div class="modal-header"><div class="modal-title">Жарнама жариялау</div><button class="modal-close" onclick="closeModal('adModal')">✕</button></div>
   <div class="modal-body">
@@ -413,20 +399,10 @@
 </nav>
 
 <script>
-  const DEFAULT_PROPERTIES = [
-    {id:1, title:"2 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Алматы", area:"65 м²", areaNum:65, rooms:2, price:18500000, phone:"+7 701 123 45 67", badge:"Сату", fav:false, mine:false, ownerEmail:"demo1@qamqor.kz"},
-    {id:2, title:"1 бөлмелі пәтер", type:"Пәтер", deal:"jal", city:"Астана", area:"38 м²", areaNum:38, rooms:1, price:150000, phone:"+7 702 987 65 43", badge:"Жалға", fav:false, mine:false, ownerEmail:"demo2@qamqor.kz"},
-    {id:3, title:"Жеке үй", type:"Үй", deal:"sat", city:"Шымкент", area:"120 м²", areaNum:120, rooms:4, price:35000000, phone:"+7 705 555 11 22", badge:"Сату", fav:false, mine:false, ownerEmail:"demo3@qamqor.kz"},
-    {id:4, title:"Жер учаскесі", type:"Жер учаскесі", deal:"sat", city:"Қарағанды", area:"6 сотық", areaNum:600, rooms:0, price:8000000, phone:"+7 707 333 44 55", badge:"Сату", fav:false, mine:false, ownerEmail:"demo4@qamqor.kz"},
-    {id:5, title:"3 бөлмелі пәтер", type:"Пәтер", deal:"sat", city:"Астана", area:"82 м²", areaNum:82, rooms:3, price:42000000, phone:"+7 708 111 22 33", badge:"Сату", fav:false, mine:false, ownerEmail:"demo5@qamqor.kz"},
-    {id:6, title:"Коммерциялық ғимарат", type:"Коммерциялық ғимарат", deal:"jal", city:"Алматы", area:"210 м²", areaNum:210, rooms:0, price:850000, phone:"+7 701 222 33 44", badge:"Жалға", fav:false, mine:false, ownerEmail:"demo6@qamqor.kz"}
-  ];
-
-  let properties = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem("qamqor_properties"));
-    properties = Array.isArray(saved) && saved.length ? saved : DEFAULT_PROPERTIES;
-  } catch(e) { properties = DEFAULT_PROPERTIES; }
+  /* ===== SUPABASE ===== */
+  const SUPABASE_URL = "https://pblpblkudwfblaospqqv.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_hNnQVyABYh--Dno1d0vNHQ_ur69Uqpv";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const NEWS_DATA = [
     {id:1, icon:"📈", title:"Қазақстанда баспана бағасы қалай өзгерді?", date:"2026 жыл, желтоқсан", content:"Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."},
@@ -453,27 +429,25 @@
     {id:6, name:"Асхат Тоқтаров", city:"Қарағанды", exp:"4 жыл", deals:"60+", phone:"+7 701 666 77 88"}
   ];
 
+  let properties = [];
   let users = [];
   try { users = JSON.parse(localStorage.getItem("qamqor_users")) || []; } catch(e) { users = []; }
   let currentUser = null;
   try { currentUser = JSON.parse(localStorage.getItem("qamqor_current_user")) || null; } catch(e) { currentUser = null; }
-
-  /* ===== ХАБАРЛАМАЛАР ===== */
   let chats = [];
   try { chats = JSON.parse(localStorage.getItem("qamqor_chats")) || []; } catch(e) { chats = []; }
   let activeChatId = null;
 
-  function saveProperties(){ try{ localStorage.setItem("qamqor_properties", JSON.stringify(properties)); }catch(e){} }
+  let currentDeal = "sat";
+  let currentType = "";
+  let filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
+
   function saveUsers(){ try{ localStorage.setItem("qamqor_users", JSON.stringify(users)); }catch(e){} }
   function saveCurrentUser(){ try{
     if(currentUser) localStorage.setItem("qamqor_current_user", JSON.stringify(currentUser));
     else localStorage.removeItem("qamqor_current_user");
   }catch(e){} }
   function saveChats(){ try{ localStorage.setItem("qamqor_chats", JSON.stringify(chats)); }catch(e){} }
-
-  let currentDeal = "sat";
-  let currentType = "";
-  let filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
 
   function formatPrice(p, deal){
     if(deal === "jal") return p.toLocaleString("ru-RU") + " ₸/ай";
@@ -485,6 +459,41 @@
   function formatTime(ts){
     const d = new Date(ts);
     return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
+  }
+
+  /* ===== SUPABASE-ТЕН ДЕРЕКТЕРДІ ЖҮКТЕУ ===== */
+  async function loadPropertiesFromDB(){
+    const box = document.getElementById("propertyList");
+    if(box) box.innerHTML = '<div class="empty-state">Жүктелуде...</div>';
+    try {
+      const { data, error } = await supabase
+        .from("properties")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if(error) throw error;
+      properties = (data || []).map(row => ({
+        id: row.id,
+        title: row.title,
+        type: row.property_type,
+        deal: row.deal_type,
+        city: row.city,
+        address: row.address || "",
+        area: row.area || "—",
+        areaNum: row.area_num || 0,
+        rooms: row.rooms || 0,
+        price: row.price,
+        phone: row.phone,
+        desc: row.description || "",
+        badge: row.deal_type === "sat" ? "Сату" : "Жалға",
+        fav: false,
+        mine: currentUser ? (row.owner_email === currentUser.email) : false,
+        ownerEmail: row.owner_email || ""
+      }));
+      renderHomeCards();
+    } catch(err){
+      console.error(err);
+      if(box) box.innerHTML = '<div class="empty-state">Деректерді жүктеу қатесі 😔<br>' + (err.message || "") + '</div>';
+    }
   }
 
   function cardHTML(p, showDelete){
@@ -512,13 +521,13 @@
   function renderHomeCards(){
     const box = document.getElementById("propertyList");
     if(!box) return;
-    if(!properties.length){ box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔</div>'; return; }
+    if(!properties.length){ box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔<br>Бірінші болып қосыңыз!</div>'; return; }
     box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
 
   function toggleFav(id, btn){
     const p = properties.find(x => x.id === id);
-    if(p){ p.fav = !p.fav; saveProperties(); btn.textContent = p.fav ? "❤️" : "🤍"; renderFav(); }
+    if(p){ p.fav = !p.fav; btn.textContent = p.fav ? "❤️" : "🤍"; }
   }
 
   function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
@@ -922,7 +931,6 @@
     input.value = "";
     renderChatMessages();
 
-    // Автожауап (демо)
     setTimeout(() => {
       chat.messages.push({
         text: "Рақмет хабарласқаныңызға! Мүлік туралы толығырақ айтып берейін бе?",
@@ -958,6 +966,7 @@
     renderCabinet();
     document.getElementById("registerForm").reset();
     alert("✅ Сәтті тіркелдіңіз! Қош келдіңіз, " + name);
+    loadPropertiesFromDB();
   }
 
   function handleLogin(e){
@@ -972,6 +981,7 @@
     renderCabinet();
     document.getElementById("loginForm").reset();
     alert("Қош келдіңіз, " + user.name + "!");
+    loadPropertiesFromDB();
   }
 
   function logout(){
@@ -979,6 +989,7 @@
     saveCurrentUser();
     renderCabinet();
     alert("Сіз шықтыңыз.");
+    loadPropertiesFromDB();
   }
 
   /* ===== КАБИНЕТ ===== */
@@ -1024,12 +1035,18 @@
     }
   }
 
-  function deleteAd(id){
+  async function deleteAd(id){
     if(!confirm("Бұл хабарландыруды өшіргіңіз келе ме?")) return;
-    properties = properties.filter(p => p.id !== id);
-    saveProperties();
-    renderCabinet();
-    renderHomeCards();
+    try {
+      const { error } = await supabase.from("properties").delete().eq("id", id);
+      if(error) throw error;
+      properties = properties.filter(p => p.id !== id);
+      renderCabinet();
+      renderHomeCards();
+      alert("✅ Хабарландыру өшірілді");
+    } catch(err){
+      alert("Өшіру қатесі: " + (err.message || ""));
+    }
   }
 
   function openAuth(){
@@ -1050,7 +1067,7 @@
     openModal("adModal");
   }
 
-  function submitAd(e){
+  async function submitAd(e){
     e.preventDefault();
     if(!currentUser){ alert("Алдымен жүйеге кіріңіз."); return; }
     const deal = document.getElementById("adDeal").value;
@@ -1064,24 +1081,36 @@
     const desc = document.getElementById("adDesc").value;
     const phone = document.getElementById("adPhone").value;
 
-    const newProp = {
-      id: Date.now(),
-      title: (rooms ? rooms + " бөлмелі " : "") + type,
-      type, deal, city, address, area: areaRaw, areaNum, rooms, price, desc, phone,
-      badge: deal === "sat" ? "Сату" : "Жалға",
-      fav: false, mine: true, ownerEmail: currentUser.email
-    };
+    try {
+      const { data, error } = await supabase.from("properties").insert([{
+        title: (rooms ? rooms + " бөлмелі " : "") + type,
+        description: desc,
+        property_type: type,
+        deal_type: deal,
+        city: city,
+        address: address,
+        price: price,
+        rooms: rooms,
+        area: areaRaw,
+        area_num: areaNum,
+        phone: phone,
+        owner_email: currentUser.email
+      }]).select();
 
-    properties.unshift(newProp);
-    saveProperties();
-    renderHomeCards();
-    closeModal("adModal");
-    document.getElementById("adForm").reset();
-    alert("✅ Хабарландыру қосылды! «Кабинет» бөлімінен көре аласыз.");
+      if(error) throw error;
+      closeModal("adModal");
+      document.getElementById("adForm").reset();
+      alert("✅ Хабарландыру Supabase-ке қосылды!");
+      await loadPropertiesFromDB();
+      renderCabinet();
+    } catch(err){
+      console.error(err);
+      alert("Қате: " + (err.message || "Белгісіз қате"));
+    }
   }
 
   /* ===== ІСКЕ ҚОСУ ===== */
-  renderHomeCards();
+  loadPropertiesFromDB();
   updateMsgBadge();
 </script>
 </body>
