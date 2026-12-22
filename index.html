@@ -82,6 +82,7 @@
   .form-row .form-group{flex:1;}
   .submit-btn{width:100%;padding:15px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(243,156,18,.4);margin-top:8px;}
   .submit-btn:active{transform:scale(.98);}
+  .submit-btn.secondary{background:#eef1f7;color:#5a6b85;box-shadow:none;}
 
   .results-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:150;overflow-y:auto;display:none;padding-bottom:76px;}
   .results-view.open{display:block;}
@@ -101,6 +102,16 @@
 
   .empty-state{text-align:center;padding:40px 16px;color:#8496b0;font-size:14px;}
   .footer{text-align:center;padding:20px 16px;font-size:12px;color:#8496b0;}
+
+  /* AUTH */
+  .auth-tabs{display:flex;gap:8px;margin-bottom:16px;}
+  .auth-tab{flex:1;padding:12px;border-radius:10px;border:none;background:#eef1f7;font-weight:700;font-size:14px;color:#5a6b85;cursor:pointer;}
+  .auth-tab.active{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;}
+
+  .profile-box{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(22,33,62,.06);text-align:center;margin-bottom:16px;}
+  .profile-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+  .profile-name{font-size:18px;font-weight:800;margin-bottom:4px;}
+  .profile-info{font-size:13px;color:#6b7a8f;margin-bottom:4px;}
 </style>
 </head>
 <body>
@@ -109,42 +120,29 @@
   <div class="logo">Qamqor <span>Home</span></div>
   <div class="header-right">
     <button class="lang-btn">ҚАЗ</button>
-    <button class="add-btn" onclick="openAdForm()">+ Жарнама</button>
+    <button class="add-btn" onclick="tryOpenAd()">+ Жарнама</button>
   </div>
 </header>
 
 <main class="main">
   <div class="cat-grid">
-    <div class="cat-card" onclick="openDeal('sat')">
-      <div class="cat-text">Сату</div>
-      <div class="cat-icon">🔑</div>
-    </div>
-    <div class="cat-card tall" onclick="openDeal('new')">
-      <div class="cat-text">Жаңа ғимараттар</div>
-      <div class="cat-icon">🏗️</div>
-    </div>
-    <div class="cat-card" onclick="openDeal('jal')">
-      <div class="cat-text">Жалға беру</div>
-      <div class="cat-icon">🛋️</div>
-    </div>
+    <div class="cat-card" onclick="openDeal('sat')"><div class="cat-text">Сату</div><div class="cat-icon">🔑</div></div>
+    <div class="cat-card tall" onclick="openDeal('new')"><div class="cat-text">Жаңа ғимараттар</div><div class="cat-icon">🏗️</div></div>
+    <div class="cat-card" onclick="openDeal('jal')"><div class="cat-text">Жалға беру</div><div class="cat-icon">🛋️</div></div>
   </div>
 
   <div class="quick-actions">
-    <div class="quick-item" onclick="alert('Жаңалықтар бөлімі кейін қосылады 📰')">
-      <span class="quick-icon">📰</span>
-      <span class="quick-label">Жаңалықтар</span>
+    <div class="quick-item" onclick="alert('Жаңалықтар бөлімі келесі қадамда 📰')">
+      <span class="quick-icon">📰</span><span class="quick-label">Жаңалықтар</span>
     </div>
-    <div class="quick-item" onclick="alert('Бағалау бөлімі кейін қосылады 📊')">
-      <span class="quick-icon">📊</span>
-      <span class="quick-label">Бағалау</span>
+    <div class="quick-item" onclick="alert('Бағалау бөлімі келесі қадамда 📊')">
+      <span class="quick-icon">📊</span><span class="quick-label">Бағалау</span>
     </div>
-    <div class="quick-item" onclick="alert('Агенттер бөлімі кейін қосылады 👥')">
-      <span class="quick-icon">👥</span>
-      <span class="quick-label">Агенттер</span>
+    <div class="quick-item" onclick="alert('Агенттер бөлімі келесі қадамда 👥')">
+      <span class="quick-icon">👥</span><span class="quick-label">Агенттер</span>
     </div>
-    <div class="quick-item" onclick="alert('Гид бөлімі кейін қосылады 💡')">
-      <span class="quick-icon">💡</span>
-      <span class="quick-label">Гид</span>
+    <div class="quick-item" onclick="alert('Гид бөлімі келесі қадамда 💡')">
+      <span class="quick-icon">💡</span><span class="quick-label">Гид</span>
     </div>
   </div>
 
@@ -152,7 +150,7 @@
     <div class="banner-text">
       <h3>Пәтерді тәулікке брондау</h3>
       <p>Онлайн брондау — ыңғайлы және жылдам</p>
-      <button class="banner-btn" onclick="alert('Брондау бөлімі кейін қосылады 📅')">Күндерді таңдау</button>
+      <button class="banner-btn" onclick="alert('Брондау кейін қосылады 📅')">Күндерді таңдау</button>
     </div>
     <div class="banner-icon">📅</div>
   </div>
@@ -165,16 +163,11 @@
 
 <!-- DEAL MODAL -->
 <div class="modal" id="dealModal">
-  <div class="modal-header">
-    <div class="modal-title" id="dealTitle">Сату</div>
-    <button class="modal-close" onclick="closeModal('dealModal')">✕</button>
-  </div>
-  <div class="modal-body">
-    <div class="sub-list" id="dealList"></div>
-  </div>
+  <div class="modal-header"><div class="modal-title" id="dealTitle">Сату</div><button class="modal-close" onclick="closeModal('dealModal')">✕</button></div>
+  <div class="modal-body"><div class="sub-list" id="dealList"></div></div>
 </div>
 
-<!-- RESULTS VIEW -->
+<!-- RESULTS -->
 <div class="results-view" id="resultsView">
   <div class="results-header">
     <button class="back-btn" onclick="closeResults()">←</button>
@@ -189,35 +182,27 @@
   <div class="results-list" id="resultsList"></div>
 </div>
 
-<!-- FAVORITES VIEW -->
+<!-- FAVORITES -->
 <div class="results-view" id="favView">
-  <div class="results-header">
-    <button class="back-btn" onclick="closeFav()">←</button>
-    <div class="results-title">Таңдаулылар</div>
-  </div>
+  <div class="results-header"><button class="back-btn" onclick="closeFav()">←</button><div class="results-title">Таңдаулылар</div></div>
   <div class="results-count" id="favCount">0 хабарландыру</div>
   <div class="results-list" id="favList"></div>
 </div>
 
-<!-- CABINET VIEW -->
+<!-- CABINET -->
 <div class="results-view" id="cabinetView">
   <div class="results-header">
     <button class="back-btn" onclick="closeCabinet()">←</button>
-    <div class="results-title">Менің кабинетім</div>
+    <div class="results-title">Кабинет</div>
   </div>
-  <div class="results-count" id="cabinetCount">0 хабарландыру</div>
-  <div class="results-list" id="cabinetList"></div>
+  <div id="cabinetContent" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <!-- FILTER MODAL -->
 <div class="modal" id="filterModal">
-  <div class="modal-header">
-    <div class="modal-title">Сүзгі</div>
-    <button class="modal-close" onclick="closeModal('filterModal')">✕</button>
-  </div>
+  <div class="modal-header"><div class="modal-title">Сүзгі</div><button class="modal-close" onclick="closeModal('filterModal')">✕</button></div>
   <div class="modal-body">
-    <div class="form-group">
-      <label class="form-label">Қала</label>
+    <div class="form-group"><label class="form-label">Қала</label>
       <select class="form-select" id="fCity">
         <option value="">Барлығы</option>
         <option>Алматы</option><option>Астана</option><option>Шымкент</option>
@@ -226,8 +211,7 @@
         <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
       </select>
     </div>
-    <div class="form-group">
-      <label class="form-label">Бөлме саны</label>
+    <div class="form-group"><label class="form-label">Бөлме саны</label>
       <div class="filter-chips" id="fRooms">
         <div class="filter-chip active" data-rooms="">Барлығы</div>
         <div class="filter-chip" data-rooms="1">1</div>
@@ -237,50 +221,54 @@
       </div>
     </div>
     <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Баға (мин)</label>
-        <input type="number" class="form-input" id="fMin" placeholder="0">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Баға (макс)</label>
-        <input type="number" class="form-input" id="fMax" placeholder="Шексіз">
-      </div>
+      <div class="form-group"><label class="form-label">Баға (мин)</label><input type="number" class="form-input" id="fMin" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Баға (макс)</label><input type="number" class="form-input" id="fMax" placeholder="Шексіз"></div>
     </div>
-    <div class="form-group">
-      <label class="form-label">Аудан (м², мин)</label>
-      <input type="number" class="form-input" id="fArea" placeholder="0">
-    </div>
+    <div class="form-group"><label class="form-label">Аудан (м², мин)</label><input type="number" class="form-input" id="fArea" placeholder="0"></div>
     <button class="submit-btn" onclick="applyFilter()">Сүзгіні қолдану</button>
-    <button class="submit-btn" style="background:#eef1f7;color:#5a6b85;box-shadow:none;margin-top:8px;" onclick="resetFilter()">Тазалау</button>
+    <button class="submit-btn secondary" onclick="resetFilter()">Тазалау</button>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="authModal">
+  <div class="modal-header"><div class="modal-title">Аккаунт</div><button class="modal-close" onclick="closeModal('authModal')">✕</button></div>
+  <div class="modal-body">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Кіру</button>
+      <button class="auth-tab" id="tabRegister" onclick="switchAuth('register')">Тіркелу</button>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="loginEmail" placeholder="name@mail.com" required></div>
+      <div class="form-group"><label class="form-label">Құпиясөз *</label><input type="password" class="form-input" id="loginPass" placeholder="••••••" required></div>
+      <button type="submit" class="submit-btn">Кіру</button>
+    </form>
+
+    <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+      <div class="form-group"><label class="form-label">Атыңыз *</label><input type="text" class="form-input" id="regName" placeholder="Асхат" required></div>
+      <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="regEmail" placeholder="name@mail.com" required></div>
+      <div class="form-group"><label class="form-label">Телефон *</label><input type="tel" class="form-input" id="regPhone" placeholder="+7 701 123 45 67" required></div>
+      <div class="form-group"><label class="form-label">Құпиясөз *</label><input type="password" class="form-input" id="regPass" placeholder="Кем дегенде 4 таңба" minlength="4" required></div>
+      <button type="submit" class="submit-btn">Тіркелу</button>
+    </form>
   </div>
 </div>
 
 <!-- AD FORM MODAL -->
 <div class="modal" id="adModal">
-  <div class="modal-header">
-    <div class="modal-title">Жарнама жариялау</div>
-    <button class="modal-close" onclick="closeModal('adModal')">✕</button>
-  </div>
+  <div class="modal-header"><div class="modal-title">Жарнама жариялау</div><button class="modal-close" onclick="closeModal('adModal')">✕</button></div>
   <div class="modal-body">
     <form id="adForm" onsubmit="submitAd(event)">
-      <div class="form-group">
-        <label class="form-label">Мәміле түрі</label>
-        <select class="form-select" id="adDeal">
-          <option value="sat">Сату</option>
-          <option value="jal">Жалға беру</option>
-        </select>
+      <div class="form-group"><label class="form-label">Мәміле түрі</label>
+        <select class="form-select" id="adDeal"><option value="sat">Сату</option><option value="jal">Жалға беру</option></select>
       </div>
-      <div class="form-group">
-        <label class="form-label">Мүлік түрі</label>
+      <div class="form-group"><label class="form-label">Мүлік түрі</label>
         <select class="form-select" id="adType">
-          <option>Пәтер</option>
-          <option>Үй</option>
-          <option>Жер учаскесі</option>
-          <option>Коммерциялық ғимарат</option>
+          <option>Пәтер</option><option>Үй</option><option>Жер учаскесі</option><option>Коммерциялық ғимарат</option>
         </select>
       </div>
-      <div class="form-group">
-        <label class="form-label">Қала *</label>
+      <div class="form-group"><label class="form-label">Қала *</label>
         <select class="form-select" id="adCity" required>
           <option value="">Қала таңдаңыз</option>
           <option>Алматы</option><option>Астана</option><option>Шымкент</option>
@@ -289,57 +277,25 @@
           <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
         </select>
       </div>
-      <div class="form-group">
-        <label class="form-label">Мекенжай *</label>
-        <input type="text" class="form-input" id="adAddress" placeholder="Мысалы: Абай даңғылы, 15" required>
-      </div>
+      <div class="form-group"><label class="form-label">Мекенжай *</label><input type="text" class="form-input" id="adAddress" placeholder="Мысалы: Абай даңғылы, 15" required></div>
       <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Баға (₸) *</label>
-          <input type="number" class="form-input" id="adPrice" placeholder="18500000" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Бөлме саны</label>
-          <input type="number" class="form-input" id="adRooms" placeholder="2" min="0">
-        </div>
+        <div class="form-group"><label class="form-label">Баға (₸) *</label><input type="number" class="form-input" id="adPrice" placeholder="18500000" required></div>
+        <div class="form-group"><label class="form-label">Бөлме саны</label><input type="number" class="form-input" id="adRooms" placeholder="2" min="0"></div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Ауданы</label>
-        <input type="text" class="form-input" id="adArea" placeholder="65 м²">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Сипаттама</label>
-        <textarea class="form-textarea" id="adDesc" placeholder="Мүлік туралы қосымша ақпарат..."></textarea>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Телефон *</label>
-        <input type="tel" class="form-input" id="adPhone" placeholder="+7 701 123 45 67" required>
-      </div>
+      <div class="form-group"><label class="form-label">Ауданы</label><input type="text" class="form-input" id="adArea" placeholder="65 м²"></div>
+      <div class="form-group"><label class="form-label">Сипаттама</label><textarea class="form-textarea" id="adDesc" placeholder="Мүлік туралы қосымша ақпарат..."></textarea></div>
+      <div class="form-group"><label class="form-label">Телефон *</label><input type="tel" class="form-input" id="adPhone" placeholder="+7 701 123 45 67" required></div>
       <button type="submit" class="submit-btn">Жариялау</button>
     </form>
   </div>
 </div>
 
 <nav class="bottom-nav">
-  <div class="nav-item active" id="navHome" onclick="closeAllViews()">
-    <span class="nav-icon">🏠</span>
-    <span>Басты бет</span>
-  </div>
-  <div class="nav-item" id="navFav" onclick="openFav()">
-    <span class="nav-icon">🤍</span>
-    <span>Таңдаулы</span>
-  </div>
-  <div class="nav-item" onclick="openAdForm()">
-    <div class="nav-add">+</div>
-  </div>
-  <div class="nav-item" onclick="alert('Хабарламалар кейін қосылады 💬')">
-    <span class="nav-icon">💬</span>
-    <span>Хабарлама</span>
-  </div>
-  <div class="nav-item" id="navCabinet" onclick="openCabinet()">
-    <span class="nav-icon">👤</span>
-    <span>Кабинет</span>
-  </div>
+  <div class="nav-item active" id="navHome" onclick="closeAllViews()"><span class="nav-icon">🏠</span><span>Басты бет</span></div>
+  <div class="nav-item" id="navFav" onclick="openFav()"><span class="nav-icon">🤍</span><span>Таңдаулы</span></div>
+  <div class="nav-item" onclick="tryOpenAd()"><div class="nav-add">+</div></div>
+  <div class="nav-item" onclick="alert('Хабарламалар келесі қадамда 💬')"><span class="nav-icon">💬</span><span>Хабарлама</span></div>
+  <div class="nav-item" id="navCabinet" onclick="openCabinet()"><span class="nav-icon">👤</span><span>Кабинет</span></div>
 </nav>
 
 <script>
@@ -356,13 +312,25 @@
   try {
     const saved = JSON.parse(localStorage.getItem("qamqor_properties"));
     properties = Array.isArray(saved) && saved.length ? saved : DEFAULT_PROPERTIES;
-  } catch(e) {
-    properties = DEFAULT_PROPERTIES;
-  }
+  } catch(e) { properties = DEFAULT_PROPERTIES; }
 
-  function saveProperties(){
-    try { localStorage.setItem("qamqor_properties", JSON.stringify(properties)); } catch(e){}
-  }
+  /* ===== АККАУНТТАР ===== */
+  let users = [];
+  try {
+    users = JSON.parse(localStorage.getItem("qamqor_users")) || [];
+  } catch(e) { users = []; }
+
+  let currentUser = null;
+  try {
+    currentUser = JSON.parse(localStorage.getItem("qamqor_current_user")) || null;
+  } catch(e) { currentUser = null; }
+
+  function saveProperties(){ try{ localStorage.setItem("qamqor_properties", JSON.stringify(properties)); }catch(e){} }
+  function saveUsers(){ try{ localStorage.setItem("qamqor_users", JSON.stringify(users)); }catch(e){} }
+  function saveCurrentUser(){ try{
+    if(currentUser) localStorage.setItem("qamqor_current_user", JSON.stringify(currentUser));
+    else localStorage.removeItem("qamqor_current_user");
+  }catch(e){} }
 
   let currentDeal = "sat";
   let currentType = "";
@@ -397,21 +365,13 @@
   function renderHomeCards(){
     const box = document.getElementById("propertyList");
     if(!box) return;
-    if(!properties.length){
-      box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔</div>';
-      return;
-    }
+    if(!properties.length){ box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔</div>'; return; }
     box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
 
   function toggleFav(id, btn){
     const p = properties.find(x => x.id === id);
-    if(p){
-      p.fav = !p.fav;
-      saveProperties();
-      btn.textContent = p.fav ? "❤️" : "🤍";
-      renderFav();
-    }
+    if(p){ p.fav = !p.fav; saveProperties(); btn.textContent = p.fav ? "❤️" : "🤍"; renderFav(); }
   }
 
   function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
@@ -431,32 +391,23 @@
     setActiveNav("navHome");
   }
 
-  /* ===== САТУ / ЖАЛҒА ТІЗІМІ ===== */
+  /* ===== САТУ / ЖАЛҒА ===== */
   function openDeal(deal){
     const list = document.getElementById("dealList");
     const title = document.getElementById("dealTitle");
-
     if(deal === "new"){
       title.textContent = "Жаңа ғимараттар";
       list.innerHTML = '<div class="empty-state">Жаңа ғимараттар бөлімі жақын арада қосылады 🏗️</div>';
-      openModal("dealModal");
-      return;
+      openModal("dealModal"); return;
     }
-
     currentDeal = deal;
     title.textContent = deal === "sat" ? "Сату" : "Жалға беру";
-
     const types = ["Пәтер","Үй","Жер учаскесі","Коммерциялық ғимарат"];
     list.innerHTML = types.map(t => {
       const count = properties.filter(p => p.deal === deal && p.type === t).length;
-      return `
-        <div class="sub-item" onclick="openResults('${t}')">
-          <span class="sub-item-name">${t}</span>
-          <span class="sub-item-count">${count} ›</span>
-        </div>
-      `;
+      return `<div class="sub-item" onclick="openResults('${t}')">
+        <span class="sub-item-name">${t}</span><span class="sub-item-count">${count} ›</span></div>`;
     }).join("");
-
     openModal("dealModal");
   }
 
@@ -469,11 +420,7 @@
     document.body.style.overflow = "hidden";
     renderResults();
   }
-
-  function closeResults(){
-    document.getElementById("resultsView").classList.remove("open");
-    document.body.style.overflow = "";
-  }
+  function closeResults(){ document.getElementById("resultsView").classList.remove("open"); document.body.style.overflow=""; }
 
   function getFiltered(){
     return properties.filter(p => {
@@ -495,10 +442,7 @@
     const list = getFiltered();
     document.getElementById("resultsCount").textContent = list.length + " хабарландыру";
     const box = document.getElementById("resultsList");
-    if(!list.length){
-      box.innerHTML = '<div class="empty-state">Ештеңе табылмады 😔<br>Сүзгіні өзгертіп көріңіз.</div>';
-      return;
-    }
+    if(!list.length){ box.innerHTML = '<div class="empty-state">Ештеңе табылмады 😔<br>Сүзгіні өзгертіп көріңіз.</div>'; return; }
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
@@ -508,12 +452,9 @@
     document.getElementById("fMin").value = filter.min || "";
     document.getElementById("fMax").value = filter.max === Infinity ? "" : filter.max;
     document.getElementById("fArea").value = filter.areaMin || "";
-    document.querySelectorAll("#fRooms .filter-chip").forEach(c => {
-      c.classList.toggle("active", c.dataset.rooms === filter.rooms);
-    });
+    document.querySelectorAll("#fRooms .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.rooms === filter.rooms));
     openModal("filterModal");
   }
-
   function applyFilter(){
     filter.city = document.getElementById("fCity").value;
     const activeRoom = document.querySelector("#fRooms .filter-chip.active");
@@ -522,10 +463,8 @@
     const maxVal = parseInt(document.getElementById("fMax").value);
     filter.max = maxVal ? maxVal : Infinity;
     filter.areaMin = parseInt(document.getElementById("fArea").value) || 0;
-    closeModal("filterModal");
-    renderResults();
+    closeModal("filterModal"); renderResults();
   }
-
   function resetFilter(){
     filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
     document.getElementById("fCity").value = "";
@@ -534,10 +473,8 @@
     document.getElementById("fArea").value = "";
     document.querySelectorAll("#fRooms .filter-chip").forEach(c => c.classList.remove("active"));
     document.querySelector('#fRooms .filter-chip[data-rooms=""]').classList.add("active");
-    closeModal("filterModal");
-    renderResults();
+    closeModal("filterModal"); renderResults();
   }
-
   document.querySelectorAll("#fRooms .filter-chip").forEach(chip => {
     chip.addEventListener("click", () => {
       document.querySelectorAll("#fRooms .filter-chip").forEach(c => c.classList.remove("active"));
@@ -553,16 +490,62 @@
     setActiveNav("navFav");
     renderFav();
   }
-  function closeFav(){ document.getElementById("favView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
   function renderFav(){
     const list = properties.filter(p => p.fav);
     document.getElementById("favCount").textContent = list.length + " хабарландыру";
     const box = document.getElementById("favList");
-    if(!list.length){
-      box.innerHTML = '<div class="empty-state">Таңдаулы әзірге бос 🤍<br>Жүрекшені басып, үйлерді сақтаңыз.</div>';
-      return;
-    }
+    if(!list.length){ box.innerHTML = '<div class="empty-state">Таңдаулы әзірге бос 🤍</div>'; return; }
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
+  }
+
+  /* ===== АККАУНТ: КІРУ / ТІРКЕЛУ ===== */
+  function switchAuth(mode){
+    document.getElementById("tabLogin").classList.toggle("active", mode==="login");
+    document.getElementById("tabRegister").classList.toggle("active", mode==="register");
+    document.getElementById("loginForm").style.display = mode==="login" ? "block" : "none";
+    document.getElementById("registerForm").style.display = mode==="register" ? "block" : "none";
+  }
+
+  function handleRegister(e){
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("regPhone").value.trim();
+    const pass = document.getElementById("regPass").value;
+
+    if(users.find(u => u.email === email)){
+      alert("Бұл email тіркеліп қойған. Кіру бетіне өтіңіз."); return;
+    }
+    const user = {name, email, phone, pass};
+    users.push(user);
+    saveUsers();
+    currentUser = {name, email, phone};
+    saveCurrentUser();
+    closeModal("authModal");
+    renderCabinet();
+    document.getElementById("registerForm").reset();
+    alert("✅ Сәтті тіркелдіңіз! Қош келдіңіз, " + name);
+  }
+
+  function handleLogin(e){
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPass").value;
+    const user = users.find(u => u.email === email && u.pass === pass);
+    if(!user){ alert("Email немесе құпиясөз қате."); return; }
+    currentUser = {name: user.name, email: user.email, phone: user.phone};
+    saveCurrentUser();
+    closeModal("authModal");
+    renderCabinet();
+    document.getElementById("loginForm").reset();
+    alert("Қош келдіңіз, " + user.name + "!");
+  }
+
+  function logout(){
+    currentUser = null;
+    saveCurrentUser();
+    renderCabinet();
+    alert("Сіз шықтыңыз.");
   }
 
   /* ===== КАБИНЕТ ===== */
@@ -574,15 +557,40 @@
     renderCabinet();
   }
   function closeCabinet(){ document.getElementById("cabinetView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
+
   function renderCabinet(){
-    const list = properties.filter(p => p.mine);
-    document.getElementById("cabinetCount").textContent = list.length + " хабарландыру";
-    const box = document.getElementById("cabinetList");
-    if(!list.length){
-      box.innerHTML = '<div class="empty-state">Сіз әзірге хабарландыру қоспадыңыз 👤<br>+ Жарнама батырмасын басыңыз.</div>';
+    const box = document.getElementById("cabinetContent");
+    if(!currentUser){
+      box.innerHTML = `
+        <div class="profile-box">
+          <div style="font-size:44px;">👤</div>
+          <div class="profile-name">Сіз жүйеге кірмегенсіз</div>
+          <div class="profile-info">Жарнама жариялау үшін тіркелу қажет</div>
+        </div>
+        <button class="submit-btn" onclick="openAuth()">Кіру / Тіркелу</button>
+      `;
       return;
     }
-    box.innerHTML = list.map(p => cardHTML(p, true)).join("");
+
+    const myList = properties.filter(p => p.mine);
+    box.innerHTML = `
+      <div class="profile-box">
+        <div class="profile-avatar">${currentUser.name.charAt(0).toUpperCase()}</div>
+        <div class="profile-name">${currentUser.name}</div>
+        <div class="profile-info">📧 ${currentUser.email}</div>
+        <div class="profile-info">📞 ${currentUser.phone}</div>
+      </div>
+      <h2 class="section-title">Менің хабарландыруларым (${myList.length})</h2>
+      <div class="cards" id="cabinetList"></div>
+      <button class="submit-btn secondary" onclick="logout()" style="margin-top:16px;">Шығу</button>
+    `;
+
+    const listBox = document.getElementById("cabinetList");
+    if(!myList.length){
+      listBox.innerHTML = '<div class="empty-state">Сіз әзірге хабарландыру қоспадыңыз 👤<br>+ Жарнама батырмасын басыңыз.</div>';
+    } else {
+      listBox.innerHTML = myList.map(p => cardHTML(p, true)).join("");
+    }
   }
 
   function deleteAd(id){
@@ -593,11 +601,27 @@
     renderHomeCards();
   }
 
+  function openAuth(){
+    closeModal("cabinetView");
+    openModal("authModal");
+    switchAuth("login");
+  }
+
   /* ===== ЖАРНАМА ФОРМАСЫ ===== */
-  function openAdForm(){ openModal("adModal"); }
+  function tryOpenAd(){
+    if(!currentUser){
+      if(confirm("Жарнама жариялау үшін тіркелу керек. Қазір тіркелу бетін ашайық па?")){
+        openModal("authModal");
+        switchAuth("register");
+      }
+      return;
+    }
+    openModal("adModal");
+  }
 
   function submitAd(e){
     e.preventDefault();
+    if(!currentUser){ alert("Алдымен жүйеге кіріңіз."); return; }
     const deal = document.getElementById("adDeal").value;
     const type = document.getElementById("adType").value;
     const city = document.getElementById("adCity").value;
@@ -614,7 +638,7 @@
       title: (rooms ? rooms + " бөлмелі " : "") + type,
       type, deal, city, address, area: areaRaw, areaNum, rooms, price, desc, phone,
       badge: deal === "sat" ? "Сату" : "Жалға",
-      fav: false, mine: true
+      fav: false, mine: true, ownerEmail: currentUser.email
     };
 
     properties.unshift(newProp);
@@ -622,7 +646,7 @@
     renderHomeCards();
     closeModal("adModal");
     document.getElementById("adForm").reset();
-    alert("✅ Хабарландыру сәтті қосылды! Оны «Кабинет» бөлімінен көре аласыз.");
+    alert("✅ Хабарландыру қосылды! «Кабинет» бөлімінен көре аласыз.");
   }
 
   /* ===== ІСКЕ ҚОСУ ===== */
