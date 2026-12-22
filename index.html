@@ -112,7 +112,6 @@
   .profile-name{font-size:18px;font-weight:800;margin-bottom:4px;}
   .profile-info{font-size:13px;color:#6b7a8f;margin-bottom:4px;}
 
-  /* NEWS & GUIDE */
   .news-item{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;transition:transform .2s;display:flex;gap:12px;align-items:center;}
   .news-item:active{transform:scale(.98);}
   .news-icon{font-size:32px;flex-shrink:0;}
@@ -124,6 +123,24 @@
   .article-body h1{font-size:20px;font-weight:800;margin-bottom:12px;color:#16213e;}
   .article-body p{font-size:14.5px;color:#3a4a63;margin-bottom:12px;line-height:1.7;}
   .article-body .article-icon{font-size:48px;text-align:center;margin-bottom:12px;}
+
+  /* VALUATION RESULT */
+  .valuation-result{background:linear-gradient(135deg,#16213e,#2c5f8a);border-radius:16px;padding:24px;color:#fff;text-align:center;margin-top:16px;box-shadow:0 8px 24px rgba(22,33,62,.25);}
+  .valuation-result h2{font-size:14px;opacity:.8;margin-bottom:8px;font-weight:600;}
+  .valuation-price{font-size:28px;font-weight:800;color:#ffd54f;margin-bottom:6px;}
+  .valuation-range{font-size:13px;opacity:.85;}
+
+  /* AGENTS */
+  .agent-card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(22,33,62,.06);margin-bottom:14px;}
+  .agent-top{display:flex;gap:14px;align-items:center;margin-bottom:12px;}
+  .agent-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .agent-name{font-size:16px;font-weight:800;margin-bottom:2px;}
+  .agent-city{font-size:12.5px;color:#6b7a8f;}
+  .agent-info{display:flex;gap:10px;margin-bottom:12px;}
+  .agent-stat{flex:1;background:#f4f6fb;border-radius:10px;padding:10px;text-align:center;}
+  .agent-stat b{display:block;font-size:15px;color:#e67e22;font-weight:800;}
+  .agent-stat span{font-size:10.5px;color:#6b7a8f;}
+  .agent-phone{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:10px;padding:12px;width:100%;font-weight:700;font-size:14px;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -147,10 +164,10 @@
     <div class="quick-item" onclick="openNews()">
       <span class="quick-icon">📰</span><span class="quick-label">Жаңалықтар</span>
     </div>
-    <div class="quick-item" onclick="alert('Бағалау бөлімі келесі қадамда 📊')">
+    <div class="quick-item" onclick="openValuation()">
       <span class="quick-icon">📊</span><span class="quick-label">Бағалау</span>
     </div>
-    <div class="quick-item" onclick="alert('Агенттер бөлімі келесі қадамда 👥')">
+    <div class="quick-item" onclick="openAgents()">
       <span class="quick-icon">👥</span><span class="quick-label">Агенттер</span>
     </div>
     <div class="quick-item" onclick="openGuide()">
@@ -239,6 +256,72 @@
   <div id="guideList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
+<!-- VALUATION VIEW -->
+<div class="results-view" id="valuationView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeValuation()">←</button>
+    <div class="results-title">Пәтерді бағалау</div>
+  </div>
+  <div style="padding:16px;max-width:640px;margin:0 auto;">
+    <div class="form-group">
+      <label class="form-label">Қала *</label>
+      <select class="form-select" id="vCity">
+        <option value="Алматы">Алматы</option>
+        <option value="Астана">Астана</option>
+        <option value="Шымкент">Шымкент</option>
+        <option value="Қарағанды">Қарағанды</option>
+        <option value="Ақтөбе">Ақтөбе</option>
+        <option value="Тараз">Тараз</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Бөлме саны *</label>
+        <select class="form-select" id="vRooms">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ауданы (м²) *</label>
+        <input type="number" class="form-input" id="vArea" placeholder="65" value="65" min="10">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Қабат</label>
+        <input type="number" class="form-input" id="vFloor" placeholder="5" value="5" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Құрылыс жылы</label>
+        <input type="number" class="form-input" id="vYear" placeholder="2015" value="2015" min="1950" max="2026">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Жөндеу жағдайы</label>
+      <select class="form-select" id="vCondition">
+        <option value="1.0">Жақсы (еурожөндеу)</option>
+        <option value="0.9">Орташа (қарапайым жөндеу)</option>
+        <option value="0.8">Ескі (жөндеу қажет)</option>
+      </select>
+    </div>
+    <button class="submit-btn" onclick="calculateValuation()">📊 Бағаны есептеу</button>
+    <div id="valuationResult"></div>
+  </div>
+</div>
+
+<!-- AGENTS VIEW -->
+<div class="results-view" id="agentsView">
+  <div class="results-header">
+    <button class="back-btn" onclick="closeAgents()">←</button>
+    <div class="results-title">Агенттер</div>
+  </div>
+  <div id="agentsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
+</div>
+
 <!-- FILTER MODAL -->
 <div class="modal" id="filterModal">
   <div class="modal-header"><div class="modal-title">Сүзгі</div><button class="modal-close" onclick="closeModal('filterModal')">✕</button></div>
@@ -279,13 +362,11 @@
       <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Кіру</button>
       <button class="auth-tab" id="tabRegister" onclick="switchAuth('register')">Тіркелу</button>
     </div>
-
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="loginEmail" placeholder="name@mail.com" required></div>
       <div class="form-group"><label class="form-label">Құпиясөз *</label><input type="password" class="form-input" id="loginPass" placeholder="••••••" required></div>
       <button type="submit" class="submit-btn">Кіру</button>
     </form>
-
     <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
       <div class="form-group"><label class="form-label">Атыңыз *</label><input type="text" class="form-input" id="regName" placeholder="Асхат" required></div>
       <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="regEmail" placeholder="name@mail.com" required></div>
@@ -355,66 +436,29 @@
     properties = Array.isArray(saved) && saved.length ? saved : DEFAULT_PROPERTIES;
   } catch(e) { properties = DEFAULT_PROPERTIES; }
 
-  /* ===== ЖАҢАЛЫҚТАР ДЕРЕКТЕРІ ===== */
   const NEWS_DATA = [
-    {
-      id: 1, icon: "📈",
-      title: "Қазақстанда баспана бағасы қалай өзгерді?",
-      date: "2026 жыл, желтоқсан",
-      content: "Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."
-    },
-    {
-      id: 2, icon: "🏗️",
-      title: "Жаңа тұрғын үй кешендері: неге назар аудару керек?",
-      date: "2026 жыл, қараша",
-      content: "Жаңа ғимараттардан пәтер сатып алу — тиімді инвестиция. Бірақ мердігердің сенімділігін тексеру маңызды.\n\nҚұрылыс рұқсаты, жобалық құжаттама, мердігердің бұрынғы нысандары — мұның бәрін тексеріп алыңыз.\n\nQamqor Home-да «Жаңа ғимараттар» бөлімі жақын арада іске қосылады."
-    },
-    {
-      id: 3, icon: "💰",
-      title: "Ипотека алу: қандай бағдарламалар бар?",
-      date: "2026 жыл, қазан",
-      content: "Қазақстанда бірнеше мемлекеттік ипотекалық бағдарлама жұмыс істейді. Олардың ішінде «7-20-25», «Баспана Хит», «Отбасы банк» бағдарламалары бар.\n\nӘр бағдарламаның талаптары әртүрлі: бастапқы жарна, пайыздық мөлшерлеме, мерзім.\n\nӨтініш бермес бұрын банкке барып, өз мүмкіндіктеріңізді алдын ала бағалатып алыңыз."
-    },
-    {
-      id: 4, icon: "🏘️",
-      title: "Жалға беру нарығындағы жаңа трендтер",
-      date: "2026 жыл, қыркүйек",
-      content: "Пәтер жалдау нарығында сұраныс артып келеді. Студенттер мен жас мамандар үшін шағын пәтерлерге сұраныс жоғары.\n\nЖалға берушілер үшін маңызды: келісімшарт жасау, депозит алу, коммуналдық төлемдерді нақтылау.\n\nЖалдаушыларға кеңес: пәтерді жалға алмас бұрын иесімен барлық шартты жазбаша бекітіңіз."
-    },
-    {
-      id: 5, icon: "📊",
-      title: "Жылжымайтын мүлікті бағалау: қалай дұрыс жасау керек?",
-      date: "2026 жыл, тамыз",
-      content: "Мүлікті сату немесе сатып алу алдында оның нақты нарықтық бағасын білу маңызды.\n\nБағалау үшін ұқсас мүліктердің бағасын салыстырыңыз, ауданның инфрақұрылымын ескеріңіз.\n\nQamqor Home-да «Бағалау» бөлімі жақын арада қосылады — ол сізге бағаны тез есептеуге көмектеседі."
-    }
+    {id:1, icon:"📈", title:"Қазақстанда баспана бағасы қалай өзгерді?", date:"2026 жыл, желтоқсан", content:"Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."},
+    {id:2, icon:"🏗️", title:"Жаңа тұрғын үй кешендері: неге назар аудару керек?", date:"2026 жыл, қараша", content:"Жаңа ғимараттардан пәтер сатып алу — тиімді инвестиция. Бірақ мердігердің сенімділігін тексеру маңызды.\n\nҚұрылыс рұқсаты, жобалық құжаттама, мердігердің бұрынғы нысандары — мұның бәрін тексеріп алыңыз.\n\nQamqor Home-да «Жаңа ғимараттар» бөлімі жақын арада іске қосылады."},
+    {id:3, icon:"💰", title:"Ипотека алу: қандай бағдарламалар бар?", date:"2026 жыл, қазан", content:"Қазақстанда бірнеше мемлекеттік ипотекалық бағдарлама жұмыс істейді. Олардың ішінде «7-20-25», «Баспана Хит», «Отбасы банк» бағдарламалары бар.\n\nӘр бағдарламаның талаптары әртүрлі: бастапқы жарна, пайыздық мөлшерлеме, мерзім.\n\nӨтініш бермес бұрын банкке барып, өз мүмкіндіктеріңізді алдын ала бағалатып алыңыз."},
+    {id:4, icon:"🏘️", title:"Жалға беру нарығындағы жаңа трендтер", date:"2026 жыл, қыркүйек", content:"Пәтер жалдау нарығында сұраныс артып келеді. Студенттер мен жас мамандар үшін шағын пәтерлерге сұраныс жоғары.\n\nЖалға берушілер үшін маңызды: келісімшарт жасау, депозит алу, коммуналдық төлемдерді нақтылау.\n\nЖалдаушыларға кеңес: пәтерді жалға алмас бұрын иесімен барлық шартты жазбаша бекітіңіз."},
+    {id:5, icon:"📊", title:"Жылжымайтын мүлікті бағалау: қалай дұрыс жасау керек?", date:"2026 жыл, тамыз", content:"Мүлікті сату немесе сатып алу алдында оның нақты нарықтық бағасын білу маңызды.\n\nБағалау үшін ұқсас мүліктердің бағасын салыстырыңыз, ауданның инфрақұрылымын ескеріңіз.\n\nQamqor Home-да «Бағалау» бөлімі жақын арада қосылады — ол сізге бағаны тез есептеуге көмектеседі."}
   ];
 
   const GUIDE_DATA = [
-    {
-      id: 1, icon: "🏠",
-      title: "Үй сатып алу: қадамдық нұсқаулық",
-      content: "1. Бюджетті анықтаңыз.\n2. Ипотека мүмкіндігін тексеріңіз.\n3. Қала мен ауданды таңдаңыз.\n4. Үйлерді қарап шығыңыз.\n5. Құжаттарды тексеріңіз.\n6. Келісімшарт жасаңыз.\n7. Мәмілені тіркеңіз."
-    },
-    {
-      id: 2, icon: "🔑",
-      title: "Пәтер жалдау: неге назар аудару керек?",
-      content: "1. Иесінің жеке басын тексеріңіз.\n2. Келісімшартты жазбаша жасаңыз.\n3. Депозит мөлшерін нақтылаңыз.\n4. Коммуналдық төлемдерді кім төлейтінін сұраңыз.\n5. Пәтердің жағдайын суретке түсіріңіз.\n6. Төлемді банк арқылы жіберіңіз."
-    },
-    {
-      id: 3, icon: "💰",
-      title: "Ипотека: қалай дұрыс таңдау керек?",
-      content: "1. Бірнеше банктің ұсынысын салыстырыңыз.\n2. Пайыздық мөлшерлеме мен мерзімді қараңыз.\n3. Бастапқы жарна мөлшерін ескеріңіз.\n4. Жасырын төлемдерді сұраңыз.\n5. Мемлекеттік бағдарламаларды тексеріңіз.\n6. Өз мүмкіндіктеріңізді алдын ала бағалатыңыз."
-    },
-    {
-      id: 4, icon: "📝",
-      title: "Мәміле кезіндегі құжаттар",
-      content: "1. Жеке куәлік.\n2. Мүліктің техникалық паспорты.\n3. Меншік құқығы туралы куәлік.\n4. Салық берешегінің жоқтығы туралы анықтама.\n5. Отбасы мүшелерінің келісімі.\n6. Сату-сатып алу шарты."
-    },
-    {
-      id: 5, icon: "🛡️",
-      title: "Алаяқтықтан қалай қорғану керек?",
-      content: "1. Тым арзан баға — күдікті белгі.\n2. Құжаттарды нотариус арқылы тексеріңіз.\n3. Ақшаны банк арқылы аударыңыз.\n4. Бейтаныс адамға алдын ала төлем жасамаңыз.\n5. Мүлікті жеке көріңіз.\n6. Күдікті болса — полицияға хабарласыңыз."
-    }
+    {id:1, icon:"🏠", title:"Үй сатып алу: қадамдық нұсқаулық", content:"1. Бюджетті анықтаңыз.\n2. Ипотека мүмкіндігін тексеріңіз.\n3. Қала мен ауданды таңдаңыз.\n4. Үйлерді қарап шығыңыз.\n5. Құжаттарды тексеріңіз.\n6. Келісімшарт жасаңыз.\n7. Мәмілені тіркеңіз."},
+    {id:2, icon:"🔑", title:"Пәтер жалдау: неге назар аудару керек?", content:"1. Иесінің жеке басын тексеріңіз.\n2. Келісімшартты жазбаша жасаңыз.\n3. Депозит мөлшерін нақтылаңыз.\n4. Коммуналдық төлемдерді кім төлейтінін сұраңыз.\n5. Пәтердің жағдайын суретке түсіріңіз.\n6. Төлемді банк арқылы жіберіңіз."},
+    {id:3, icon:"💰", title:"Ипотека: қалай дұрыс таңдау керек?", content:"1. Бірнеше банктің ұсынысын салыстырыңыз.\n2. Пайыздық мөлшерлеме мен мерзімді қараңыз.\n3. Бастапқы жарна мөлшерін ескеріңіз.\n4. Жасырын төлемдерді сұраңыз.\n5. Мемлекеттік бағдарламаларды тексеріңіз.\n6. Өз мүмкіндіктеріңізді алдын ала бағалатыңыз."},
+    {id:4, icon:"📝", title:"Мәміле кезіндегі құжаттар", content:"1. Жеке куәлік.\n2. Мүліктің техникалық паспорты.\n3. Меншік құқығы туралы куәлік.\n4. Салық берешегінің жоқтығы туралы анықтама.\n5. Отбасы мүшелерінің келісімі.\n6. Сату-сатып алу шарты."},
+    {id:5, icon:"🛡️", title:"Алаяқтықтан қалай қорғану керек?", content:"1. Тым арзан баға — күдікті белгі.\n2. Құжаттарды нотариус арқылы тексеріңіз.\n3. Ақшаны банк арқылы аударыңыз.\n4. Бейтаныс адамға алдын ала төлем жасамаңыз.\n5. Мүлікті жеке көріңіз.\n6. Күдікті болса — полицияға хабарласыңыз."}
+  ];
+
+  const AGENTS_DATA = [
+    {id:1, name:"Айгүл Нұрланова", city:"Алматы", exp:"8 жыл", deals:"120+", phone:"+7 701 111 22 33"},
+    {id:2, name:"Ерлан Сәрсенов", city:"Астана", exp:"5 жыл", deals:"85+", phone:"+7 702 222 33 44"},
+    {id:3, name:"Динара Қасымова", city:"Шымкент", exp:"3 жыл", deals:"45+", phone:"+7 705 333 44 55"},
+    {id:4, name:"Нұрлан Әбдіров", city:"Алматы", exp:"10 жыл", deals:"200+", phone:"+7 707 444 55 66"},
+    {id:5, name:"Гүлнар Жұмабаева", city:"Астана", exp:"6 жыл", deals:"95+", phone:"+7 708 555 66 77"},
+    {id:6, name:"Асхат Тоқтаров", city:"Қарағанды", exp:"4 жыл", deals:"60+", phone:"+7 701 666 77 88"}
   ];
 
   let users = [];
@@ -482,7 +526,7 @@
 
   function hideAllViews(){
     document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
-    ["resultsView","favView","cabinetView","newsView","articleView","guideView"].forEach(id => {
+    ["resultsView","favView","cabinetView","newsView","articleView","guideView","valuationView","agentsView"].forEach(id => {
       const el = document.getElementById(id);
       if(el) el.classList.remove("open");
     });
@@ -514,7 +558,6 @@
     openModal("dealModal");
   }
 
-  /* ===== НӘТИЖЕЛЕР ===== */
   function openResults(type){
     currentType = type;
     document.getElementById("resultsTitle").textContent = type;
@@ -667,14 +710,89 @@
     `;
     document.getElementById("guideView").classList.remove("open");
     document.getElementById("articleView").classList.add("open");
-    // Артқа басу үшін гидке қайтару
-    document.getElementById("articleView").dataset.from = "guide";
   }
 
-  // articleView back батырмасын реттеу
-  document.addEventListener("click", e => {
-    // ештеңе өзгертпейміз, closeArticle өзі news-ке қайтарады
-  });
+  /* ===== БАҒАЛАУ ===== */
+  function openValuation(){
+    hideAllViews();
+    document.getElementById("valuationView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("valuationResult").innerHTML = "";
+  }
+  function closeValuation(){ document.getElementById("valuationView").classList.remove("open"); document.body.style.overflow=""; }
+
+  function calculateValuation(){
+    const city = document.getElementById("vCity").value;
+    const rooms = parseInt(document.getElementById("vRooms").value) || 2;
+    const area = parseFloat(document.getElementById("vArea").value) || 50;
+    const floor = parseInt(document.getElementById("vFloor").value) || 5;
+    const year = parseInt(document.getElementById("vYear").value) || 2015;
+    const condition = parseFloat(document.getElementById("vCondition").value) || 1.0;
+
+    const cityPrices = {
+      "Алматы": 650000, "Астана": 580000, "Шымкент": 380000,
+      "Қарағанды": 350000, "Ақтөбе": 330000, "Тараз": 300000
+    };
+
+    let basePrice = cityPrices[city] || 350000;
+    let pricePerM2 = basePrice * condition;
+
+    // Қабат факторы
+    if(floor === 1) pricePerM2 *= 0.95;
+    else if(floor >= 10) pricePerM2 *= 0.97;
+
+    // Құрылыс жылы факторы
+    const age = 2026 - year;
+    if(age <= 5) pricePerM2 *= 1.08;
+    else if(age <= 15) pricePerM2 *= 1.0;
+    else if(age <= 30) pricePerM2 *= 0.92;
+    else pricePerM2 *= 0.85;
+
+    // Бөлме факторы
+    if(rooms === 1) pricePerM2 *= 1.02;
+    else if(rooms >= 4) pricePerM2 *= 0.98;
+
+    const total = Math.round(area * pricePerM2 / 100000) * 100000;
+    const min = Math.round(total * 0.92 / 100000) * 100000;
+    const max = Math.round(total * 1.08 / 100000) * 100000;
+
+    document.getElementById("valuationResult").innerHTML = `
+      <div class="valuation-result">
+        <h2>Болжамды нарықтық баға</h2>
+        <div class="valuation-price">${total.toLocaleString("ru-RU")} ₸</div>
+        <div class="valuation-range">Диапазон: ${min.toLocaleString("ru-RU")} — ${max.toLocaleString("ru-RU")} ₸</div>
+        <div class="valuation-range" style="margin-top:8px;">1 м² бағасы: ~${Math.round(pricePerM2).toLocaleString("ru-RU")} ₸</div>
+      </div>
+    `;
+  }
+
+  /* ===== АГЕНТТЕР ===== */
+  function openAgents(){
+    hideAllViews();
+    document.getElementById("agentsView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderAgents();
+  }
+  function closeAgents(){ document.getElementById("agentsView").classList.remove("open"); document.body.style.overflow=""; }
+  function renderAgents(){
+    const box = document.getElementById("agentsList");
+    box.innerHTML = AGENTS_DATA.map(a => `
+      <div class="agent-card">
+        <div class="agent-top">
+          <div class="agent-avatar">${a.name.charAt(0)}</div>
+          <div>
+            <div class="agent-name">${a.name}</div>
+            <div class="agent-city">📍 ${a.city}</div>
+          </div>
+        </div>
+        <div class="agent-info">
+          <div class="agent-stat"><b>${a.exp}</b><span>Тәжірибе</span></div>
+          <div class="agent-stat"><b>${a.deals}</b><span>Мәміле</span></div>
+        </div>
+        <button class="agent-phone" onclick="alert('📞 ${a.phone}')">📞 Қоңырау шалу</button>
+      </div>
+    `).join("");
+  }
 
   /* ===== АККАУНТ ===== */
   function switchAuth(mode){
