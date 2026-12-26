@@ -164,6 +164,18 @@
   .chat-input{flex:1;padding:12px 14px;border:1.5px solid #e3e8f0;border-radius:24px;font-size:14px;font-family:inherit;}
   .chat-input:focus{outline:none;border-color:#f39c12;}
   .chat-send{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:18px;cursor:pointer;flex-shrink:0;}
+
+  /* Тіл таңдау модалы */
+  .lang-options{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(22,33,62,.06);}
+  .lang-option{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f7;cursor:pointer;transition:background .2s;}
+  .lang-option:last-child{border-bottom:none;}
+  .lang-option:active{background:#f9fafc;}
+  .lang-option-left{display:flex;align-items:center;gap:14px;}
+  .lang-flag{font-size:28px;}
+  .lang-name{font-size:15px;font-weight:700;color:#16213e;}
+  .lang-native{font-size:12px;color:#8496b0;margin-top:2px;}
+  .lang-check{font-size:18px;color:#f39c12;visibility:hidden;}
+  .lang-option.active .lang-check{visibility:visible;}
 </style>
 </head>
 <body>
@@ -171,36 +183,36 @@
 <header class="header">
   <div class="logo">Qamqor <span>Home</span></div>
   <div class="header-right">
-    <button class="lang-btn">ҚАЗ</button>
-    <button class="add-btn" onclick="tryOpenAd()">+ Жарнама</button>
+    <button class="lang-btn" id="langBtn" onclick="openLangModal()">ҚАЗ</button>
+    <button class="add-btn" data-i18n="addAd" onclick="tryOpenAd()">+ Жарнама</button>
   </div>
 </header>
 
 <main class="main">
   <div class="cat-grid">
-    <div class="cat-card" onclick="openDeal('sat')"><div class="cat-text">Сату</div><div class="cat-icon">🔑</div></div>
-    <div class="cat-card tall" onclick="openDeal('new')"><div class="cat-text">Жаңа ғимараттар</div><div class="cat-icon">🏗️</div></div>
-    <div class="cat-card" onclick="openDeal('jal')"><div class="cat-text">Жалға беру</div><div class="cat-icon">🛋️</div></div>
+    <div class="cat-card" onclick="openDeal('sat')"><div class="cat-text" data-i18n="catSale">Сату</div><div class="cat-icon">🔑</div></div>
+    <div class="cat-card tall" onclick="openDeal('new')"><div class="cat-text" data-i18n="catNew">Жаңа ғимараттар</div><div class="cat-icon">🏗️</div></div>
+    <div class="cat-card" onclick="openDeal('jal')"><div class="cat-text" data-i18n="catRent">Жалға беру</div><div class="cat-icon">🛋️</div></div>
   </div>
 
   <div class="quick-actions">
-    <div class="quick-item" onclick="openNews()"><span class="quick-icon">📰</span><span class="quick-label">Жаңалықтар</span></div>
-    <div class="quick-item" onclick="openValuation()"><span class="quick-icon">📊</span><span class="quick-label">Бағалау</span></div>
-    <div class="quick-item" onclick="openAgents()"><span class="quick-icon">👥</span><span class="quick-label">Агенттер</span></div>
-    <div class="quick-item" onclick="openGuide()"><span class="quick-icon">💡</span><span class="quick-label">Гид</span></div>
+    <div class="quick-item" onclick="openNews()"><span class="quick-icon">📰</span><span class="quick-label" data-i18n="quickNews">Жаңалықтар</span></div>
+    <div class="quick-item" onclick="openValuation()"><span class="quick-icon">📊</span><span class="quick-label" data-i18n="quickValuation">Бағалау</span></div>
+    <div class="quick-item" onclick="openAgents()"><span class="quick-icon">👥</span><span class="quick-label" data-i18n="quickAgents">Агенттер</span></div>
+    <div class="quick-item" onclick="openGuide()"><span class="quick-icon">💡</span><span class="quick-label" data-i18n="quickGuide">Гид</span></div>
   </div>
 
   <div class="banner">
     <div class="banner-text">
-      <h3>Пәтерді тәулікке брондау</h3>
-      <p>Онлайн брондау — ыңғайлы және жылдам</p>
-      <button class="banner-btn" onclick="alert('Брондау кейін қосылады 📅')">Күндерді таңдау</button>
+      <h3 data-i18n="bannerTitle">Пәтерді тәулікке брондау</h3>
+      <p data-i18n="bannerSub">Онлайн брондау — ыңғайлы және жылдам</p>
+      <button class="banner-btn" data-i18n="bannerBtn" onclick="alert(t('bannerSoon'))">Күндерді таңдау</button>
     </div>
     <div class="banner-icon">📅</div>
   </div>
 
-  <h2 class="section-title">Ыстық ұсыныстар</h2>
-  <div class="cards" id="propertyList"><div class="empty-state">Жүктелуде...</div></div>
+  <h2 class="section-title" data-i18n="hotOffers">Ыстық ұсыныстар</h2>
+  <div class="cards" id="propertyList"><div class="empty-state" data-i18n="loading">Жүктелуде...</div></div>
 
   <div class="footer">Qamqor Home © 2026</div>
 </main>
@@ -217,77 +229,77 @@
     <button class="back-btn" onclick="openFilter()">⚙️</button>
   </div>
   <div class="results-tabs">
-    <button class="results-tab active" id="tabList">Тізім</button>
-    <button class="results-tab" id="tabMap" onclick="openMap()">Карта</button>
+    <button class="results-tab active" id="tabList" data-i18n="tabList">Тізім</button>
+    <button class="results-tab" id="tabMap" data-i18n="tabMap" onclick="openMap()">Карта</button>
   </div>
   <div class="results-count" id="resultsCount">0 хабарландыру</div>
   <div class="results-list" id="resultsList"></div>
 </div>
 
 <div class="results-view" id="favView">
-  <div class="results-header"><button class="back-btn" onclick="closeFav()">←</button><div class="results-title">Таңдаулылар</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeFav()">←</button><div class="results-title" data-i18n="favTitle">Таңдаулылар</div></div>
   <div class="results-count" id="favCount">0 хабарландыру</div>
   <div class="results-list" id="favList"></div>
 </div>
 
 <div class="results-view" id="cabinetView">
-  <div class="results-header"><button class="back-btn" onclick="closeCabinet()">←</button><div class="results-title">Кабинет</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeCabinet()">←</button><div class="results-title" data-i18n="cabinetTitle">Кабинет</div></div>
   <div id="cabinetContent" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <div class="results-view" id="newsView">
-  <div class="results-header"><button class="back-btn" onclick="closeNews()">←</button><div class="results-title">Жаңалықтар</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeNews()">←</button><div class="results-title" data-i18n="newsTitle">Жаңалықтар</div></div>
   <div id="newsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <div class="results-view" id="articleView">
-  <div class="results-header"><button class="back-btn" onclick="closeArticle()">←</button><div class="results-title" id="articleTitle">Мақала</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeArticle()">←</button><div class="results-title" id="articleTitle" data-i18n="articleTitle">Мақала</div></div>
   <div style="padding:16px;max-width:640px;margin:0 auto;"><div class="article-body" id="articleContent"></div></div>
 </div>
 
 <div class="results-view" id="guideView">
-  <div class="results-header"><button class="back-btn" onclick="closeGuide()">←</button><div class="results-title">Гид</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeGuide()">←</button><div class="results-title" data-i18n="guideTitle">Гид</div></div>
   <div id="guideList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <div class="results-view" id="valuationView">
-  <div class="results-header"><button class="back-btn" onclick="closeValuation()">←</button><div class="results-title">Пәтерді бағалау</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeValuation()">←</button><div class="results-title" data-i18n="valuationTitle">Пәтерді бағалау</div></div>
   <div style="padding:16px;max-width:640px;margin:0 auto;">
-    <div class="form-group"><label class="form-label">Қала *</label>
+    <div class="form-group"><label class="form-label" data-i18n="valCity">Қала *</label>
       <select class="form-select" id="vCity">
         <option value="Алматы">Алматы</option><option value="Астана">Астана</option><option value="Шымкент">Шымкент</option>
         <option value="Қарағанды">Қарағанды</option><option value="Ақтөбе">Ақтөбе</option><option value="Тараз">Тараз</option>
       </select>
     </div>
     <div class="form-row">
-      <div class="form-group"><label class="form-label">Бөлме саны *</label>
+      <div class="form-group"><label class="form-label" data-i18n="valRooms">Бөлме саны *</label>
         <select class="form-select" id="vRooms"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5+</option></select>
       </div>
-      <div class="form-group"><label class="form-label">Ауданы (м²) *</label><input type="number" class="form-input" id="vArea" value="65" min="10"></div>
+      <div class="form-group"><label class="form-label" data-i18n="valArea">Ауданы (м²) *</label><input type="number" class="form-input" id="vArea" value="65" min="10"></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label class="form-label">Қабат</label><input type="number" class="form-input" id="vFloor" value="5" min="1"></div>
-      <div class="form-group"><label class="form-label">Құрылыс жылы</label><input type="number" class="form-input" id="vYear" value="2015" min="1950" max="2026"></div>
+      <div class="form-group"><label class="form-label" data-i18n="valFloor">Қабат</label><input type="number" class="form-input" id="vFloor" value="5" min="1"></div>
+      <div class="form-group"><label class="form-label" data-i18n="valYear">Құрылыс жылы</label><input type="number" class="form-input" id="vYear" value="2015" min="1950" max="2026"></div>
     </div>
-    <div class="form-group"><label class="form-label">Жөндеу жағдайы</label>
+    <div class="form-group"><label class="form-label" data-i18n="valCondition">Жөндеу жағдайы</label>
       <select class="form-select" id="vCondition">
-        <option value="1.0">Жақсы (еурожөндеу)</option>
-        <option value="0.9">Орташа (қарапайым жөндеу)</option>
-        <option value="0.8">Ескі (жөндеу қажет)</option>
+        <option value="1.0" data-i18n="condGood">Жақсы (еурожөндеу)</option>
+        <option value="0.9" data-i18n="condMid">Орташа (қарапайым жөндеу)</option>
+        <option value="0.8" data-i18n="condOld">Ескі (жөндеу қажет)</option>
       </select>
     </div>
-    <button class="submit-btn" onclick="calculateValuation()">📊 Бағаны есептеу</button>
+    <button class="submit-btn" data-i18n="valCalcBtn" onclick="calculateValuation()">📊 Бағаны есептеу</button>
     <div id="valuationResult"></div>
   </div>
 </div>
 
 <div class="results-view" id="agentsView">
-  <div class="results-header"><button class="back-btn" onclick="closeAgents()">←</button><div class="results-title">Агенттер</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeAgents()">←</button><div class="results-title" data-i18n="agentsTitle">Агенттер</div></div>
   <div id="agentsList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
 <div class="results-view" id="messagesView">
-  <div class="results-header"><button class="back-btn" onclick="closeMessages()">←</button><div class="results-title">Хабарламалар</div></div>
+  <div class="results-header"><button class="back-btn" onclick="closeMessages()">←</button><div class="results-title" data-i18n="messagesTitle">Хабарламалар</div></div>
   <div id="messagesList" style="padding:16px;max-width:640px;margin:0 auto;"></div>
 </div>
 
@@ -298,26 +310,26 @@
   </div>
   <div class="chat-messages" id="chatMessages" style="padding-bottom:90px;"></div>
   <div class="chat-input-bar" id="chatInputBar">
-    <input type="text" class="chat-input" id="chatInput" placeholder="Хабарлама жазыңыз...">
+    <input type="text" class="chat-input" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="Хабарлама жазыңыз...">
     <button class="chat-send" onclick="sendMessage()">➤</button>
   </div>
 </div>
 
 <div class="modal" id="filterModal">
-  <div class="modal-header"><div class="modal-title">Сүзгі</div><button class="modal-close" onclick="closeModal('filterModal')">✕</button></div>
+  <div class="modal-header"><div class="modal-title" data-i18n="filterTitle">Сүзгі</div><button class="modal-close" onclick="closeModal('filterModal')">✕</button></div>
   <div class="modal-body">
-    <div class="form-group"><label class="form-label">Қала</label>
+    <div class="form-group"><label class="form-label" data-i18n="filterCity">Қала</label>
       <select class="form-select" id="fCity">
-        <option value="">Барлығы</option>
+        <option value="" data-i18n="all">Барлығы</option>
         <option>Алматы</option><option>Астана</option><option>Шымкент</option>
         <option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option>
         <option>Павлодар</option><option>Өскемен</option><option>Атырау</option>
         <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
       </select>
     </div>
-    <div class="form-group"><label class="form-label">Бөлме саны</label>
+    <div class="form-group"><label class="form-label" data-i18n="filterRooms">Бөлме саны</label>
       <div class="filter-chips" id="fRooms">
-        <div class="filter-chip active" data-rooms="">Барлығы</div>
+        <div class="filter-chip active" data-rooms="" data-i18n="all">Барлығы</div>
         <div class="filter-chip" data-rooms="1">1</div>
         <div class="filter-chip" data-rooms="2">2</div>
         <div class="filter-chip" data-rooms="3">3</div>
@@ -325,77 +337,107 @@
       </div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label class="form-label">Баға (мин)</label><input type="number" class="form-input" id="fMin" placeholder="0"></div>
-      <div class="form-group"><label class="form-label">Баға (макс)</label><input type="number" class="form-input" id="fMax" placeholder="Шексіз"></div>
+      <div class="form-group"><label class="form-label" data-i18n="filterMin">Баға (мин)</label><input type="number" class="form-input" id="fMin" placeholder="0"></div>
+      <div class="form-group"><label class="form-label" data-i18n="filterMax">Баға (макс)</label><input type="number" class="form-input" id="fMax" data-i18n-placeholder="unlimited" placeholder="Шексіз"></div>
     </div>
-    <div class="form-group"><label class="form-label">Аудан (м², мин)</label><input type="number" class="form-input" id="fArea" placeholder="0"></div>
-    <button class="submit-btn" onclick="applyFilter()">Сүзгіні қолдану</button>
-    <button class="submit-btn secondary" onclick="resetFilter()">Тазалау</button>
+    <div class="form-group"><label class="form-label" data-i18n="filterArea">Аудан (м², мин)</label><input type="number" class="form-input" id="fArea" placeholder="0"></div>
+    <button class="submit-btn" data-i18n="filterApply" onclick="applyFilter()">Сүзгіні қолдану</button>
+    <button class="submit-btn secondary" data-i18n="filterReset" onclick="resetFilter()">Тазалау</button>
   </div>
 </div>
 
 <div class="modal" id="authModal">
-  <div class="modal-header"><div class="modal-title">Аккаунт</div><button class="modal-close" onclick="closeModal('authModal')">✕</button></div>
+  <div class="modal-header"><div class="modal-title" data-i18n="authTitle">Аккаунт</div><button class="modal-close" onclick="closeModal('authModal')">✕</button></div>
   <div class="modal-body">
     <div class="auth-tabs">
-      <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Кіру</button>
-      <button class="auth-tab" id="tabRegister" onclick="switchAuth('register')">Тіркелу</button>
+      <button class="auth-tab active" id="tabLogin" data-i18n="loginTab" onclick="switchAuth('login')">Кіру</button>
+      <button class="auth-tab" id="tabRegister" data-i18n="registerTab" onclick="switchAuth('register')">Тіркелу</button>
     </div>
     <form id="loginForm" onsubmit="handleLogin(event)">
-      <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="loginEmail" placeholder="name@mail.com" required></div>
-      <div class="form-group"><label class="form-label">Құпиясөз *</label><input type="password" class="form-input" id="loginPass" placeholder="••••••" required></div>
-      <button type="submit" class="submit-btn">Кіру</button>
+      <div class="form-group"><label class="form-label" data-i18n="email">Email *</label><input type="email" class="form-input" id="loginEmail" placeholder="name@mail.com" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="password">Құпиясөз *</label><input type="password" class="form-input" id="loginPass" placeholder="••••••" required></div>
+      <button type="submit" class="submit-btn" data-i18n="loginBtn">Кіру</button>
     </form>
     <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
-      <div class="form-group"><label class="form-label">Атыңыз *</label><input type="text" class="form-input" id="regName" placeholder="Асхат" required></div>
-      <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="regEmail" placeholder="name@mail.com" required></div>
-      <div class="form-group"><label class="form-label">Телефон *</label><input type="tel" class="form-input" id="regPhone" placeholder="+7 701 123 45 67" required></div>
-      <div class="form-group"><label class="form-label">Құпиясөз *</label><input type="password" class="form-input" id="regPass" placeholder="Кем дегенде 4 таңба" minlength="4" required></div>
-      <button type="submit" class="submit-btn">Тіркелу</button>
+      <div class="form-group"><label class="form-label" data-i18n="name">Атыңыз *</label><input type="text" class="form-input" id="regName" placeholder="Асхат" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="email">Email *</label><input type="email" class="form-input" id="regEmail" placeholder="name@mail.com" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="phone">Телефон *</label><input type="tel" class="form-input" id="regPhone" placeholder="+7 701 123 45 67" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="password">Құпиясөз *</label><input type="password" class="form-input" id="regPass" data-i18n-placeholder="passHint" placeholder="Кем дегенде 4 таңба" minlength="4" required></div>
+      <button type="submit" class="submit-btn" data-i18n="registerBtn">Тіркелу</button>
     </form>
   </div>
 </div>
 
 <div class="modal" id="adModal">
-  <div class="modal-header"><div class="modal-title">Жарнама жариялау</div><button class="modal-close" onclick="closeModal('adModal')">✕</button></div>
+  <div class="modal-header"><div class="modal-title" data-i18n="adTitle">Жарнама жариялау</div><button class="modal-close" onclick="closeModal('adModal')">✕</button></div>
   <div class="modal-body">
     <form id="adForm" onsubmit="submitAd(event)">
-      <div class="form-group"><label class="form-label">Мәміле түрі</label>
-        <select class="form-select" id="adDeal"><option value="sat">Сату</option><option value="jal">Жалға беру</option></select>
+      <div class="form-group"><label class="form-label" data-i18n="adDealLabel">Мәміле түрі</label>
+        <select class="form-select" id="adDeal"><option value="sat" data-i18n="dealSale">Сату</option><option value="jal" data-i18n="dealRent">Жалға беру</option></select>
       </div>
-      <div class="form-group"><label class="form-label">Мүлік түрі</label>
+      <div class="form-group"><label class="form-label" data-i18n="adTypeLabel">Мүлік түрі</label>
         <select class="form-select" id="adType">
-          <option>Пәтер</option><option>Үй</option><option>Жер учаскесі</option><option>Коммерциялық ғимарат</option>
+          <option data-i18n="typeApt">Пәтер</option><option data-i18n="typeHouse">Үй</option><option data-i18n="typeLand">Жер учаскесі</option><option data-i18n="typeComm">Коммерциялық ғимарат</option>
         </select>
       </div>
-      <div class="form-group"><label class="form-label">Қала *</label>
+      <div class="form-group"><label class="form-label" data-i18n="adCityLabel">Қала *</label>
         <select class="form-select" id="adCity" required>
-          <option value="">Қала таңдаңыз</option>
+          <option value="" data-i18n="selectCity">Қала таңдаңыз</option>
           <option>Алматы</option><option>Астана</option><option>Шымкент</option>
           <option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option>
           <option>Павлодар</option><option>Өскемен</option><option>Атырау</option>
           <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
         </select>
       </div>
-      <div class="form-group"><label class="form-label">Мекенжай *</label><input type="text" class="form-input" id="adAddress" placeholder="Мысалы: Абай даңғылы, 15" required></div>
+      <div class="form-group"><label class="form-label" data-i18n="adAddrLabel">Мекенжай *</label><input type="text" class="form-input" id="adAddress" data-i18n-placeholder="adAddrPh" placeholder="Мысалы: Абай даңғылы, 15" required></div>
       <div class="form-row">
-        <div class="form-group"><label class="form-label">Баға (₸) *</label><input type="number" class="form-input" id="adPrice" placeholder="18500000" required></div>
-        <div class="form-group"><label class="form-label">Бөлме саны</label><input type="number" class="form-input" id="adRooms" placeholder="2" min="0"></div>
+        <div class="form-group"><label class="form-label" data-i18n="adPriceLabel">Баға (₸) *</label><input type="number" class="form-input" id="adPrice" placeholder="18500000" required></div>
+        <div class="form-group"><label class="form-label" data-i18n="adRoomsLabel">Бөлме саны</label><input type="number" class="form-input" id="adRooms" placeholder="2" min="0"></div>
       </div>
-      <div class="form-group"><label class="form-label">Ауданы</label><input type="text" class="form-input" id="adArea" placeholder="65 м²"></div>
-      <div class="form-group"><label class="form-label">Сипаттама</label><textarea class="form-textarea" id="adDesc" placeholder="Мүлік туралы қосымша ақпарат..."></textarea></div>
-      <div class="form-group"><label class="form-label">Телефон *</label><input type="tel" class="form-input" id="adPhone" placeholder="+7 701 123 45 67" required></div>
-      <button type="submit" class="submit-btn">Жариялау</button>
+      <div class="form-group"><label class="form-label" data-i18n="adAreaLabel">Ауданы</label><input type="text" class="form-input" id="adArea" placeholder="65 м²"></div>
+      <div class="form-group"><label class="form-label" data-i18n="adDescLabel">Сипаттама</label><textarea class="form-textarea" id="adDesc" data-i18n-placeholder="adDescPh" placeholder="Мүлік туралы қосымша ақпарат..."></textarea></div>
+      <div class="form-group"><label class="form-label" data-i18n="adPhoneLabel">Телефон *</label><input type="tel" class="form-input" id="adPhone" placeholder="+7 701 123 45 67" required></div>
+      <button type="submit" class="submit-btn" data-i18n="adSubmit">Жариялау</button>
     </form>
   </div>
 </div>
 
+<!-- ТІЛ ТАҢДАУ МОДАЛЫ -->
+<div class="modal" id="langModal">
+  <div class="modal-header"><div class="modal-title" data-i18n="langTitle">Тілді таңдаңыз</div><button class="modal-close" onclick="closeModal('langModal')">✕</button></div>
+  <div class="modal-body">
+    <div class="lang-options">
+      <div class="lang-option" data-lang="kk" onclick="setLang('kk')">
+        <div class="lang-option-left">
+          <div class="lang-flag">🇰🇿</div>
+          <div><div class="lang-name">Қазақша</div><div class="lang-native">Kazakh</div></div>
+        </div>
+        <div class="lang-check">✓</div>
+      </div>
+      <div class="lang-option" data-lang="ru" onclick="setLang('ru')">
+        <div class="lang-option-left">
+          <div class="lang-flag">🇷🇺</div>
+          <div><div class="lang-name">Русский</div><div class="lang-native">Russian</div></div>
+        </div>
+        <div class="lang-check">✓</div>
+      </div>
+      <div class="lang-option" data-lang="en" onclick="setLang('en')">
+        <div class="lang-option-left">
+          <div class="lang-flag">🇬🇧</div>
+          <div><div class="lang-name">English</div><div class="lang-native">English</div></div>
+        </div>
+        <div class="lang-check">✓</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <nav class="bottom-nav">
-  <div class="nav-item active" id="navHome" onclick="closeAllViews()"><span class="nav-icon">🏠</span><span>Басты бет</span></div>
-  <div class="nav-item" id="navFav" onclick="openFav()"><span class="nav-icon">🤍</span><span>Таңдаулы</span></div>
+  <div class="nav-item active" id="navHome" onclick="closeAllViews()"><span class="nav-icon">🏠</span><span data-i18n="navHome">Басты бет</span></div>
+  <div class="nav-item" id="navFav" onclick="openFav()"><span class="nav-icon">🤍</span><span data-i18n="navFav">Таңдаулы</span></div>
   <div class="nav-item" onclick="tryOpenAd()"><div class="nav-add">+</div></div>
-  <div class="nav-item" id="navMsg" onclick="openMessages()"><span class="nav-icon">💬</span><span>Хабарлама</span><span class="nav-badge" id="msgBadge" style="display:none;">0</span></div>
-  <div class="nav-item" id="navCabinet" onclick="openCabinet()"><span class="nav-icon">👤</span><span>Кабинет</span></div>
+  <div class="nav-item" id="navMsg" onclick="openMessages()"><span class="nav-icon">💬</span><span data-i18n="navMsg">Хабарлама</span><span class="nav-badge" id="msgBadge" style="display:none;">0</span></div>
+  <div class="nav-item" id="navCabinet" onclick="openCabinet()"><span class="nav-icon">👤</span><span data-i18n="navCabinet">Кабинет</span></div>
 </nav>
 
 <script>
@@ -404,20 +446,220 @@
   const SUPABASE_KEY = "sb_publishable_hNnQVyABYh--Dno1d0vNHQ_ur69Uqpv";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  /* ===== ТІЛ ЖҮЙЕСІ ===== */
+  const I18N = {
+    kk: {
+      addAd: "+ Жарнама", catSale: "Сату", catNew: "Жаңа ғимараттар", catRent: "Жалға беру",
+      quickNews: "Жаңалықтар", quickValuation: "Бағалау", quickAgents: "Агенттер", quickGuide: "Гид",
+      bannerTitle: "Пәтерді тәулікке брондау", bannerSub: "Онлайн брондау — ыңғайлы және жылдам",
+      bannerBtn: "Күндерді таңдау", bannerSoon: "Брондау кейін қосылады 📅",
+      hotOffers: "Ыстық ұсыныстар", loading: "Жүктелуде...",
+      tabList: "Тізім", tabMap: "Карта",
+      favTitle: "Таңдаулылар", cabinetTitle: "Кабинет", newsTitle: "Жаңалықтар",
+      articleTitle: "Мақала", guideTitle: "Гид", valuationTitle: "Пәтерді бағалау",
+      agentsTitle: "Агенттер", messagesTitle: "Хабарламалар",
+      filterTitle: "Сүзгі", filterCity: "Қала", all: "Барлығы", filterRooms: "Бөлме саны",
+      filterMin: "Баға (мин)", filterMax: "Баға (макс)", unlimited: "Шексіз",
+      filterArea: "Аудан (м², мин)", filterApply: "Сүзгіні қолдану", filterReset: "Тазалау",
+      authTitle: "Аккаунт", loginTab: "Кіру", registerTab: "Тіркелу",
+      email: "Email *", password: "Құпиясөз *", name: "Атыңыз *", phone: "Телефон *",
+      passHint: "Кем дегенде 4 таңба", loginBtn: "Кіру", registerBtn: "Тіркелу",
+      adTitle: "Жарнама жариялау", adDealLabel: "Мәміле түрі", dealSale: "Сату", dealRent: "Жалға беру",
+      adTypeLabel: "Мүлік түрі", typeApt: "Пәтер", typeHouse: "Үй", typeLand: "Жер учаскесі", typeComm: "Коммерциялық ғимарат",
+      adCityLabel: "Қала *", selectCity: "Қала таңдаңыз", adAddrLabel: "Мекенжай *",
+      adAddrPh: "Мысалы: Абай даңғылы, 15", adPriceLabel: "Баға (₸) *", adRoomsLabel: "Бөлме саны",
+      adAreaLabel: "Ауданы", adDescLabel: "Сипаттама", adDescPh: "Мүлік туралы қосымша ақпарат...",
+      adPhoneLabel: "Телефон *", adSubmit: "Жариялау",
+      langTitle: "Тілді таңдаңыз",
+      navHome: "Басты бет", navFav: "Таңдаулы", navMsg: "Хабарлама", navCabinet: "Кабинет",
+      chatPlaceholder: "Хабарлама жазыңыз...",
+      valCity: "Қала *", valRooms: "Бөлме саны *", valArea: "Ауданы (м²) *", valFloor: "Қабат",
+      valYear: "Құрылыс жылы", valCondition: "Жөндеу жағдайы", condGood: "Жақсы (еурожөндеу)",
+      condMid: "Орташа (қарапайым жөндеу)", condOld: "Ескі (жөндеу қажет)", valCalcBtn: "📊 Бағаны есептеу",
+      deals: "хабарландыру", noAds: "Әзірге хабарландыру жоқ 😔<br>Бірінші болып қосыңыз!",
+      noResults: "Ештеңе табылмады 😔<br>Сүзгіні өзгертіп көріңіз.",
+      noFavs: "Таңдаулы әзірге бос 🤍", call: "📞 Қоңырау", write: "💬 Жазу", delete: "Өшіру",
+      rooms: "бөлме", perMonth: "₸/ай", noMsgs: "Әзірге хабарлама жоқ 💬<br>Хабарландырудағы «💬 Жазу» батырмасын басыңыз.",
+      chatGreeting: "Хабарлама жазып, сатушымен байланысыңыз 💬",
+      autoReply: "Рақмет хабарласқаныңызға! Мүлік туралы толығырақ айтып берейін бе?",
+      notLoggedIn: "Сіз жүйеге кірмегенсіз", loginToPost: "Жарнама жариялау үшін тіркелу қажет",
+      loginOrRegister: "Кіру / Тіркелу", myAds: "Менің хабарландыруларым", logout: "Шығу",
+      noMyAds: "Сіз әзірге хабарландыру қоспадыңыз 👤<br>+ Жарнама батырмасын басыңыз.",
+      confirmLoginMsg: "Хабарламаларды көру үшін кіру керек. Қазір кіру бетін ашайық па?",
+      confirmLoginChat: "Жазу үшін кіру керек. Қазір кіру бетін ашайық па?",
+      confirmLoginAd: "Жарнама жариялау үшін тіркелу керек. Қазір тіркелу бетін ашайық па?",
+      confirmDelete: "Бұл хабарландыруды өшіргіңіз келе ме?",
+      deleted: "✅ Хабарландыру өшірілді", regSuccess: "✅ Сәтті тіркелдіңіз! Қош келдіңіз, ",
+      welcome: "Қош келдіңіз, ", emailExists: "Бұл email тіркеліп қойған. Кіру бетіне өтіңіз.",
+      wrongCreds: "Email немесе құпиясөз қате.", loggedOut: "Сіз шықтыңыз.",
+      newBuildingSoon: "Жаңа ғимараттар бөлімі жақын арада қосылады 🏗️",
+      adSuccess: "✅ Хабарландыру Supabase-ке қосылды!",
+      ownAd: "Бұл сіздің хабарландыруыңыз.",
+      valTitle: "Болжамды нарықтық баға", valRange: "Диапазон", valPerM2: "1 м² бағасы: ~",
+      exp: "Тәжірибе", dealsStat: "Мәміле", callAgent: "📞 Қоңырау шалу",
+      save: "Сату", rent: "Жалға", typeAptShort: "Пәтер"
+    },
+    ru: {
+      addAd: "+ Объявление", catSale: "Продажа", catNew: "Новостройки", catRent: "Аренда",
+      quickNews: "Новости", quickValuation: "Оценка", quickAgents: "Агенты", quickGuide: "Гид",
+      bannerTitle: "Бронирование посуточно", bannerSub: "Онлайн-бронирование — удобно и быстро",
+      bannerBtn: "Выбрать даты", bannerSoon: "Бронирование скоро появится 📅",
+      hotOffers: "Горячие предложения", loading: "Загрузка...",
+      tabList: "Список", tabMap: "Карта",
+      favTitle: "Избранное", cabinetTitle: "Кабинет", newsTitle: "Новости",
+      articleTitle: "Статья", guideTitle: "Гид", valuationTitle: "Оценка квартиры",
+      agentsTitle: "Агенты", messagesTitle: "Сообщения",
+      filterTitle: "Фильтр", filterCity: "Город", all: "Все", filterRooms: "Комнаты",
+      filterMin: "Цена (мин)", filterMax: "Цена (макс)", unlimited: "Без лимита",
+      filterArea: "Площадь (м², мин)", filterApply: "Применить", filterReset: "Сбросить",
+      authTitle: "Аккаунт", loginTab: "Вход", registerTab: "Регистрация",
+      email: "Email *", password: "Пароль *", name: "Имя *", phone: "Телефон *",
+      passHint: "Минимум 4 символа", loginBtn: "Войти", registerBtn: "Зарегистрироваться",
+      adTitle: "Подать объявление", adDealLabel: "Тип сделки", dealSale: "Продажа", dealRent: "Аренда",
+      adTypeLabel: "Тип недвижимости", typeApt: "Квартира", typeHouse: "Дом", typeLand: "Земельный участок", typeComm: "Коммерческое здание",
+      adCityLabel: "Город *", selectCity: "Выберите город", adAddrLabel: "Адрес *",
+      adAddrPh: "Например: пр. Абая, 15", adPriceLabel: "Цена (₸) *", adRoomsLabel: "Комнат",
+      adAreaLabel: "Площадь", adDescLabel: "Описание", adDescPh: "Дополнительная информация...",
+      adPhoneLabel: "Телефон *", adSubmit: "Опубликовать",
+      langTitle: "Выберите язык",
+      navHome: "Главная", navFav: "Избранное", navMsg: "Сообщения", navCabinet: "Кабинет",
+      chatPlaceholder: "Напишите сообщение...",
+      valCity: "Город *", valRooms: "Комнат *", valArea: "Площадь (м²) *", valFloor: "Этаж",
+      valYear: "Год постройки", valCondition: "Состояние", condGood: "Хорошее (евроремонт)",
+      condMid: "Среднее (обычный ремонт)", condOld: "Старое (нужен ремонт)", valCalcBtn: "📊 Рассчитать цену",
+      deals: "объявлений", noAds: "Пока нет объявлений 😔<br>Добавьте первым!",
+      noResults: "Ничего не найдено 😔<br>Измените фильтр.",
+      noFavs: "Избранное пока пусто 🤍", call: "📞 Позвонить", write: "💬 Написать", delete: "Удалить",
+      rooms: "комн.", perMonth: "₸/мес", noMsgs: "Пока нет сообщений 💬<br>Нажмите «💬 Написать» в объявлении.",
+      chatGreeting: "Напишите сообщение и свяжитесь с продавцом 💬",
+      autoReply: "Спасибо за сообщение! Расскажите подробнее о недвижимости?",
+      notLoggedIn: "Вы не вошли в систему", loginToPost: "Для публикации нужно зарегистрироваться",
+      loginOrRegister: "Войти / Регистрация", myAds: "Мои объявления", logout: "Выйти",
+      noMyAds: "Вы пока не добавили объявлений 👤<br>Нажмите + Объявление.",
+      confirmLoginMsg: "Чтобы видеть сообщения, нужно войти. Открыть окно входа?",
+      confirmLoginChat: "Чтобы писать, нужно войти. Открыть окно входа?",
+      confirmLoginAd: "Для публикации нужно зарегистрироваться. Открыть регистрацию?",
+      confirmDelete: "Удалить это объявление?",
+      deleted: "✅ Объявление удалено", regSuccess: "✅ Вы успешно зарегистрировались! Добро пожаловать, ",
+      welcome: "Добро пожаловать, ", emailExists: "Этот email уже зарегистрирован. Перейдите ко входу.",
+      wrongCreds: "Неверный email или пароль.", loggedOut: "Вы вышли.",
+      newBuildingSoon: "Раздел новостроек скоро появится 🏗️",
+      adSuccess: "✅ Объявление добавлено в Supabase!",
+      ownAd: "Это ваше объявление.",
+      valTitle: "Оценочная рыночная цена", valRange: "Диапазон", valPerM2: "Цена за 1 м²: ~",
+      exp: "Опыт", dealsStat: "Сделок", callAgent: "📞 Позвонить",
+      save: "Продажа", rent: "Аренда", typeAptShort: "Квартира"
+    },
+    en: {
+      addAd: "+ Post Ad", catSale: "For Sale", catNew: "New Buildings", catRent: "For Rent",
+      quickNews: "News", quickValuation: "Valuation", quickAgents: "Agents", quickGuide: "Guide",
+      bannerTitle: "Daily Apartment Booking", bannerSub: "Online booking — easy and fast",
+      bannerBtn: "Choose Dates", bannerSoon: "Booking coming soon 📅",
+      hotOffers: "Hot Offers", loading: "Loading...",
+      tabList: "List", tabMap: "Map",
+      favTitle: "Favorites", cabinetTitle: "Account", newsTitle: "News",
+      articleTitle: "Article", guideTitle: "Guide", valuationTitle: "Apartment Valuation",
+      agentsTitle: "Agents", messagesTitle: "Messages",
+      filterTitle: "Filter", filterCity: "City", all: "All", filterRooms: "Rooms",
+      filterMin: "Price (min)", filterMax: "Price (max)", unlimited: "Unlimited",
+      filterArea: "Area (m², min)", filterApply: "Apply Filter", filterReset: "Reset",
+      authTitle: "Account", loginTab: "Login", registerTab: "Sign Up",
+      email: "Email *", password: "Password *", name: "Name *", phone: "Phone *",
+      passHint: "At least 4 characters", loginBtn: "Login", registerBtn: "Sign Up",
+      adTitle: "Post an Ad", adDealLabel: "Deal Type", dealSale: "Sale", dealRent: "Rent",
+      adTypeLabel: "Property Type", typeApt: "Apartment", typeHouse: "House", typeLand: "Land Plot", typeComm: "Commercial Building",
+      adCityLabel: "City *", selectCity: "Select city", adAddrLabel: "Address *",
+      adAddrPh: "e.g. Abay Ave, 15", adPriceLabel: "Price (₸) *", adRoomsLabel: "Rooms",
+      adAreaLabel: "Area", adDescLabel: "Description", adDescPh: "Additional info...",
+      adPhoneLabel: "Phone *", adSubmit: "Publish",
+      langTitle: "Choose Language",
+      navHome: "Home", navFav: "Favorites", navMsg: "Messages", navCabinet: "Account",
+      chatPlaceholder: "Type a message...",
+      valCity: "City *", valRooms: "Rooms *", valArea: "Area (m²) *", valFloor: "Floor",
+      valYear: "Year Built", valCondition: "Condition", condGood: "Good (euro renovation)",
+      condMid: "Average (simple renovation)", condOld: "Old (needs renovation)", valCalcBtn: "📊 Calculate Price",
+      deals: "listings", noAds: "No listings yet 😔<br>Be the first to add!",
+      noResults: "Nothing found 😔<br>Try changing the filter.",
+      noFavs: "Favorites is empty 🤍", call: "📞 Call", write: "💬 Chat", delete: "Delete",
+      rooms: "rooms", perMonth: "₸/mo", noMsgs: "No messages yet 💬<br>Tap «💬 Chat» on a listing.",
+      chatGreeting: "Write a message to contact the seller 💬",
+      autoReply: "Thank you for your message! Would you like more details about the property?",
+      notLoggedIn: "You are not logged in", loginToPost: "Registration required to post ads",
+      loginOrRegister: "Login / Sign Up", myAds: "My Listings", logout: "Logout",
+      noMyAds: "You haven't added any listings yet 👤<br>Tap + Post Ad.",
+      confirmLoginMsg: "You need to log in to see messages. Open login?",
+      confirmLoginChat: "You need to log in to chat. Open login?",
+      confirmLoginAd: "You need to register to post ads. Open registration?",
+      confirmDelete: "Delete this listing?",
+      deleted: "✅ Listing deleted", regSuccess: "✅ Successfully registered! Welcome, ",
+      welcome: "Welcome, ", emailExists: "This email is already registered. Go to login.",
+      wrongCreds: "Wrong email or password.", loggedOut: "You have logged out.",
+      newBuildingSoon: "New buildings section coming soon 🏗️",
+      adSuccess: "✅ Listing added to Supabase!",
+      ownAd: "This is your own listing.",
+      valTitle: "Estimated Market Price", valRange: "Range", valPerM2: "Price per 1 m²: ~",
+      exp: "Experience", dealsStat: "Deals", callAgent: "📞 Call",
+      save: "Sale", rent: "Rent", typeAptShort: "Apartment"
+    }
+  };
+
+  let currentLang = "kk";
+  try {
+    const saved = localStorage.getItem("qamqor_lang");
+    if(saved && I18N[saved]) currentLang = saved;
+  } catch(e){}
+
+  function t(key){
+    return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.kk[key]) || key;
+  }
+
+  function applyLang(){
+    document.documentElement.lang = currentLang;
+    document.getElementById("langBtn").textContent = currentLang.toUpperCase();
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      const val = t(key);
+      if(val) el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      const val = t(key);
+      if(val) el.placeholder = val;
+    });
+    document.querySelectorAll(".lang-option").forEach(o => {
+      o.classList.toggle("active", o.dataset.lang === currentLang);
+    });
+    /* Карталар қайта жаңарады */
+    renderHomeCards();
+  }
+
+  function setLang(lang){
+    if(!I18N[lang]) return;
+    currentLang = lang;
+    try{ localStorage.setItem("qamqor_lang", lang); }catch(e){}
+    applyLang();
+    closeModal("langModal");
+    alert(t("langTitle") + ": " + lang.toUpperCase());
+  }
+
+  function openLangModal(){ openModal("langModal"); }
+
+  /* ===== ДЕРЕКТЕР ===== */
   const NEWS_DATA = [
-    {id:1, icon:"📈", title:"Қазақстанда баспана бағасы қалай өзгерді?", date:"2026 жыл, желтоқсан", content:"Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."},
-    {id:2, icon:"🏗️", title:"Жаңа тұрғын үй кешендері: неге назар аудару керек?", date:"2026 жыл, қараша", content:"Жаңа ғимараттардан пәтер сатып алу — тиімді инвестиция. Бірақ мердігердің сенімділігін тексеру маңызды.\n\nҚұрылыс рұқсаты, жобалық құжаттама, мердігердің бұрынғы нысандары — мұның бәрін тексеріп алыңыз.\n\nQamqor Home-да «Жаңа ғимараттар» бөлімі жақын арада іске қосылады."},
-    {id:3, icon:"💰", title:"Ипотека алу: қандай бағдарламалар бар?", date:"2026 жыл, қазан", content:"Қазақстанда бірнеше мемлекеттік ипотекалық бағдарлама жұмыс істейді. Олардың ішінде «7-20-25», «Баспана Хит», «Отбасы банк» бағдарламалары бар.\n\nӘр бағдарламаның талаптары әртүрлі: бастапқы жарна, пайыздық мөлшерлеме, мерзім.\n\nӨтініш бермес бұрын банкке барып, өз мүмкіндіктеріңізді алдын ала бағалатып алыңыз."},
-    {id:4, icon:"🏘️", title:"Жалға беру нарығындағы жаңа трендтер", date:"2026 жыл, қыркүйек", content:"Пәтер жалдау нарығында сұраныс артып келеді. Студенттер мен жас мамандар үшін шағын пәтерлерге сұраныс жоғары.\n\nЖалға берушілер үшін маңызды: келісімшарт жасау, депозит алу, коммуналдық төлемдерді нақтылау.\n\nЖалдаушыларға кеңес: пәтерді жалға алмас бұрын иесімен барлық шартты жазбаша бекітіңіз."},
-    {id:5, icon:"📊", title:"Жылжымайтын мүлікті бағалау: қалай дұрыс жасау керек?", date:"2026 жыл, тамыз", content:"Мүлікті сату немесе сатып алу алдында оның нақты нарықтық бағасын білу маңызды.\n\nБағалау үшін ұқсас мүліктердің бағасын салыстырыңыз, ауданның инфрақұрылымын ескеріңіз.\n\nQamqor Home-да «Бағалау» бөлімі жақын арада қосылады — ол сізге бағаны тез есептеуге көмектеседі."}
+    {id:1, icon:"📈", title:"Қазақстанда баспана бағасы қалай өзгерді?", date:"2026 жыл, желтоқсан", titleRu:"Как изменились цены на жильё в Казахстане?", titleEn:"How housing prices changed in Kazakhstan", content:"Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."},
+    {id:2, icon:"🏗️", title:"Жаңа тұрғын үй кешендері: неге назар аудару керек?", date:"2026 жыл, қараша", titleRu:"Новостройки: на что обратить внимание?", titleEn:"New buildings: what to pay attention to?", content:"Жаңа ғимараттардан пәтер сатып алу — тиімді инвестиция. Бірақ мердігердің сенімділігін тексеру маңызды.\n\nҚұрылыс рұқсаты, жобалық құжаттама, мердігердің бұрынғы нысандары — мұның бәрін тексеріп алыңыз.\n\nQamqor Home-да «Жаңа ғимараттар» бөлімі жақын арада іске қосылады."},
+    {id:3, icon:"💰", title:"Ипотека алу: қандай бағдарламалар бар?", date:"2026 жыл, қазан", titleRu:"Ипотека: какие программы существуют?", titleEn:"Mortgage: what programs exist?", content:"Қазақстанда бірнеше мемлекеттік ипотекалық бағдарлама жұмыс істейді. Олардың ішінде «7-20-25», «Баспана Хит», «Отбасы банк» бағдарламалары бар.\n\nӘр бағдарламаның талаптары әртүрлі: бастапқы жарна, пайыздық мөлшерлеме, мерзім.\n\nӨтініш бермес бұрын банкке барып, өз мүмкіндіктеріңізді алдын ала бағалатып алыңыз."},
+    {id:4, icon:"🏘️", title:"Жалға беру нарығындағы жаңа трендтер", date:"2026 жыл, қыркүйек", titleRu:"Новые тренды на рынке аренды", titleEn:"New trends in the rental market", content:"Пәтер жалдау нарығында сұраныс артып келеді. Студенттер мен жас мамандар үшін шағын пәтерлерге сұраныс жоғары.\n\nЖалға берушілер үшін маңызды: келісімшарт жасау, депозит алу, коммуналдық төлемдерді нақтылау.\n\nЖалдаушыларға кеңес: пәтерді жалға алмас бұрын иесімен барлық шартты жазбаша бекітіңіз."},
+    {id:5, icon:"📊", title:"Жылжымайтын мүлікті бағалау: қалай дұрыс жасау керек?", date:"2026 жыл, тамыз", titleRu:"Оценка недвижимости: как правильно?", titleEn:"Real estate valuation: how to do it right?", content:"Мүлікті сату немесе сатып алу алдында оның нақты нарықтық бағасын білу маңызды.\n\nБағалау үшін ұқсас мүліктердің бағасын салыстырыңыз, ауданның инфрақұрылымын ескеріңіз.\n\nQamqor Home-да «Бағалау» бөлімі жақын арада қосылады — ол сізге бағаны тез есептеуге көмектеседі."}
   ];
 
   const GUIDE_DATA = [
-    {id:1, icon:"🏠", title:"Үй сатып алу: қадамдық нұсқаулық", content:"1. Бюджетті анықтаңыз.\n2. Ипотека мүмкіндігін тексеріңіз.\n3. Қала мен ауданды таңдаңыз.\n4. Үйлерді қарап шығыңыз.\n5. Құжаттарды тексеріңіз.\n6. Келісімшарт жасаңыз.\n7. Мәмілені тіркеңіз."},
-    {id:2, icon:"🔑", title:"Пәтер жалдау: неге назар аудару керек?", content:"1. Иесінің жеке басын тексеріңіз.\n2. Келісімшартты жазбаша жасаңыз.\n3. Депозит мөлшерін нақтылаңыз.\n4. Коммуналдық төлемдерді кім төлейтінін сұраңыз.\n5. Пәтердің жағдайын суретке түсіріңіз.\n6. Төлемді банк арқылы жіберіңіз."},
-    {id:3, icon:"💰", title:"Ипотека: қалай дұрыс таңдау керек?", content:"1. Бірнеше банктің ұсынысын салыстырыңыз.\n2. Пайыздық мөлшерлеме мен мерзімді қараңыз.\n3. Бастапқы жарна мөлшерін ескеріңіз.\n4. Жасырын төлемдерді сұраңыз.\n5. Мемлекеттік бағдарламаларды тексеріңіз.\n6. Өз мүмкіндіктеріңізді алдын ала бағалатыңыз."},
-    {id:4, icon:"📝", title:"Мәміле кезіндегі құжаттар", content:"1. Жеке куәлік.\n2. Мүліктің техникалық паспорты.\n3. Меншік құқығы туралы куәлік.\n4. Салық берешегінің жоқтығы туралы анықтама.\n5. Отбасы мүшелерінің келісімі.\n6. Сату-сатып алу шарты."},
-    {id:5, icon:"🛡️", title:"Алаяқтықтан қалай қорғану керек?", content:"1. Тым арзан баға — күдікті белгі.\n2. Құжаттарды нотариус арқылы тексеріңіз.\n3. Ақшаны банк арқылы аударыңыз.\n4. Бейтаныс адамға алдын ала төлем жасамаңыз.\n5. Мүлікті жеке көріңіз.\n6. Күдікті болса — полицияға хабарласыңыз."}
+    {id:1, icon:"🏠", title:"Үй сатып алу: қадамдық нұсқаулық", titleRu:"Покупка дома: пошаговая инструкция", titleEn:"Buying a home: step-by-step guide", content:"1. Бюджетті анықтаңыз.\n2. Ипотека мүмкіндігін тексеріңіз.\n3. Қала мен ауданды таңдаңыз.\n4. Үйлерді қарап шығыңыз.\n5. Құжаттарды тексеріңіз.\n6. Келісімшарт жасаңыз.\n7. Мәмілені тіркеңіз."},
+    {id:2, icon:"🔑", title:"Пәтер жалдау: неге назар аудару керек?", titleRu:"Аренда квартиры: на что обратить внимание?", titleEn:"Renting an apartment: what to watch out for?", content:"1. Иесінің жеке басын тексеріңіз.\n2. Келісімшартты жазбаша жасаңыз.\n3. Депозит мөлшерін нақтылаңыз.\n4. Коммуналдық төлемдерді кім төлейтінін сұраңыз.\n5. Пәтердің жағдайын суретке түсіріңіз.\n6. Төлемді банк арқылы жіберіңіз."},
+    {id:3, icon:"💰", title:"Ипотека: қалай дұрыс таңдау керек?", titleRu:"Ипотека: как правильно выбрать?", titleEn:"Mortgage: how to choose right?", content:"1. Бірнеше банктің ұсынысын салыстырыңыз.\n2. Пайыздық мөлшерлеме мен мерзімді қараңыз.\n3. Бастапқы жарна мөлшерін ескеріңіз.\n4. Жасырын төлемдерді сұраңыз.\n5. Мемлекеттік бағдарламаларды тексеріңіз.\n6. Өз мүмкіндіктеріңізді алдын ала бағалатыңыз."},
+    {id:4, icon:"📝", title:"Мәміле кезіндегі құжаттар", titleRu:"Документы при сделке", titleEn:"Documents during the deal", content:"1. Жеке куәлік.\n2. Мүліктің техникалық паспорты.\n3. Меншік құқығы туралы куәлік.\n4. Салық берешегінің жоқтығы туралы анықтама.\n5. Отбасы мүшелерінің келісімі.\n6. Сату-сатып алу шарты."},
+    {id:5, icon:"🛡️", title:"Алаяқтықтан қалай қорғану керек?", titleRu:"Как защититься от мошенничества?", titleEn:"How to protect against fraud?", content:"1. Тым арзан баға — күдікті белгі.\n2. Құжаттарды нотариус арқылы тексеріңіз.\n3. Ақшаны банк арқылы аударыңыз.\n4. Бейтаныс адамға алдын ала төлем жасамаңыз.\n5. Мүлікті жеке көріңіз.\n6. Күдікті болса — полицияға хабарласыңыз."}
   ];
 
   const AGENTS_DATA = [
@@ -455,7 +697,7 @@
     return String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   }
   function formatPrice(p, deal){
-    if(deal === "jal") return Number(p || 0).toLocaleString("ru-RU") + " ₸/ай";
+    if(deal === "jal") return Number(p || 0).toLocaleString("ru-RU") + " " + t("perMonth");
     return Number(p || 0).toLocaleString("ru-RU") + " ₸";
   }
   function iconFor(type){
@@ -466,30 +708,18 @@
     return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
   }
 
-  /* ===== SUPABASE-ТЕН ДЕРЕКТЕРДІ ЖҮКТЕУ ===== */
+  /* ===== SUPABASE ===== */
   async function loadPropertiesFromDB(){
     const box = document.getElementById("propertyList");
-    if(box) box.innerHTML = '<div class="empty-state">Жүктелуде...</div>';
+    if(box) box.innerHTML = '<div class="empty-state">' + t("loading") + '</div>';
     try {
-      const { data, error } = await db
-        .from("properties")
-        .select("*")
-        .order("created_at", { ascending: false });
+      const { data, error } = await db.from("properties").select("*").order("created_at", { ascending: false });
       if(error) throw error;
       properties = (data || []).map(row => ({
-        id: row.id,
-        title: row.title,
-        type: row.property_type,
-        deal: row.deal_type,
-        city: row.city,
-        address: row.address || "",
-        area: row.area || "—",
-        areaNum: row.area_num || 0,
-        rooms: row.rooms || 0,
-        price: row.price,
-        phone: row.phone,
-        desc: row.description || "",
-        badge: row.deal_type === "sat" ? "Сату" : "Жалға",
+        id: row.id, title: row.title, type: row.property_type, deal: row.deal_type,
+        city: row.city, address: row.address || "", area: row.area || "—", areaNum: row.area_num || 0,
+        rooms: row.rooms || 0, price: row.price, phone: row.phone, desc: row.description || "",
+        badge: row.deal_type === "sat" ? t("save") : t("rent"),
         fav: favIds.has(String(row.id)),
         mine: currentUser ? (row.owner_email === currentUser.email) : false,
         ownerEmail: row.owner_email || ""
@@ -497,7 +727,7 @@
       renderHomeCards();
     } catch(err){
       console.error(err);
-      if(box) box.innerHTML = '<div class="empty-state">Деректерді жүктеу қатесі 😔<br>' + esc(err.message) + '</div>';
+      if(box) box.innerHTML = '<div class="empty-state">' + esc(err.message) + '</div>';
     }
   }
 
@@ -511,13 +741,13 @@
         <div class="card-body">
           <div class="card-price">${formatPrice(p.price, p.deal)}</div>
           <div class="card-title">${esc(p.title)}, ${esc(p.city)}</div>
-          <div class="card-meta">${esc(p.area || "—")} ${p.rooms ? "· " + esc(p.rooms) + " бөлме" : ""}</div>
+          <div class="card-meta">${esc(p.area || "—")} ${p.rooms ? "· " + esc(p.rooms) + " " + t("rooms") : ""}</div>
           <div class="card-phone">📞 ${esc(p.phone)}</div>
           <div class="card-btn-row">
-            <button class="card-btn call" data-phone="${esc(p.phone)}" onclick="alert('📞 ' + this.dataset.phone)">📞 Қоңырау</button>
-            <button class="card-btn chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)">💬 Жазу</button>
+            <button class="card-btn call" data-phone="${esc(p.phone)}" onclick="alert('📞 ' + this.dataset.phone)">${t("call")}</button>
+            <button class="card-btn chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)">${t("write")}</button>
           </div>
-          ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" data-id="${esc(p.id)}" onclick="deleteAd(this.dataset.id)">Өшіру</button>` : ""}
+          ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" data-id="${esc(p.id)}" onclick="deleteAd(this.dataset.id)">${t("delete")}</button>` : ""}
         </div>
       </div>
     `;
@@ -526,7 +756,7 @@
   function renderHomeCards(){
     const box = document.getElementById("propertyList");
     if(!box) return;
-    if(!properties.length){ box.innerHTML = '<div class="empty-state">Әзірге хабарландыру жоқ 😔<br>Бірінші болып қосыңыз!</div>'; return; }
+    if(!properties.length){ box.innerHTML = '<div class="empty-state">' + t("noAds") + '</div>'; return; }
     box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
 
@@ -555,28 +785,25 @@
     });
   }
 
-  function closeAllViews(){
-    hideAllViews();
-    document.body.style.overflow = "";
-    setActiveNav("navHome");
-  }
+  function closeAllViews(){ hideAllViews(); document.body.style.overflow = ""; setActiveNav("navHome"); }
 
   /* ===== САТУ / ЖАЛҒА ===== */
   function openDeal(deal){
     const list = document.getElementById("dealList");
     const title = document.getElementById("dealTitle");
     if(deal === "new"){
-      title.textContent = "Жаңа ғимараттар";
-      list.innerHTML = '<div class="empty-state">Жаңа ғимараттар бөлімі жақын арада қосылады 🏗️</div>';
+      title.textContent = t("catNew");
+      list.innerHTML = '<div class="empty-state">' + t("newBuildingSoon") + '</div>';
       openModal("dealModal"); return;
     }
     currentDeal = deal;
-    title.textContent = deal === "sat" ? "Сату" : "Жалға беру";
+    title.textContent = deal === "sat" ? t("catSale") : t("catRent");
     const types = ["Пәтер","Үй","Жер учаскесі","Коммерциялық ғимарат"];
-    list.innerHTML = types.map(t => {
-      const count = properties.filter(p => p.deal === deal && p.type === t).length;
-      return `<div class="sub-item" onclick="openResults('${t}')">
-        <span class="sub-item-name">${t}</span><span class="sub-item-count">${count} ›</span></div>`;
+    const typeKeys = ["typeApt","typeHouse","typeLand","typeComm"];
+    list.innerHTML = types.map((tName, i) => {
+      const count = properties.filter(p => p.deal === deal && p.type === tName).length;
+      return `<div class="sub-item" onclick="openResults('${tName}')">
+        <span class="sub-item-name">${t(typeKeys[i])}</span><span class="sub-item-count">${count} ›</span></div>`;
     }).join("");
     openModal("dealModal");
   }
@@ -609,15 +836,14 @@
 
   function renderResults(){
     const list = getFiltered();
-    document.getElementById("resultsCount").textContent = list.length + " хабарландыру";
+    document.getElementById("resultsCount").textContent = list.length + " " + t("deals");
     const box = document.getElementById("resultsList");
-    if(!list.length){ box.innerHTML = '<div class="empty-state">Ештеңе табылмады 😔<br>Сүзгіні өзгертіп көріңіз.</div>'; return; }
+    if(!list.length){ box.innerHTML = '<div class="empty-state">' + t("noResults") + '</div>'; return; }
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
-  /* ===== КАРТАҒА ӨТУ ===== */
+  /* ===== КАРТА ===== */
   function openMap(){
-    /* Ағымдағы сүзгі параметрлерін map.html-ге береміз */
     const params = new URLSearchParams();
     if(currentDeal) params.set("deal", currentDeal);
     if(currentType) params.set("type", currentType);
@@ -676,39 +902,38 @@
   function closeFav(){ document.getElementById("favView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
   function renderFav(){
     const list = properties.filter(p => p.fav);
-    document.getElementById("favCount").textContent = list.length + " хабарландыру";
+    document.getElementById("favCount").textContent = list.length + " " + t("deals");
     const box = document.getElementById("favList");
-    if(!list.length){ box.innerHTML = '<div class="empty-state">Таңдаулы әзірге бос 🤍</div>'; return; }
+    if(!list.length){ box.innerHTML = '<div class="empty-state">' + t("noFavs") + '</div>'; return; }
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
   /* ===== ЖАҢАЛЫҚТАР ===== */
-  function openNews(){
-    hideAllViews();
-    document.getElementById("newsView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    renderNews();
-  }
+  function openNews(){ hideAllViews(); document.getElementById("newsView").classList.add("open"); document.body.style.overflow = "hidden"; renderNews(); }
   function closeNews(){ document.getElementById("newsView").classList.remove("open"); document.body.style.overflow=""; }
   function renderNews(){
     const box = document.getElementById("newsList");
-    box.innerHTML = NEWS_DATA.map(n => `
-      <div class="news-item" onclick="openArticle(${n.id})">
-        <div class="news-icon">${n.icon}</div>
-        <div class="news-text">
-          <div class="news-title">${n.title}</div>
-          <div class="news-date">${n.date}</div>
+    box.innerHTML = NEWS_DATA.map(n => {
+      const title = currentLang === "ru" ? n.titleRu : currentLang === "en" ? n.titleEn : n.title;
+      return `
+        <div class="news-item" onclick="openArticle(${n.id})">
+          <div class="news-icon">${n.icon}</div>
+          <div class="news-text">
+            <div class="news-title">${title}</div>
+            <div class="news-date">${n.date}</div>
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
   function openArticle(id){
     const n = NEWS_DATA.find(x => x.id === id);
     if(!n) return;
-    document.getElementById("articleTitle").textContent = n.title;
+    const title = currentLang === "ru" ? n.titleRu : currentLang === "en" ? n.titleEn : n.title;
+    document.getElementById("articleTitle").textContent = title;
     document.getElementById("articleContent").innerHTML = `
       <div class="article-icon">${n.icon}</div>
-      <h1>${n.title}</h1>
+      <h1>${title}</h1>
       <p style="color:#8496b0;font-size:12.5px;">${n.date}</p>
       ${n.content.split("\n\n").map(p => `<p>${p}</p>`).join("")}
     `;
@@ -723,32 +948,31 @@
   }
 
   /* ===== ГИД ===== */
-  function openGuide(){
-    hideAllViews();
-    document.getElementById("guideView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    renderGuide();
-  }
+  function openGuide(){ hideAllViews(); document.getElementById("guideView").classList.add("open"); document.body.style.overflow = "hidden"; renderGuide(); }
   function closeGuide(){ document.getElementById("guideView").classList.remove("open"); document.body.style.overflow=""; }
   function renderGuide(){
     const box = document.getElementById("guideList");
-    box.innerHTML = GUIDE_DATA.map(g => `
-      <div class="news-item" onclick="openGuideItem(${g.id})">
-        <div class="news-icon">${g.icon}</div>
-        <div class="news-text">
-          <div class="news-title">${g.title}</div>
-          <div class="news-date">Пайдалы кеңес</div>
+    box.innerHTML = GUIDE_DATA.map(g => {
+      const title = currentLang === "ru" ? g.titleRu : currentLang === "en" ? g.titleEn : g.title;
+      return `
+        <div class="news-item" onclick="openGuideItem(${g.id})">
+          <div class="news-icon">${g.icon}</div>
+          <div class="news-text">
+            <div class="news-title">${title}</div>
+            <div class="news-date">${t("quickGuide")}</div>
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
   function openGuideItem(id){
     const g = GUIDE_DATA.find(x => x.id === id);
     if(!g) return;
-    document.getElementById("articleTitle").textContent = g.title;
+    const title = currentLang === "ru" ? g.titleRu : currentLang === "en" ? g.titleEn : g.title;
+    document.getElementById("articleTitle").textContent = title;
     document.getElementById("articleContent").innerHTML = `
       <div class="article-icon">${g.icon}</div>
-      <h1>${g.title}</h1>
+      <h1>${title}</h1>
       ${g.content.split("\n").map(line => `<p>${line}</p>`).join("")}
     `;
     document.getElementById("guideView").classList.remove("open");
@@ -773,10 +997,7 @@
     const year = parseInt(document.getElementById("vYear").value) || 2015;
     const condition = parseFloat(document.getElementById("vCondition").value) || 1.0;
 
-    const cityPrices = {
-      "Алматы": 650000, "Астана": 580000, "Шымкент": 380000,
-      "Қарағанды": 350000, "Ақтөбе": 330000, "Тараз": 300000
-    };
+    const cityPrices = { "Алматы": 650000, "Астана": 580000, "Шымкент": 380000, "Қарағанды": 350000, "Ақтөбе": 330000, "Тараз": 300000 };
     let basePrice = cityPrices[city] || 350000;
     let pricePerM2 = basePrice * condition;
     if(floor === 1) pricePerM2 *= 0.95;
@@ -794,21 +1015,16 @@
 
     document.getElementById("valuationResult").innerHTML = `
       <div class="valuation-result">
-        <h2>Болжамды нарықтық баға</h2>
+        <h2>${t("valTitle")}</h2>
         <div class="valuation-price">${total.toLocaleString("ru-RU")} ₸</div>
-        <div class="valuation-range">Диапазон: ${min.toLocaleString("ru-RU")} — ${max.toLocaleString("ru-RU")} ₸</div>
-        <div class="valuation-range" style="margin-top:8px;">1 м² бағасы: ~${Math.round(pricePerM2).toLocaleString("ru-RU")} ₸</div>
+        <div class="valuation-range">${t("valRange")}: ${min.toLocaleString("ru-RU")} — ${max.toLocaleString("ru-RU")} ₸</div>
+        <div class="valuation-range" style="margin-top:8px;">${t("valPerM2")}${Math.round(pricePerM2).toLocaleString("ru-RU")} ₸</div>
       </div>
     `;
   }
 
   /* ===== АГЕНТТЕР ===== */
-  function openAgents(){
-    hideAllViews();
-    document.getElementById("agentsView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    renderAgents();
-  }
+  function openAgents(){ hideAllViews(); document.getElementById("agentsView").classList.add("open"); document.body.style.overflow = "hidden"; renderAgents(); }
   function closeAgents(){ document.getElementById("agentsView").classList.remove("open"); document.body.style.overflow=""; }
   function renderAgents(){
     const box = document.getElementById("agentsList");
@@ -816,16 +1032,13 @@
       <div class="agent-card">
         <div class="agent-top">
           <div class="agent-avatar">${a.name.charAt(0)}</div>
-          <div>
-            <div class="agent-name">${a.name}</div>
-            <div class="agent-city">📍 ${a.city}</div>
-          </div>
+          <div><div class="agent-name">${a.name}</div><div class="agent-city">📍 ${a.city}</div></div>
         </div>
         <div class="agent-info">
-          <div class="agent-stat"><b>${a.exp}</b><span>Тәжірибе</span></div>
-          <div class="agent-stat"><b>${a.deals}</b><span>Мәміле</span></div>
+          <div class="agent-stat"><b>${a.exp}</b><span>${t("exp")}</span></div>
+          <div class="agent-stat"><b>${a.deals}</b><span>${t("dealsStat")}</span></div>
         </div>
-        <button class="agent-phone" onclick="alert('📞 ${a.phone}')">📞 Қоңырау шалу</button>
+        <button class="agent-phone" onclick="alert('📞 ${a.phone}')">${t("callAgent")}</button>
       </div>
     `).join("");
   }
@@ -842,9 +1055,7 @@
 
   function openMessages(){
     if(!currentUser){
-      if(confirm("Хабарламаларды көру үшін кіру керек. Қазір кіру бетін ашайық па?")){
-        openModal("authModal"); switchAuth("login");
-      }
+      if(confirm(t("confirmLoginMsg"))){ openModal("authModal"); switchAuth("login"); }
       return;
     }
     hideAllViews();
@@ -858,10 +1069,7 @@
   function renderMessages(){
     const box = document.getElementById("messagesList");
     const myChats = chats.filter(c => c.userEmail === currentUser.email).sort((a,b) => b.updatedAt - a.updatedAt);
-    if(!myChats.length){
-      box.innerHTML = '<div class="empty-state">Әзірге хабарлама жоқ 💬<br>Хабарландырудағы «💬 Жазу» батырмасын басыңыз.</div>';
-      return;
-    }
+    if(!myChats.length){ box.innerHTML = '<div class="empty-state">' + t("noMsgs") + '</div>'; return; }
     box.innerHTML = myChats.map(c => {
       const last = c.messages[c.messages.length-1];
       return `
@@ -879,29 +1087,17 @@
 
   function startChat(propId){
     if(!currentUser){
-      if(confirm("Жазу үшін кіру керек. Қазір кіру бетін ашайық па?")){
-        openModal("authModal"); switchAuth("login");
-      }
+      if(confirm(t("confirmLoginChat"))){ openModal("authModal"); switchAuth("login"); }
       return;
     }
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
-    if(p.ownerEmail === currentUser.email){ alert("Бұл сіздің хабарландыруыңыз."); return; }
+    if(p.ownerEmail === currentUser.email){ alert(t("ownAd")); return; }
 
     let chat = chats.find(c => String(c.propId) === String(propId) && c.userEmail === currentUser.email);
     if(!chat){
-      chat = {
-        id: "chat_" + Date.now(),
-        propId: p.id,
-        propTitle: p.title + ", " + p.city,
-        userEmail: currentUser.email,
-        ownerEmail: p.ownerEmail || "owner",
-        messages: [],
-        unread: 0,
-        updatedAt: Date.now()
-      };
-      chats.push(chat);
-      saveChats();
+      chat = { id: "chat_" + Date.now(), propId: p.id, propTitle: p.title + ", " + p.city, userEmail: currentUser.email, ownerEmail: p.ownerEmail || "owner", messages: [], unread: 0, updatedAt: Date.now() };
+      chats.push(chat); saveChats();
     }
     openChat(chat.id);
   }
@@ -914,25 +1110,19 @@
     document.getElementById("messagesView").classList.remove("open");
     document.getElementById("chatView").classList.add("open");
     chat.unread = 0;
-    saveChats();
-    updateMsgBadge();
-    renderChatMessages();
+    saveChats(); updateMsgBadge(); renderChatMessages();
   }
 
   function closeChat(){
     document.getElementById("chatView").classList.remove("open");
     document.getElementById("messagesView").classList.add("open");
-    activeChatId = null;
-    renderMessages();
+    activeChatId = null; renderMessages();
   }
 
   function renderChatMessages(){
     const chat = chats.find(c => c.id === activeChatId);
     const box = document.getElementById("chatMessages");
-    if(!chat || !chat.messages.length){
-      box.innerHTML = '<div class="empty-state">Хабарлама жазып, сатушымен байланысыңыз 💬</div>';
-      return;
-    }
+    if(!chat || !chat.messages.length){ box.innerHTML = '<div class="empty-state">' + t("chatGreeting") + '</div>'; return; }
     box.innerHTML = chat.messages.map(m => `
       <div class="msg-bubble ${m.me ? "msg-me" : "msg-other"}">
         ${esc(m.text)}
@@ -951,16 +1141,10 @@
     if(!chat) return;
     chat.messages.push({text, time: Date.now(), me: true});
     chat.updatedAt = Date.now();
-    saveChats();
-    input.value = "";
-    renderChatMessages();
+    saveChats(); input.value = ""; renderChatMessages();
 
     setTimeout(() => {
-      chat.messages.push({
-        text: "Рақмет хабарласқаныңызға! Мүлік туралы толығырақ айтып берейін бе?",
-        time: Date.now(),
-        me: false
-      });
+      chat.messages.push({ text: t("autoReply"), time: Date.now(), me: false });
       chat.updatedAt = Date.now();
       saveChats();
       if(activeChatId === chat.id) renderChatMessages();
@@ -981,15 +1165,12 @@
     const email = document.getElementById("regEmail").value.trim().toLowerCase();
     const phone = document.getElementById("regPhone").value.trim();
     const pass = document.getElementById("regPass").value;
-    if(users.find(u => u.email === email)){ alert("Бұл email тіркеліп қойған. Кіру бетіне өтіңіз."); return; }
-    users.push({name, email, phone, pass});
-    saveUsers();
-    currentUser = {name, email, phone};
-    saveCurrentUser();
-    closeModal("authModal");
-    renderCabinet();
+    if(users.find(u => u.email === email)){ alert(t("emailExists")); return; }
+    users.push({name, email, phone, pass}); saveUsers();
+    currentUser = {name, email, phone}; saveCurrentUser();
+    closeModal("authModal"); renderCabinet();
     document.getElementById("registerForm").reset();
-    alert("✅ Сәтті тіркелдіңіз! Қош келдіңіз, " + name);
+    alert(t("regSuccess") + name);
     loadPropertiesFromDB();
   }
 
@@ -998,32 +1179,21 @@
     const email = document.getElementById("loginEmail").value.trim().toLowerCase();
     const pass = document.getElementById("loginPass").value;
     const user = users.find(u => u.email === email && u.pass === pass);
-    if(!user){ alert("Email немесе құпиясөз қате."); return; }
-    currentUser = {name: user.name, email: user.email, phone: user.phone};
-    saveCurrentUser();
-    closeModal("authModal");
-    renderCabinet();
+    if(!user){ alert(t("wrongCreds")); return; }
+    currentUser = {name: user.name, email: user.email, phone: user.phone}; saveCurrentUser();
+    closeModal("authModal"); renderCabinet();
     document.getElementById("loginForm").reset();
-    alert("Қош келдіңіз, " + user.name + "!");
+    alert(t("welcome") + user.name + "!");
     loadPropertiesFromDB();
   }
 
   function logout(){
-    currentUser = null;
-    saveCurrentUser();
-    renderCabinet();
-    alert("Сіз шықтыңыз.");
-    loadPropertiesFromDB();
+    currentUser = null; saveCurrentUser(); renderCabinet();
+    alert(t("loggedOut")); loadPropertiesFromDB();
   }
 
   /* ===== КАБИНЕТ ===== */
-  function openCabinet(){
-    hideAllViews();
-    document.getElementById("cabinetView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    setActiveNav("navCabinet");
-    renderCabinet();
-  }
+  function openCabinet(){ hideAllViews(); document.getElementById("cabinetView").classList.add("open"); document.body.style.overflow = "hidden"; setActiveNav("navCabinet"); renderCabinet(); }
   function closeCabinet(){ document.getElementById("cabinetView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
 
   function renderCabinet(){
@@ -1032,10 +1202,10 @@
       box.innerHTML = `
         <div class="profile-box">
           <div style="font-size:44px;">👤</div>
-          <div class="profile-name">Сіз жүйеге кірмегенсіз</div>
-          <div class="profile-info">Жарнама жариялау үшін тіркелу қажет</div>
+          <div class="profile-name">${t("notLoggedIn")}</div>
+          <div class="profile-info">${t("loginToPost")}</div>
         </div>
-        <button class="submit-btn" onclick="openAuth()">Кіру / Тіркелу</button>
+        <button class="submit-btn" onclick="openAuth()">${t("loginOrRegister")}</button>
       `;
       return;
     }
@@ -1047,46 +1217,33 @@
         <div class="profile-info">📧 ${esc(currentUser.email)}</div>
         <div class="profile-info">📞 ${esc(currentUser.phone)}</div>
       </div>
-      <h2 class="section-title">Менің хабарландыруларым (${myList.length})</h2>
+      <h2 class="section-title">${t("myAds")} (${myList.length})</h2>
       <div class="cards" id="cabinetList"></div>
-      <button class="submit-btn secondary" onclick="logout()" style="margin-top:16px;">Шығу</button>
+      <button class="submit-btn secondary" onclick="logout()" style="margin-top:16px;">${t("logout")}</button>
     `;
     const listBox = document.getElementById("cabinetList");
-    if(!myList.length){
-      listBox.innerHTML = '<div class="empty-state">Сіз әзірге хабарландыру қоспадыңыз 👤<br>+ Жарнама батырмасын басыңыз.</div>';
-    } else {
-      listBox.innerHTML = myList.map(p => cardHTML(p, true)).join("");
-    }
+    if(!myList.length) listBox.innerHTML = '<div class="empty-state">' + t("noMyAds") + '</div>';
+    else listBox.innerHTML = myList.map(p => cardHTML(p, true)).join("");
   }
 
   async function deleteAd(id){
-    if(!confirm("Бұл хабарландыруды өшіргіңіз келе ме?")) return;
+    if(!confirm(t("confirmDelete"))) return;
     try {
       const { data, error } = await db.from("properties").delete().eq("id", id).select();
       if(error) throw error;
-      if(!data || !data.length) throw new Error("База өшіруге рұқсат бермеді");
+      if(!data || !data.length) throw new Error("No permission");
       properties = properties.filter(p => String(p.id) !== String(id));
-      renderCabinet();
-      renderHomeCards();
-      alert("✅ Хабарландыру өшірілді");
-    } catch(err){
-      alert("Өшіру қатесі: " + (err.message || ""));
-    }
+      renderCabinet(); renderHomeCards();
+      alert(t("deleted"));
+    } catch(err){ alert(err.message || ""); }
   }
 
-  function openAuth(){
-    closeModal("cabinetView");
-    openModal("authModal");
-    switchAuth("login");
-  }
+  function openAuth(){ closeModal("cabinetView"); openModal("authModal"); switchAuth("login"); }
 
-  /* ===== ЖАРНАМА ФОРМАСЫ ===== */
+  /* ===== ЖАРНАМА ===== */
   function tryOpenAd(){
     if(!currentUser){
-      if(confirm("Жарнама жариялау үшін тіркелу керек. Қазір тіркелу бетін ашайық па?")){
-        openModal("authModal");
-        switchAuth("register");
-      }
+      if(confirm(t("confirmLoginAd"))){ openModal("authModal"); switchAuth("register"); }
       return;
     }
     openModal("adModal");
@@ -1094,7 +1251,7 @@
 
   async function submitAd(e){
     e.preventDefault();
-    if(!currentUser){ alert("Алдымен жүйеге кіріңіз."); return; }
+    if(!currentUser){ alert(t("notLoggedIn")); return; }
     const deal = document.getElementById("adDeal").value;
     const type = document.getElementById("adType").value;
     const city = document.getElementById("adCity").value;
@@ -1108,57 +1265,36 @@
 
     try {
       const { data, error } = await db.from("properties").insert([{
-        title: (rooms ? rooms + " бөлмелі " : "") + type,
-        description: desc,
-        property_type: type,
-        deal_type: deal,
-        city: city,
-        address: address,
-        price: price,
-        rooms: rooms,
-        area: areaRaw,
-        area_num: areaNum,
-        phone: phone,
-        owner_email: currentUser.email
+        title: (rooms ? rooms + " " + t("rooms") + " " : "") + type,
+        description: desc, property_type: type, deal_type: deal, city, address,
+        price, rooms, area: areaRaw, area_num: areaNum, phone, owner_email: currentUser.email
       }]).select();
-
       if(error) throw error;
       closeModal("adModal");
       document.getElementById("adForm").reset();
-      alert("✅ Хабарландыру Supabase-ке қосылды!");
+      alert(t("adSuccess"));
       await loadPropertiesFromDB();
       renderCabinet();
-    } catch(err){
-      console.error(err);
-      alert("Қате: " + (err.message || "Белгісіз қате"));
-    }
+    } catch(err){ console.error(err); alert(err.message || "Error"); }
   }
 
   /* ===== ІСКЕ ҚОСУ ===== */
+  applyLang();
   loadPropertiesFromDB();
   updateMsgBadge();
 
-  /* ===== КАРТАДАН ҚАЙТҚАНДА ХАБАРЛАНДЫРУДЫ АШУ ===== */
   window.addEventListener("load", async () => {
     const params = new URLSearchParams(window.location.search);
     const propId = params.get("prop");
     if(!propId) return;
-
-    /* Деректер жүктелмей тұрып, сәл күтеміз */
     if(!properties.length) await loadPropertiesFromDB();
-
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
-
-    /* Сол хабарландырудың түріне қарай тізім ашамыз */
-    currentDeal = p.deal;
-    currentType = p.type;
+    currentDeal = p.deal; currentType = p.type;
     document.getElementById("resultsTitle").textContent = p.type;
     document.getElementById("resultsView").classList.add("open");
     document.body.style.overflow = "hidden";
     renderResults();
-
-    /* Тізім ішінен сол карточканы экранға шығару */
     setTimeout(() => {
       const cards = document.querySelectorAll("#resultsList .card");
       let target = null;
@@ -1168,8 +1304,6 @@
       });
       if(target) target.scrollIntoView({behavior:"smooth", block:"center"});
     }, 350);
-
-    /* URL-ден ?prop=... параметрін тазалаймыз */
     window.history.replaceState({}, "", "index.html");
   });
 </script>
