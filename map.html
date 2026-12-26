@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qamqor Home — Карта</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#16213e;}
+
+  .map-header{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eef1f7;position:sticky;top:0;z-index:1000;height:59px;}
+  .back-btn{background:#eef1f7;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#5a6b85;flex-shrink:0;}
+  .map-title{font-size:17px;font-weight:800;flex:1;}
+  .map-count{font-size:12px;color:#6b7a8f;font-weight:600;white-space:nowrap;}
+
+  #map{position:absolute;top:59px;left:0;right:0;bottom:0;}
+
+  .prop-popup{font-family:'Segoe UI',system-ui,sans-serif;min-width:200px;}
+  .prop-popup .p-price{font-size:15px;font-weight:800;color:#e67e22;margin-bottom:4px;}
+  .prop-popup .p-title{font-size:13px;font-weight:700;color:#16213e;margin-bottom:4px;}
+  .prop-popup .p-meta{font-size:11.5px;color:#6b7a8f;margin-bottom:8px;}
+  .prop-popup .p-btn{width:100%;padding:8px;border-radius:8px;border:none;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-weight:700;font-size:12px;cursor:pointer;}
+
+  .leaflet-popup-content-wrapper{border-radius:12px;}
+  .leaflet-popup-content{margin:12px;}
+
+  .map-empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#8496b0;font-size:14px;z-index:500;padding:16px;}
+
+  .map-loader{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#8496b0;font-size:14px;z-index:500;}
+</style>
+</head>
+<body>
+
+<div class="map-header">
+  <button class="back-btn" onclick="goBack()">←</button>
+  <div class="map-title">Карта</div>
+  <div class="map-count" id="mapCount">…</div>
+</div>
+
+<div id="map"></div>
+<div class="map-loader" id="mapLoader">Жүктелуде...</div>
+<div class="map-empty" id="mapEmpty" style="display:none;">Хабарландыру жоқ 🗺️</div>
+
+<script>
+  /* ===== SUPABASE ===== */
+  const SUPABASE_URL = "https://pblpblkudwfblaospqqv.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_hNnQVyABYh--Dno1d0vNHQ_ur69Uqpv";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  /* Қалалардың координаталары (орталық нүкте) */
+  const CITY_COORDS = {
+    "Алматы": [43.238949, 76.889709],
+    "Астана": [51.169392, 71.449074],
+    "Шымкент": [42.341684, 69.590100],
+    "Қарағанды": [49.804683, 73.109382],
+    "Ақтөбе": [50.283933, 57.166978],
+    "Тараз": [42.900000, 71.366667],
+    "Павлодар": [52.287303, 76.967402],
+    "Өскемен": [49.948333, 82.628333],
+    "Атырау": [47.116667, 51.883333],
+    "Қызылорда": [44.852778, 65.509167],
+    "Ақтау": [43.641097, 51.197482],
+    "Костанай": [53.214444, 63.624444]
+  };
+
+  let map;
+  let markersLayer;
+
+  function initMap(){
+    map = L.map('map', { zoomControl: true }).setView([48.0, 67.0], 5);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    markersLayer = L.layerGroup().addTo(map);
+  }
+
+  function esc(v){
+    return String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+
+  function formatPrice(p, deal){
+    if(deal === "jal") return Number(p || 0).toLocaleString("ru-RU") + " ₸/ай";
+    return Number(p || 0).toLocaleString("ru-RU") + " ₸";
+  }
+
+  /* Бір қаладағы бірнеше хабарландыруды бір-бірінен сәл ығыстыру */
+  function jitter(coord, seed){
+    const r = (seed % 100) / 5000;
+    return [coord[0] + (r - 0.01), coord[1] + (r - 0.01)];
+  }
+
+  async function loadMarkers(){
+    try {
+      const { data, error } = await db.from("properties").select("*");
+      if(error) throw error;
+
+      markersLayer.clearLayers();
+      document.getElementById("mapLoader").style.display = "none";
+
+      const props = data || [];
+
+      if(!props.length){
+        document.getElementById("mapEmpty").style.display = "block";
+        document.getElementById("mapCount").textContent = "0";
+        return;
+      }
+
+      document.getElementById("mapEmpty").style.display = "none";
+      document.getElementById("mapCount").textContent = props.length + " хабарландыру";
+
+      const bounds = [];
+
+      props.forEach((row, i) => {
+        const base = CITY_COORDS[row.city];
+        if(!base) return;
+
+        const pos = jitter(base, i + 1);
+        bounds.push(pos);
+
+        const marker = L.marker(pos).addTo(markersLayer);
+
+        const popupHTML = `
+          <div class="prop-popup">
+            <div class="p-price">${formatPrice(row.price, row.deal_type)}</div>
+            <div class="p-title">${esc(row.title)}, ${esc(row.city)}</div>
+            <div class="p-meta">${esc(row.area || "—")}${row.rooms ? " · " + row.rooms + " бөлме" : ""}</div>
+            <button class="p-btn" onclick="openInApp('${esc(row.id)}')">Толығырақ →</button>
+          </div>
+        `;
+        marker.bindPopup(popupHTML);
+      });
+
+      if(bounds.length){
+        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
+      }
+    } catch(err){
+      console.error(err);
+      document.getElementById("mapLoader").style.display = "none";
+      document.getElementById("mapEmpty").style.display = "block";
+      document.getElementById("mapEmpty").textContent = "Қате: " + (err.message || "Белгісіз қате");
+    }
+  }
+
+  /* Картадан «Толығырақ» басқанда index.html-ге қайтамыз */
+  function openInApp(id){
+    window.location.href = "index.html?prop=" + encodeURIComponent(id);
+  }
+
+  function goBack(){
+    window.location.href = "index.html";
+  }
+
+  initMap();
+  loadMarkers();
+</script>
+</body>
+</html>
