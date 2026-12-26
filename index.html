@@ -217,8 +217,8 @@
     <button class="back-btn" onclick="openFilter()">⚙️</button>
   </div>
   <div class="results-tabs">
-    <button class="results-tab active">Тізім</button>
-    <button class="results-tab" onclick="alert('Карта кейін қосылады 🗺️')">Карта</button>
+    <button class="results-tab active" id="tabList">Тізім</button>
+    <button class="results-tab" id="tabMap" onclick="openMap()">Карта</button>
   </div>
   <div class="results-count" id="resultsCount">0 хабарландыру</div>
   <div class="results-list" id="resultsList"></div>
@@ -451,7 +451,6 @@
   }catch(e){} }
   function saveChats(){ try{ localStorage.setItem("qamqor_chats", JSON.stringify(chats)); }catch(e){} }
 
-  /* Пайдаланушы мәтінін HTML ретінде орындатпау */
   function esc(v){
     return String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   }
@@ -616,6 +615,20 @@
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
+  /* ===== КАРТАҒА ӨТУ ===== */
+  function openMap(){
+    /* Ағымдағы сүзгі параметрлерін map.html-ге береміз */
+    const params = new URLSearchParams();
+    if(currentDeal) params.set("deal", currentDeal);
+    if(currentType) params.set("type", currentType);
+    if(filter.city) params.set("city", filter.city);
+    if(filter.rooms) params.set("rooms", filter.rooms);
+    if(filter.min) params.set("min", filter.min);
+    if(filter.max !== Infinity) params.set("max", filter.max);
+    if(filter.areaMin) params.set("area", filter.areaMin);
+    window.location.href = "map.html" + (params.toString() ? "?" + params.toString() : "");
+  }
+
   /* ===== СҮЗГІ ===== */
   function openFilter(){
     document.getElementById("fCity").value = filter.city;
@@ -660,6 +673,7 @@
     setActiveNav("navFav");
     renderFav();
   }
+  function closeFav(){ document.getElementById("favView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
   function renderFav(){
     const list = properties.filter(p => p.fav);
     document.getElementById("favCount").textContent = list.length + " хабарландыру";
@@ -1123,6 +1137,41 @@
   /* ===== ІСКЕ ҚОСУ ===== */
   loadPropertiesFromDB();
   updateMsgBadge();
+
+  /* ===== КАРТАДАН ҚАЙТҚАНДА ХАБАРЛАНДЫРУДЫ АШУ ===== */
+  window.addEventListener("load", async () => {
+    const params = new URLSearchParams(window.location.search);
+    const propId = params.get("prop");
+    if(!propId) return;
+
+    /* Деректер жүктелмей тұрып, сәл күтеміз */
+    if(!properties.length) await loadPropertiesFromDB();
+
+    const p = properties.find(x => String(x.id) === String(propId));
+    if(!p) return;
+
+    /* Сол хабарландырудың түріне қарай тізім ашамыз */
+    currentDeal = p.deal;
+    currentType = p.type;
+    document.getElementById("resultsTitle").textContent = p.type;
+    document.getElementById("resultsView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderResults();
+
+    /* Тізім ішінен сол карточканы экранға шығару */
+    setTimeout(() => {
+      const cards = document.querySelectorAll("#resultsList .card");
+      let target = null;
+      cards.forEach(c => {
+        const btn = c.querySelector('.card-btn.chat');
+        if(btn && String(btn.dataset.id) === String(propId)) target = c;
+      });
+      if(target) target.scrollIntoView({behavior:"smooth", block:"center"});
+    }, 350);
+
+    /* URL-ден ?prop=... параметрін тазалаймыз */
+    window.history.replaceState({}, "", "index.html");
+  });
 </script>
 </body>
 </html>
