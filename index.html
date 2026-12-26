@@ -402,7 +402,7 @@
   /* ===== SUPABASE ===== */
   const SUPABASE_URL = "https://pblpblkudwfblaospqqv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_hNnQVyABYh--Dno1d0vNHQ_ur69Uqpv";
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const NEWS_DATA = [
     {id:1, icon:"📈", title:"Қазақстанда баспана бағасы қалай өзгерді?", date:"2026 жыл, желтоқсан", content:"Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."},
@@ -437,6 +437,8 @@
   let chats = [];
   try { chats = JSON.parse(localStorage.getItem("qamqor_chats")) || []; } catch(e) { chats = []; }
   let activeChatId = null;
+  let favIds = new Set();
+  try { favIds = new Set(JSON.parse(localStorage.getItem("qamqor_favs")) || []); } catch(e) {}
 
   let currentDeal = "sat";
   let currentType = "";
@@ -449,9 +451,13 @@
   }catch(e){} }
   function saveChats(){ try{ localStorage.setItem("qamqor_chats", JSON.stringify(chats)); }catch(e){} }
 
+  /* Пайдаланушы мәтінін HTML ретінде орындатпау */
+  function esc(v){
+    return String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
   function formatPrice(p, deal){
-    if(deal === "jal") return p.toLocaleString("ru-RU") + " ₸/ай";
-    return p.toLocaleString("ru-RU") + " ₸";
+    if(deal === "jal") return Number(p || 0).toLocaleString("ru-RU") + " ₸/ай";
+    return Number(p || 0).toLocaleString("ru-RU") + " ₸";
   }
   function iconFor(type){
     return type === "Үй" ? "🏡" : type === "Жер учаскесі" ? "🌍" : type === "Коммерциялық ғимарат" ? "🏢" : "🏠";
@@ -466,7 +472,7 @@
     const box = document.getElementById("propertyList");
     if(box) box.innerHTML = '<div class="empty-state">Жүктелуде...</div>';
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from("properties")
         .select("*")
         .order("created_at", { ascending: false });
@@ -485,14 +491,14 @@
         phone: row.phone,
         desc: row.description || "",
         badge: row.deal_type === "sat" ? "Сату" : "Жалға",
-        fav: false,
+        fav: favIds.has(String(row.id)),
         mine: currentUser ? (row.owner_email === currentUser.email) : false,
         ownerEmail: row.owner_email || ""
       }));
       renderHomeCards();
     } catch(err){
       console.error(err);
-      if(box) box.innerHTML = '<div class="empty-state">Деректерді жүктеу қатесі 😔<br>' + (err.message || "") + '</div>';
+      if(box) box.innerHTML = '<div class="empty-state">Деректерді жүктеу қатесі 😔<br>' + esc(err.message) + '</div>';
     }
   }
 
@@ -500,19 +506,19 @@
     return `
       <div class="card">
         <div class="card-img">${iconFor(p.type)}
-          <span class="badge">${p.badge}</span>
-          <button class="fav" onclick="toggleFav(${p.id}, this)">${p.fav ? "❤️" : "🤍"}</button>
+          <span class="badge">${esc(p.badge)}</span>
+          <button class="fav" data-id="${esc(p.id)}" onclick="toggleFav(this.dataset.id, this)">${p.fav ? "❤️" : "🤍"}</button>
         </div>
         <div class="card-body">
           <div class="card-price">${formatPrice(p.price, p.deal)}</div>
-          <div class="card-title">${p.title}, ${p.city}</div>
-          <div class="card-meta">${p.area || "—"} ${p.rooms ? "· " + p.rooms + " бөлме" : ""}</div>
-          <div class="card-phone">📞 ${p.phone}</div>
+          <div class="card-title">${esc(p.title)}, ${esc(p.city)}</div>
+          <div class="card-meta">${esc(p.area || "—")} ${p.rooms ? "· " + esc(p.rooms) + " бөлме" : ""}</div>
+          <div class="card-phone">📞 ${esc(p.phone)}</div>
           <div class="card-btn-row">
-            <button class="card-btn call" onclick="alert('📞 ${p.phone}')">📞 Қоңырау</button>
-            <button class="card-btn chat" onclick="startChat(${p.id})">💬 Жазу</button>
+            <button class="card-btn call" data-phone="${esc(p.phone)}" onclick="alert('📞 ' + this.dataset.phone)">📞 Қоңырау</button>
+            <button class="card-btn chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)">💬 Жазу</button>
           </div>
-          ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" onclick="deleteAd(${p.id})">Өшіру</button>` : ""}
+          ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" data-id="${esc(p.id)}" onclick="deleteAd(this.dataset.id)">Өшіру</button>` : ""}
         </div>
       </div>
     `;
@@ -526,8 +532,12 @@
   }
 
   function toggleFav(id, btn){
-    const p = properties.find(x => x.id === id);
-    if(p){ p.fav = !p.fav; btn.textContent = p.fav ? "❤️" : "🤍"; }
+    const p = properties.find(x => String(x.id) === String(id));
+    if(!p) return;
+    p.fav = !p.fav;
+    btn.textContent = p.fav ? "❤️" : "🤍";
+    if(p.fav) favIds.add(String(id)); else favIds.delete(String(id));
+    try{ localStorage.setItem("qamqor_favs", JSON.stringify([...favIds])); }catch(e){}
   }
 
   function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
@@ -842,10 +852,10 @@
       const last = c.messages[c.messages.length-1];
       return `
         <div class="chat-item" onclick="openChat('${c.id}')">
-          <div class="chat-avatar">${c.propTitle.charAt(0)}</div>
+          <div class="chat-avatar">${esc(c.propTitle.charAt(0))}</div>
           <div class="chat-info">
-            <div class="chat-name">${c.propTitle}</div>
-            <div class="chat-preview">${last ? last.text : "—"}</div>
+            <div class="chat-name">${esc(c.propTitle)}</div>
+            <div class="chat-preview">${last ? esc(last.text) : "—"}</div>
           </div>
           <div class="chat-time">${last ? formatTime(last.time) : ""}</div>
         </div>
@@ -860,15 +870,15 @@
       }
       return;
     }
-    const p = properties.find(x => x.id === propId);
+    const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
     if(p.ownerEmail === currentUser.email){ alert("Бұл сіздің хабарландыруыңыз."); return; }
 
-    let chat = chats.find(c => c.propId === propId && c.userEmail === currentUser.email);
+    let chat = chats.find(c => String(c.propId) === String(propId) && c.userEmail === currentUser.email);
     if(!chat){
       chat = {
         id: "chat_" + Date.now(),
-        propId: propId,
+        propId: p.id,
         propTitle: p.title + ", " + p.city,
         userEmail: currentUser.email,
         ownerEmail: p.ownerEmail || "owner",
@@ -911,7 +921,7 @@
     }
     box.innerHTML = chat.messages.map(m => `
       <div class="msg-bubble ${m.me ? "msg-me" : "msg-other"}">
-        ${m.text}
+        ${esc(m.text)}
         <span class="msg-time">${formatTime(m.time)}</span>
       </div>
     `).join("");
@@ -1018,10 +1028,10 @@
     const myList = properties.filter(p => p.mine);
     box.innerHTML = `
       <div class="profile-box">
-        <div class="profile-avatar">${currentUser.name.charAt(0).toUpperCase()}</div>
-        <div class="profile-name">${currentUser.name}</div>
-        <div class="profile-info">📧 ${currentUser.email}</div>
-        <div class="profile-info">📞 ${currentUser.phone}</div>
+        <div class="profile-avatar">${esc(currentUser.name.charAt(0).toUpperCase())}</div>
+        <div class="profile-name">${esc(currentUser.name)}</div>
+        <div class="profile-info">📧 ${esc(currentUser.email)}</div>
+        <div class="profile-info">📞 ${esc(currentUser.phone)}</div>
       </div>
       <h2 class="section-title">Менің хабарландыруларым (${myList.length})</h2>
       <div class="cards" id="cabinetList"></div>
@@ -1038,9 +1048,10 @@
   async function deleteAd(id){
     if(!confirm("Бұл хабарландыруды өшіргіңіз келе ме?")) return;
     try {
-      const { error } = await supabase.from("properties").delete().eq("id", id);
+      const { data, error } = await db.from("properties").delete().eq("id", id).select();
       if(error) throw error;
-      properties = properties.filter(p => p.id !== id);
+      if(!data || !data.length) throw new Error("База өшіруге рұқсат бермеді");
+      properties = properties.filter(p => String(p.id) !== String(id));
       renderCabinet();
       renderHomeCards();
       alert("✅ Хабарландыру өшірілді");
@@ -1082,7 +1093,7 @@
     const phone = document.getElementById("adPhone").value;
 
     try {
-      const { data, error } = await supabase.from("properties").insert([{
+      const { data, error } = await db.from("properties").insert([{
         title: (rooms ? rooms + " бөлмелі " : "") + type,
         description: desc,
         property_type: type,
