@@ -176,6 +176,73 @@
   .lang-native{font-size:12px;color:#8496b0;margin-top:2px;}
   .lang-check{font-size:18px;color:#f39c12;visibility:hidden;}
   .lang-option.active .lang-check{visibility:visible;}
+
+  /* ===== WIZARD (ҚАДАМДЫҚ ФОРМА) ===== */
+  .wizard{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:300;display:none;flex-direction:column;}
+  .wizard.open{display:flex;}
+
+  .wiz-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;}
+  .wiz-back{background:none;border:none;font-size:22px;color:#2c7be5;cursor:pointer;padding:4px 8px;font-weight:700;}
+  .wiz-close{background:none;border:none;font-size:15px;color:#2c7be5;cursor:pointer;font-weight:600;}
+  .wiz-progress{display:flex;gap:4px;padding:0 16px 10px;background:#fff;}
+  .wiz-seg{flex:1;height:3px;background:#e3e8f0;border-radius:2px;transition:background .3s;}
+  .wiz-seg.active{background:#2c7be5;}
+
+  .wiz-body{flex:1;overflow-y:auto;padding:16px;padding-bottom:90px;}
+  .wiz-title{font-size:24px;font-weight:800;margin-bottom:16px;color:#16213e;}
+  .wiz-subtitle{font-size:15px;font-weight:700;color:#16213e;margin-bottom:12px;}
+
+  .wiz-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+  .wiz-chip{padding:14px 20px;border-radius:12px;border:1.5px solid #e3e8f0;background:#fff;font-size:14px;font-weight:600;color:#16213e;cursor:pointer;transition:all .2s;}
+  .wiz-chip:active{transform:scale(.97);}
+  .wiz-chip.active{background:#dbeafe;border-color:#2c7be5;color:#1e40af;}
+
+  .wiz-search{position:relative;margin-bottom:16px;}
+  .wiz-search input{width:100%;padding:14px 14px 14px 44px;border:1.5px solid #e3e8f0;border-radius:12px;font-size:14px;font-family:inherit;background:#fff;}
+  .wiz-search input:focus{outline:none;border-color:#2c7be5;}
+  .wiz-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:#8496b0;}
+
+  .wiz-list-item{padding:16px 4px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f7;cursor:pointer;transition:background .2s;}
+  .wiz-list-item:active{background:#f9fafc;}
+  .wiz-list-item .name{font-size:15px;font-weight:600;color:#16213e;}
+  .wiz-list-item .arrow{font-size:18px;color:#8496b0;}
+
+  .wiz-skip-btn{position:sticky;bottom:0;width:100%;padding:14px;background:#fff;border:1.5px solid #e3e8f0;border-radius:12px;font-size:14px;font-weight:600;color:#2c7be5;cursor:pointer;margin-top:16px;}
+  .wiz-skip-btn:active{background:#f9fafc;}
+
+  .wiz-addr-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eef1f7;cursor:pointer;}
+  .wiz-addr-row .label{font-size:15px;color:#16213e;font-weight:500;}
+  .wiz-addr-row .label .req{color:#e74c3c;}
+  .wiz-addr-row .value{font-size:14px;color:#8496b0;display:flex;align-items:center;gap:6px;max-width:55%;justify-content:flex-end;text-align:right;}
+  .wiz-addr-row .value.filled{color:#16213e;font-weight:600;}
+  .wiz-addr-row .arrow{font-size:16px;color:#c5d3e8;margin-left:6px;}
+
+  .wiz-input-row{display:flex;gap:10px;margin-top:14px;}
+  .wiz-input-col{flex:1;}
+  .wiz-input-col label{font-size:13px;font-weight:600;color:#16213e;margin-bottom:6px;display:block;}
+  .wiz-input-col label .req{color:#e74c3c;}
+  .wiz-input-col input{width:100%;padding:13px 14px;border:1.5px solid #e3e8f0;border-radius:10px;font-size:14px;font-family:inherit;}
+  .wiz-input-col input:focus{outline:none;border-color:#2c7be5;}
+
+  .wiz-check-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer;}
+  .wiz-check-row span{font-size:15px;color:#16213e;}
+  .wiz-check-row input{width:22px;height:22px;cursor:pointer;accent-color:#2c7be5;}
+
+  .wiz-field{margin-top:16px;}
+  .wiz-field label{font-size:14px;color:#16213e;margin-bottom:8px;display:block;}
+  .wiz-field input,.wiz-field textarea{width:100%;padding:13px 14px;border:1.5px solid #e3e8f0;border-radius:10px;font-size:14px;font-family:inherit;}
+  .wiz-field input:focus,.wiz-field textarea:focus{outline:none;border-color:#2c7be5;}
+
+  .wiz-map-preview{background:#e8eef5;border-radius:12px;height:180px;display:flex;align-items:center;justify-content:center;position:relative;margin-top:16px;overflow:hidden;border:1.5px solid #e3e8f0;}
+  .wiz-map-preview .map-pin{font-size:36px;}
+  .wiz-map-preview .map-note{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);padding:6px 12px;border-radius:8px;font-size:11px;color:#5a6b85;white-space:nowrap;}
+
+  .wiz-footer{position:fixed;bottom:0;left:0;right:0;padding:12px 16px;background:#fff;border-top:1px solid #eef1f7;z-index:5;}
+  .wiz-next{width:100%;padding:16px;background:#2c7be5;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(44,123,229,.3);}
+  .wiz-next:active{transform:scale(.98);}
+  .wiz-next:disabled{background:#c5d3e8;box-shadow:none;cursor:not-allowed;}
+
+  .wiz-loc-badge{display:flex;align-items:center;gap:6px;color:#e67e22;font-weight:600;margin-top:8px;}
 </style>
 </head>
 <body>
@@ -368,67 +435,37 @@
   </div>
 </div>
 
-<div class="modal" id="adModal">
-  <div class="modal-header"><div class="modal-title" data-i18n="adTitle">Жарнама жариялау</div><button class="modal-close" onclick="closeModal('adModal')">✕</button></div>
-  <div class="modal-body">
-    <form id="adForm" onsubmit="submitAd(event)">
-      <div class="form-group"><label class="form-label" data-i18n="adDealLabel">Мәміле түрі</label>
-        <select class="form-select" id="adDeal"><option value="sat" data-i18n="dealSale">Сату</option><option value="jal" data-i18n="dealRent">Жалға беру</option></select>
-      </div>
-      <div class="form-group"><label class="form-label" data-i18n="adTypeLabel">Мүлік түрі</label>
-        <select class="form-select" id="adType">
-          <option data-i18n="typeApt">Пәтер</option><option data-i18n="typeHouse">Үй</option><option data-i18n="typeLand">Жер учаскесі</option><option data-i18n="typeComm">Коммерциялық ғимарат</option>
-        </select>
-      </div>
-      <div class="form-group"><label class="form-label" data-i18n="adCityLabel">Қала *</label>
-        <select class="form-select" id="adCity" required>
-          <option value="" data-i18n="selectCity">Қала таңдаңыз</option>
-          <option>Алматы</option><option>Астана</option><option>Шымкент</option>
-          <option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option>
-          <option>Павлодар</option><option>Өскемен</option><option>Атырау</option>
-          <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
-        </select>
-      </div>
-      <div class="form-group"><label class="form-label" data-i18n="adAddrLabel">Мекенжай *</label><input type="text" class="form-input" id="adAddress" data-i18n-placeholder="adAddrPh" placeholder="Мысалы: Абай даңғылы, 15" required></div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label" data-i18n="adPriceLabel">Баға (₸) *</label><input type="number" class="form-input" id="adPrice" placeholder="18500000" required></div>
-        <div class="form-group"><label class="form-label" data-i18n="adRoomsLabel">Бөлме саны</label><input type="number" class="form-input" id="adRooms" placeholder="2" min="0"></div>
-      </div>
-      <div class="form-group"><label class="form-label" data-i18n="adAreaLabel">Ауданы</label><input type="text" class="form-input" id="adArea" placeholder="65 м²"></div>
-      <div class="form-group"><label class="form-label" data-i18n="adDescLabel">Сипаттама</label><textarea class="form-textarea" id="adDesc" data-i18n-placeholder="adDescPh" placeholder="Мүлік туралы қосымша ақпарат..."></textarea></div>
-      <div class="form-group"><label class="form-label" data-i18n="adPhoneLabel">Телефон *</label><input type="tel" class="form-input" id="adPhone" placeholder="+7 701 123 45 67" required></div>
-      <button type="submit" class="submit-btn" data-i18n="adSubmit">Жариялау</button>
-    </form>
-  </div>
-</div>
-
 <!-- ТІЛ ТАҢДАУ МОДАЛЫ -->
 <div class="modal" id="langModal">
   <div class="modal-header"><div class="modal-title" data-i18n="langTitle">Тілді таңдаңыз</div><button class="modal-close" onclick="closeModal('langModal')">✕</button></div>
   <div class="modal-body">
     <div class="lang-options">
       <div class="lang-option" data-lang="kk" onclick="setLang('kk')">
-        <div class="lang-option-left">
-          <div class="lang-flag">🇰🇿</div>
-          <div><div class="lang-name">Қазақша</div><div class="lang-native">Kazakh</div></div>
-        </div>
+        <div class="lang-option-left"><div class="lang-flag">🇰🇿</div><div><div class="lang-name">Қазақша</div><div class="lang-native">Kazakh</div></div></div>
         <div class="lang-check">✓</div>
       </div>
       <div class="lang-option" data-lang="ru" onclick="setLang('ru')">
-        <div class="lang-option-left">
-          <div class="lang-flag">🇷🇺</div>
-          <div><div class="lang-name">Русский</div><div class="lang-native">Russian</div></div>
-        </div>
+        <div class="lang-option-left"><div class="lang-flag">🇷🇺</div><div><div class="lang-name">Русский</div><div class="lang-native">Russian</div></div></div>
         <div class="lang-check">✓</div>
       </div>
       <div class="lang-option" data-lang="en" onclick="setLang('en')">
-        <div class="lang-option-left">
-          <div class="lang-flag">🇬🇧</div>
-          <div><div class="lang-name">English</div><div class="lang-native">English</div></div>
-        </div>
+        <div class="lang-option-left"><div class="lang-flag">🇬🇧</div><div><div class="lang-name">English</div><div class="lang-native">English</div></div></div>
         <div class="lang-check">✓</div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ===== WIZARD (ҚАДАМДЫҚ ЖАРНАМА ФОРМАСЫ) ===== -->
+<div class="wizard" id="wizard">
+  <div class="wiz-top">
+    <button class="wiz-back" id="wizBackBtn" onclick="wizPrev()" style="visibility:hidden;">←</button>
+    <button class="wiz-close" id="wizCloseBtn" onclick="closeWizard()">✕</button>
+  </div>
+  <div class="wiz-progress" id="wizProgress"></div>
+  <div class="wiz-body" id="wizBody"></div>
+  <div class="wiz-footer" id="wizFooter">
+    <button class="wiz-next" id="wizNextBtn" onclick="wizNext()">Далее</button>
   </div>
 </div>
 
@@ -464,12 +501,6 @@
       authTitle: "Аккаунт", loginTab: "Кіру", registerTab: "Тіркелу",
       email: "Email *", password: "Құпиясөз *", name: "Атыңыз *", phone: "Телефон *",
       passHint: "Кем дегенде 4 таңба", loginBtn: "Кіру", registerBtn: "Тіркелу",
-      adTitle: "Жарнама жариялау", adDealLabel: "Мәміле түрі", dealSale: "Сату", dealRent: "Жалға беру",
-      adTypeLabel: "Мүлік түрі", typeApt: "Пәтер", typeHouse: "Үй", typeLand: "Жер учаскесі", typeComm: "Коммерциялық ғимарат",
-      adCityLabel: "Қала *", selectCity: "Қала таңдаңыз", adAddrLabel: "Мекенжай *",
-      adAddrPh: "Мысалы: Абай даңғылы, 15", adPriceLabel: "Баға (₸) *", adRoomsLabel: "Бөлме саны",
-      adAreaLabel: "Ауданы", adDescLabel: "Сипаттама", adDescPh: "Мүлік туралы қосымша ақпарат...",
-      adPhoneLabel: "Телефон *", adSubmit: "Жариялау",
       langTitle: "Тілді таңдаңыз",
       navHome: "Басты бет", navFav: "Таңдаулы", navMsg: "Хабарлама", navCabinet: "Кабинет",
       chatPlaceholder: "Хабарлама жазыңыз...",
@@ -497,7 +528,36 @@
       ownAd: "Бұл сіздің хабарландыруыңыз.",
       valTitle: "Болжамды нарықтық баға", valRange: "Диапазон", valPerM2: "1 м² бағасы: ~",
       exp: "Тәжірибе", dealsStat: "Мәміле", callAgent: "📞 Қоңырау шалу",
-      save: "Сату", rent: "Жалға", typeAptShort: "Пәтер"
+      save: "Сату", rent: "Жалға", typeAptShort: "Пәтер",
+      typeApt: "Пәтер", typeHouse: "Үй", typeLand: "Жер учаскесі", typeComm: "Коммерциялық ғимарат",
+      /* WIZARD */
+      wizPost: "Жариялау", wizNewAd: "Жаңа хабарландыру", wizNext: "Әрі қарай",
+      wizChooseCity: "Қаланы көрсетіңіз", wizChooseDistrict: "Ауданды көрсетіңіз",
+      wizChooseMicro: "Шағын ауданды көрсетіңіз", wizChooseAddress: "Мекенжайды көрсетіңіз",
+      wizSearchCity: "Ел, қала, аудан бойынша іздеу", wizSearchDistrict: "Аудан бойынша іздеу",
+      wizSearchMicro: "Шағын аудан бойынша іздеу", wizSkipDistrict: "Ауданды көрсетпеу",
+      wizSkipMicro: "Шағын ауданды көрсетпеу", wizCity: "Қала", wizDistrict: "Аудан",
+      wizMicro: "Шағын аудан", wizComplex: "Тұрғын үй кешені", wizStreet: "Көше",
+      wizHouseNum: "Үй нөмірі", wizHideHouse: "Үй нөмірін жасыру",
+      wizLandmark: "Бағдар немесе көше қиылысы", wizNearby: "Жанында орналасқан...",
+      wizCheckLoc: "Орналасуды тексеріңіз", wizSellBtn: "Сату", wizRentOutBtn: "Жалға беру",
+      wizRentInBtn: "Жалға алу", wizProperty: "Жылжымайтын мүлік",
+      wizApt: "Пәтер", wizHouseBtn: "Үй немесе саяжай", wizGarage: "Гараж немесе тұрақ",
+      wizPlot: "Жер учаскесі", wizCommercial: "Коммерциялық жылжымайтын мүлік",
+      wizBusiness: "Бизнес", wizFactory: "Қоймалар және зауыттар",
+      wizPriceTitle: "Баға мен сипаттама", wizPrice: "Баға (₸)", wizRoomsLabel: "Бөлме саны",
+      wizAreaLabel: "Ауданы (м²)", wizFloorLabel: "Қабат", wizFloorsLabel: "Қабаттылық",
+      wizDescLabel: "Сипаттама", wizDescPh: "Мүлік туралы қосымша ақпарат...",
+      wizPhoneLabel: "Телефон", wizPublish: "Жариялау", wizRequired: "Міндетті өрістерді толтырыңыз",
+      wizChooseDeal: "Мәміле түрін таңдаңыз", wizChooseType: "Мүлік түрін таңдаңыз",
+      wizPopularCities: "Танымал қалалар", wizChooseDealTitle: "Мәміле түрі",
+      wizChooseTypeTitle: "Жылжымайтын мүлік", wizChooseHouse: "Жариялау",
+      wizLoadingMap: "Карта жүктелуде...", wizMapNote: "Қала бойынша шамамен орналасу",
+      wizPlotArea: "Аудан (сотық)",
+      /* Қалалар мен аудандар (қазақша) */
+      cityAlmaty: "Алматы", cityAstana: "Астана", cityShymkent: "Шымкент",
+      cityAktobe: "Ақтөбе", cityKaraganda: "Қарағанды", cityPavlodar: "Павлодар",
+      cityUstkamen: "Өскемен", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Қостанай"
     },
     ru: {
       addAd: "+ Объявление", catSale: "Продажа", catNew: "Новостройки", catRent: "Аренда",
@@ -515,12 +575,6 @@
       authTitle: "Аккаунт", loginTab: "Вход", registerTab: "Регистрация",
       email: "Email *", password: "Пароль *", name: "Имя *", phone: "Телефон *",
       passHint: "Минимум 4 символа", loginBtn: "Войти", registerBtn: "Зарегистрироваться",
-      adTitle: "Подать объявление", adDealLabel: "Тип сделки", dealSale: "Продажа", dealRent: "Аренда",
-      adTypeLabel: "Тип недвижимости", typeApt: "Квартира", typeHouse: "Дом", typeLand: "Земельный участок", typeComm: "Коммерческое здание",
-      adCityLabel: "Город *", selectCity: "Выберите город", adAddrLabel: "Адрес *",
-      adAddrPh: "Например: пр. Абая, 15", adPriceLabel: "Цена (₸) *", adRoomsLabel: "Комнат",
-      adAreaLabel: "Площадь", adDescLabel: "Описание", adDescPh: "Дополнительная информация...",
-      adPhoneLabel: "Телефон *", adSubmit: "Опубликовать",
       langTitle: "Выберите язык",
       navHome: "Главная", navFav: "Избранное", navMsg: "Сообщения", navCabinet: "Кабинет",
       chatPlaceholder: "Напишите сообщение...",
@@ -548,7 +602,35 @@
       ownAd: "Это ваше объявление.",
       valTitle: "Оценочная рыночная цена", valRange: "Диапазон", valPerM2: "Цена за 1 м²: ~",
       exp: "Опыт", dealsStat: "Сделок", callAgent: "📞 Позвонить",
-      save: "Продажа", rent: "Аренда", typeAptShort: "Квартира"
+      save: "Продажа", rent: "Аренда", typeAptShort: "Квартира",
+      typeApt: "Квартира", typeHouse: "Дом", typeLand: "Земельный участок", typeComm: "Коммерческое здание",
+      /* WIZARD */
+      wizPost: "Подать", wizNewAd: "Новое объявление", wizNext: "Далее",
+      wizChooseCity: "Укажите город", wizChooseDistrict: "Укажите район",
+      wizChooseMicro: "Укажите микрорайон", wizChooseAddress: "Укажите адрес",
+      wizSearchCity: "Поиск по стране, городу, району", wizSearchDistrict: "Поиск по району",
+      wizSearchMicro: "Поиск по микрорайону", wizSkipDistrict: "Не указывать район",
+      wizSkipMicro: "Не указывать микрорайон", wizCity: "Город", wizDistrict: "Район",
+      wizMicro: "Микрорайон", wizComplex: "Жилой комплекс", wizStreet: "Улица",
+      wizHouseNum: "Номер дома", wizHideHouse: "Скрыть номер дома",
+      wizLandmark: "Ориентир или пересечение улиц", wizNearby: "Находится возле...",
+      wizCheckLoc: "Проверьте расположение", wizSellBtn: "Продать", wizRentOutBtn: "Сдать в аренду",
+      wizRentInBtn: "Взять в аренду", wizProperty: "Недвижимость",
+      wizApt: "Квартиру", wizHouseBtn: "Дом или дачу", wizGarage: "Гараж или паркинг",
+      wizPlot: "Участок", wizCommercial: "Коммерческую недвижимость",
+      wizBusiness: "Бизнес", wizFactory: "Промбазы и заводы",
+      wizPriceTitle: "Цена и описание", wizPrice: "Цена (₸)", wizRoomsLabel: "Количество комнат",
+      wizAreaLabel: "Площадь (м²)", wizFloorLabel: "Этаж", wizFloorsLabel: "Этажность",
+      wizDescLabel: "Описание", wizDescPh: "Дополнительная информация...",
+      wizPhoneLabel: "Телефон", wizPublish: "Опубликовать", wizRequired: "Заполните обязательные поля",
+      wizChooseDeal: "Выберите тип сделки", wizChooseType: "Выберите тип недвижимости",
+      wizPopularCities: "Популярные города", wizChooseDealTitle: "Тип сделки",
+      wizChooseTypeTitle: "Недвижимость", wizChooseHouse: "Подать",
+      wizLoadingMap: "Загрузка карты...", wizMapNote: "Примерное расположение по городу",
+      wizPlotArea: "Площадь (соток)",
+      cityAlmaty: "Алматы", cityAstana: "Астана", cityShymkent: "Шымкент",
+      cityAktobe: "Актобе", cityKaraganda: "Караганда", cityPavlodar: "Павлодар",
+      cityUstkamen: "Усть-Каменогорск", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Костанай"
     },
     en: {
       addAd: "+ Post Ad", catSale: "For Sale", catNew: "New Buildings", catRent: "For Rent",
@@ -566,12 +648,6 @@
       authTitle: "Account", loginTab: "Login", registerTab: "Sign Up",
       email: "Email *", password: "Password *", name: "Name *", phone: "Phone *",
       passHint: "At least 4 characters", loginBtn: "Login", registerBtn: "Sign Up",
-      adTitle: "Post an Ad", adDealLabel: "Deal Type", dealSale: "Sale", dealRent: "Rent",
-      adTypeLabel: "Property Type", typeApt: "Apartment", typeHouse: "House", typeLand: "Land Plot", typeComm: "Commercial Building",
-      adCityLabel: "City *", selectCity: "Select city", adAddrLabel: "Address *",
-      adAddrPh: "e.g. Abay Ave, 15", adPriceLabel: "Price (₸) *", adRoomsLabel: "Rooms",
-      adAreaLabel: "Area", adDescLabel: "Description", adDescPh: "Additional info...",
-      adPhoneLabel: "Phone *", adSubmit: "Publish",
       langTitle: "Choose Language",
       navHome: "Home", navFav: "Favorites", navMsg: "Messages", navCabinet: "Account",
       chatPlaceholder: "Type a message...",
@@ -599,7 +675,35 @@
       ownAd: "This is your own listing.",
       valTitle: "Estimated Market Price", valRange: "Range", valPerM2: "Price per 1 m²: ~",
       exp: "Experience", dealsStat: "Deals", callAgent: "📞 Call",
-      save: "Sale", rent: "Rent", typeAptShort: "Apartment"
+      save: "Sale", rent: "Rent", typeAptShort: "Apartment",
+      typeApt: "Apartment", typeHouse: "House", typeLand: "Land Plot", typeComm: "Commercial Building",
+      /* WIZARD */
+      wizPost: "Post", wizNewAd: "New listing", wizNext: "Next",
+      wizChooseCity: "Select a city", wizChooseDistrict: "Select a district",
+      wizChooseMicro: "Select a microdistrict", wizChooseAddress: "Enter the address",
+      wizSearchCity: "Search by country, city, district", wizSearchDistrict: "Search by district",
+      wizSearchMicro: "Search by microdistrict", wizSkipDistrict: "Do not specify district",
+      wizSkipMicro: "Do not specify microdistrict", wizCity: "City", wizDistrict: "District",
+      wizMicro: "Microdistrict", wizComplex: "Residential complex", wizStreet: "Street",
+      wizHouseNum: "House number", wizHideHouse: "Hide house number",
+      wizLandmark: "Landmark or intersection", wizNearby: "Located near...",
+      wizCheckLoc: "Check location", wizSellBtn: "Sell", wizRentOutBtn: "Rent out",
+      wizRentInBtn: "Rent", wizProperty: "Property",
+      wizApt: "Apartment", wizHouseBtn: "House or cottage", wizGarage: "Garage or parking",
+      wizPlot: "Land plot", wizCommercial: "Commercial property",
+      wizBusiness: "Business", wizFactory: "Warehouses and factories",
+      wizPriceTitle: "Price and description", wizPrice: "Price (₸)", wizRoomsLabel: "Rooms",
+      wizAreaLabel: "Area (m²)", wizFloorLabel: "Floor", wizFloorsLabel: "Total floors",
+      wizDescLabel: "Description", wizDescPh: "Additional info...",
+      wizPhoneLabel: "Phone", wizPublish: "Publish", wizRequired: "Fill in required fields",
+      wizChooseDeal: "Choose deal type", wizChooseType: "Choose property type",
+      wizPopularCities: "Popular cities", wizChooseDealTitle: "Deal type",
+      wizChooseTypeTitle: "Property", wizChooseHouse: "Post",
+      wizLoadingMap: "Loading map...", wizMapNote: "Approximate location by city",
+      wizPlotArea: "Area (hundred m²)",
+      cityAlmaty: "Almaty", cityAstana: "Astana", cityShymkent: "Shymkent",
+      cityAktobe: "Aktobe", cityKaraganda: "Karaganda", cityPavlodar: "Pavlodar",
+      cityUstkamen: "Ust-Kamenogorsk", citySemey: "Semey", cityAtyrau: "Atyrau", cityKostanay: "Kostanay"
     }
   };
 
@@ -616,7 +720,6 @@
   function applyLang(){
     document.documentElement.lang = currentLang;
     document.getElementById("langBtn").textContent = currentLang.toUpperCase();
-
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.dataset.i18n;
       const val = t(key);
@@ -630,8 +733,8 @@
     document.querySelectorAll(".lang-option").forEach(o => {
       o.classList.toggle("active", o.dataset.lang === currentLang);
     });
-    /* Карталар қайта жаңарады */
     renderHomeCards();
+    if(wizOpen) renderWizardStep();
   }
 
   function setLang(lang){
@@ -671,6 +774,423 @@
     {id:6, name:"Асхат Тоқтаров", city:"Қарағанды", exp:"4 жыл", deals:"60+", phone:"+7 701 666 77 88"}
   ];
 
+  /* ===== ҚАЛАЛАР / АУДАНДАР / ШАҒЫН АУДАНДАР ===== */
+  const CITIES_DATA = {
+    "Алматы": {
+      districts: {
+        "Алатауский р-н": ["мкр Айнабулак-1","мкр Айнабулак-2","мкр Айнабулак-3","мкр Айнабулак-4"],
+        "Алмалинский р-н": ["мкр Тастак-1","мкр Тастак-2","мкр Самал-1","мкр Самал-2"],
+        "Ауэзовский р-н": ["мкр Аксай-1","мкр Аксай-2","мкр Аксай-3","мкр Аксай-4"],
+        "Бостандыкский р-н": ["мкр Орбита-1","мкр Орбита-2","мкр Орбита-3","мкр Орбита-4"],
+        "Жетысуский р-н": ["мкр Кокмайса (Дорожник)","мкр Кемел (Первомайское)","мкр Кокжиек","мкр Кулагер"],
+        "Медеуский р-н": ["мкр Самал-3","мкр Горный Гигант","мкр Кольсай","мкр Думан"],
+        "Наурызбайский р-н": ["мкр Калкаман-1","мкр Калкаман-2","мкр Шугыла","мкр Акжар"],
+        "Турксибский р-н": ["мкр Жулдыз-1","мкр Жулдыз-2","мкр Маяк","мкр Алмасу"]
+      }
+    },
+    "Астана": {
+      districts: {
+        "Алматинский р-н": ["мкр Сарыарка","мкр Мамыр","мкр Коктал-1","мкр Коктал-2"],
+        "Есильский р-н": ["мкр Есиль","мкр Нурсая","мкр Жастар","мкр Акбулак"],
+        "Сарыаркинский р-н": ["мкр Целинный","мкр Молодежный","мкр Караоткель-1","мкр Караоткель-2"],
+        "Байконырский р-н": ["мкр Байконыр","мкр Уркер","мкр Железнодорожный"]
+      }
+    },
+    "Шымкент": {
+      districts: {
+        "Абайский р-н": ["мкр Нуртас","мкр Шапырашты","мкр Карабастау"],
+        "Аль-Фарабийский р-н": ["мкр Самал","мкр Тауке хана","мкр Шымсити"],
+        "Енбекшинский р-н": ["мкр Сайрам","мкр Бозарык","мкр Темирлановка"],
+        "Каратауский р-н": ["мкр Каратау","мкр Аксу","мкр Туран"]
+      }
+    },
+    "Ақтөбе": {
+      districts: {
+        "Алматы р-ны": ["мкр Нур Актобе","мкр Жанаконыс","мкр Астана"],
+        "Астана р-ны": ["мкр Батыс-2","мкр 11-й микрорайон","мкр 12-й микрорайон"]
+      }
+    },
+    "Қарағанды": {
+      districts: {
+        "Алихан Бөкейхан р-ны": ["мкр Степной-1","мкр Степной-2","мкр Восток"],
+        "Қазыбек би р-ны": ["мкр Центральный","мкр Новый город","мкр Юго-Восток"]
+      }
+    },
+    "Павлодар": {
+      districts: {
+        "Орталық р-н": ["мкр Усольский","мкр Сарыарка","мкр Зеленый"],
+        "Солтүстік р-н": ["мкр Северный","мкр Достык","мкр Нурлы"]
+      }
+    },
+    "Өскемен": {
+      districts: {
+        "Октябрь р-ны": ["мкр Новый","мкр Защита","мкр Мирный"],
+        "Әуезов р-ны": ["мкр Ахмирово","мкр КШТ","мкр Стрелка"]
+      }
+    },
+    "Семей": {
+      districts: {
+        "Орталық р-н": ["мкр Центральный","мкр Затон","мкр Восточный"],
+        "Жаңа Семей р-ны": ["мкр Новый","мкр Карагайлы","мкр Жоламан"]
+      }
+    },
+    "Атырау": {
+      districts: {
+        "Орталық р-н": ["мкр Авангард","мкр Жулдыз","мкр Нурсая"],
+        "Авангард р-ны": ["мкр Балыкши","мкр Томарлы","мкр Привокзальный"]
+      }
+    },
+    "Қостанай": {
+      districts: {
+        "Орталық р-н": ["мкр Центральный","мкр Юбилейный","мкр Нариман"],
+        "Емтихан р-ны": ["мкр КЖБИ","мкр Дружба","мкр Аэропорт"]
+      }
+    }
+  };
+
+  /* Қала атауларын тілге сәйкес көрсету */
+  const CITY_KEYS = {
+    "Алматы":"cityAlmaty", "Астана":"cityAstana", "Шымкент":"cityShymkent",
+    "Ақтөбе":"cityAktobe", "Қарағанды":"cityKaraganda", "Павлодар":"cityPavlodar",
+    "Өскемен":"cityUstkamen", "Семей":"citySemey", "Атырау":"cityAtyrau", "Қостанай":"cityKostanay"
+  };
+  function cityLabel(c){ return CITY_KEYS[c] ? t(CITY_KEYS[c]) : c; }
+
+  /* ===== WIZARD STATE ===== */
+  let wizOpen = false;
+  let wizStep = 0; // 0=deal,1=type,2=city,3=district,4=micro,5=address,6=price
+  const WIZ_TOTAL = 7;
+  let wizData = {};
+  let wizSearchTerm = "";
+
+  function resetWizData(){
+    wizData = {
+      deal: "", type: "", city: "", district: "", micro: "", complex: "",
+      street: "", house: "", hideHouse: false, landmark: "",
+      price: "", rooms: "", area: "", floor: "", floors: "",
+      desc: "", phone: currentUser ? currentUser.phone : ""
+    };
+    wizSearchTerm = "";
+  }
+
+  function openWizard(){
+    resetWizData();
+    wizOpen = true;
+    wizStep = 0;
+    document.getElementById("wizard").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderWizardStep();
+  }
+
+  function closeWizard(){
+    wizOpen = false;
+    document.getElementById("wizard").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function wizPrev(){
+    if(wizStep > 0){ wizStep--; wizSearchTerm=""; renderWizardStep(); }
+  }
+  function wizNext(){
+    if(!wizValidateStep()) return;
+    if(wizStep < WIZ_TOTAL - 1){ wizStep++; wizSearchTerm=""; renderWizardStep(); }
+    else { submitWizardAd(); }
+  }
+
+  function wizValidateStep(){
+    if(wizStep === 0){ if(!wizData.deal){ alert(t("wizChooseDeal")); return false; } }
+    if(wizStep === 1){ if(!wizData.type){ alert(t("wizChooseType")); return false; } }
+    if(wizStep === 2){ if(!wizData.city){ alert(t("wizChooseCity")); return false; } }
+    if(wizStep === 5){
+      if(!wizData.street){ alert(t("wizRequired")); return false; }
+      if(!wizData.house){ alert(t("wizRequired")); return false; }
+    }
+    if(wizStep === 6){
+      if(!wizData.price){ alert(t("wizRequired")); return false; }
+      if(!wizData.phone){ alert(t("wizRequired")); return false; }
+    }
+    return true;
+  }
+
+  function renderProgress(){
+    const box = document.getElementById("wizProgress");
+    let html = "";
+    for(let i=0; i<WIZ_TOTAL; i++){
+      html += `<div class="wiz-seg ${i <= wizStep ? "active" : ""}"></div>`;
+    }
+    box.innerHTML = html;
+  }
+
+  function renderWizardStep(){
+    renderProgress();
+    const backBtn = document.getElementById("wizBackBtn");
+    backBtn.style.visibility = wizStep === 0 ? "hidden" : "visible";
+    const body = document.getElementById("wizBody");
+    const nextBtn = document.getElementById("wizNextBtn");
+    nextBtn.textContent = wizStep === WIZ_TOTAL - 1 ? t("wizPublish") : t("wizNext");
+
+    /* 0: Мәміле түрі */
+    if(wizStep === 0){
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizPost")}</div>
+        <div class="wiz-subtitle">${t("wizNewAd")}</div>
+        <div class="wiz-chips">
+          <div class="wiz-chip ${wizData.deal==='sat'?'active':''}" onclick="wizPickDeal('sat')">${t("wizSellBtn")}</div>
+          <div class="wiz-chip ${wizData.deal==='jal'?'active':''}" onclick="wizPickDeal('jal')">${t("wizRentOutBtn")}</div>
+          <div class="wiz-chip ${wizData.deal==='rentin'?'active':''}" onclick="wizPickDeal('rentin')">${t("wizRentInBtn")}</div>
+        </div>
+      `;
+      return;
+    }
+
+    /* 1: Мүлік түрі */
+    if(wizStep === 1){
+      const types = [
+        {k:"Пәтер", l:t("wizApt")},
+        {k:"Үй", l:t("wizHouseBtn")},
+        {k:"Гараж", l:t("wizGarage")},
+        {k:"Жер учаскесі", l:t("wizPlot")},
+        {k:"Коммерциялық ғимарат", l:t("wizCommercial")},
+        {k:"Бизнес", l:t("wizBusiness")},
+        {k:"Қойма/Зауыт", l:t("wizFactory")}
+      ];
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizPost")}</div>
+        <div class="wiz-subtitle">${t("wizNewAd")}</div>
+        <div class="wiz-chips">
+          ${types.map(x => `<div class="wiz-chip ${wizData.type===x.k?'active':''}" onclick="wizPickType('${x.k}')">${x.l}</div>`).join("")}
+        </div>
+      `;
+      return;
+    }
+
+    /* 2: Қала */
+    if(wizStep === 2){
+      const cities = Object.keys(CITIES_DATA);
+      const filtered = cities.filter(c => cityLabel(c).toLowerCase().includes(wizSearchTerm.toLowerCase()));
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizChooseCity")}</div>
+        <div class="wiz-search">
+          <span class="wiz-search-icon">🔍</span>
+          <input type="text" id="wizSearchInput" placeholder="${t("wizSearchCity")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
+        </div>
+        <div style="font-size:12.5px;color:#8496b0;margin-bottom:8px;font-weight:600;">${t("wizPopularCities")}</div>
+        ${filtered.map(c => `
+          <div class="wiz-list-item" onclick="wizPickCity('${c}')">
+            <span class="name">${cityLabel(c)}</span>
+            <span class="arrow">›</span>
+          </div>
+        `).join("")}
+      `;
+      return;
+    }
+
+    /* 3: Аудан */
+    if(wizStep === 3){
+      const districts = Object.keys((CITIES_DATA[wizData.city] && CITIES_DATA[wizData.city].districts) || {});
+      const filtered = districts.filter(d => d.toLowerCase().includes(wizSearchTerm.toLowerCase()));
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizChooseDistrict")}</div>
+        <div class="wiz-search">
+          <span class="wiz-search-icon">🔍</span>
+          <input type="text" id="wizSearchInput" placeholder="${t("wizSearchDistrict")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
+        </div>
+        ${filtered.map(d => `
+          <div class="wiz-list-item" onclick="wizPickDistrict('${d}')">
+            <span class="name">${d}</span>
+            <span class="arrow">›</span>
+          </div>
+        `).join("")}
+        <button class="wiz-skip-btn" onclick="wizPickDistrict('')">${t("wizSkipDistrict")}</button>
+      `;
+      return;
+    }
+
+    /* 4: Шағын аудан */
+    if(wizStep === 4){
+      const dObj = CITIES_DATA[wizData.city] && CITIES_DATA[wizData.city].districts;
+      const micros = (dObj && wizData.district && dObj[wizData.district]) ? dObj[wizData.district] : [];
+      const filtered = micros.filter(m => m.toLowerCase().includes(wizSearchTerm.toLowerCase()));
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizChooseMicro")}</div>
+        <div class="wiz-search">
+          <span class="wiz-search-icon">🔍</span>
+          <input type="text" id="wizSearchInput" placeholder="${t("wizSearchMicro")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
+        </div>
+        ${filtered.map(m => `
+          <div class="wiz-list-item" onclick="wizPickMicro('${m}')">
+            <span class="name">${m}</span>
+            <span class="arrow">›</span>
+          </div>
+        `).join("")}
+        <button class="wiz-skip-btn" onclick="wizPickMicro('')">${t("wizSkipMicro")}</button>
+      `;
+      return;
+    }
+
+    /* 5: Мекенжай */
+    if(wizStep === 5){
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizChooseAddress")}</div>
+        <div class="wiz-addr-row" onclick="wizGotoStep(2)">
+          <div class="label">${t("wizCity")} <span class="req">*</span></div>
+          <div class="value ${wizData.city?'filled':''}">${wizData.city ? cityLabel(wizData.city) : "—"} <span class="arrow">›</span></div>
+        </div>
+        <div class="wiz-addr-row" onclick="wizGotoStep(3)">
+          <div class="label">${t("wizDistrict")}</div>
+          <div class="value ${wizData.district?'filled':''}">${wizData.district || "—"} <span class="arrow">›</span></div>
+        </div>
+        <div class="wiz-addr-row" onclick="wizGotoStep(4)">
+          <div class="label">${t("wizMicro")}</div>
+          <div class="value ${wizData.micro?'filled':''}">${wizData.micro || "—"} <span class="arrow">›</span></div>
+        </div>
+        <div class="wiz-addr-row" onclick="alert('ЖК тізімі кейін')">
+          <div class="label">${t("wizComplex")}</div>
+          <div class="value">— <span class="arrow">›</span></div>
+        </div>
+        <div class="wiz-input-row">
+          <div class="wiz-input-col">
+            <label>${t("wizStreet")} <span class="req">*</span></label>
+            <input type="text" id="wizStreetInput" value="${esc(wizData.street)}" placeholder="${esc(wizData.micro || t("wizStreet"))}">
+          </div>
+          <div class="wiz-input-col" style="max-width:130px;">
+            <label>${t("wizHouseNum")} <span class="req">*</span></label>
+            <input type="text" id="wizHouseInput" value="${esc(wizData.house)}" placeholder="5">
+          </div>
+        </div>
+        <div class="wiz-check-row" onclick="toggleHideHouse()">
+          <span>${t("wizHideHouse")}</span>
+          <input type="checkbox" id="wizHideHouseCheck" ${wizData.hideHouse?'checked':''} onchange="toggleHideHouse()" onclick="event.stopPropagation()">
+        </div>
+        <div class="wiz-field">
+          <label>${t("wizLandmark")}</label>
+          <input type="text" id="wizLandmarkInput" value="${esc(wizData.landmark)}" placeholder="${t("wizNearby")}">
+        </div>
+        <div class="wiz-map-preview">
+          <div class="map-pin">📍</div>
+          <div class="map-note">${t("wizMapNote")}: ${wizData.city ? cityLabel(wizData.city) : ""}</div>
+        </div>
+      `;
+      /* Автотолтыру: микрорайонды көше өрісіне */
+      const streetInp = document.getElementById("wizStreetInput");
+      if(streetInp && wizData.micro && !wizData.street){
+        streetInp.value = wizData.micro;
+      }
+      return;
+    }
+
+    /* 6: Баға мен сипаттама */
+    if(wizStep === 6){
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizPriceTitle")}</div>
+        <div class="wiz-field">
+          <label>${t("wizPrice")} <span class="req" style="color:#e74c3c;">*</span></label>
+          <input type="number" id="wizPriceInput" value="${esc(wizData.price)}" placeholder="18500000">
+        </div>
+        <div class="wiz-input-row">
+          <div class="wiz-input-col"><label>${t("wizRoomsLabel")}</label><input type="number" id="wizRoomsInput" value="${esc(wizData.rooms)}" placeholder="2"></div>
+          <div class="wiz-input-col"><label>${t("wizAreaLabel")}</label><input type="number" id="wizAreaInput" value="${esc(wizData.area)}" placeholder="65"></div>
+        </div>
+        <div class="wiz-input-row">
+          <div class="wiz-input-col"><label>${t("wizFloorLabel")}</label><input type="number" id="wizFloorInput" value="${esc(wizData.floor)}" placeholder="5"></div>
+          <div class="wiz-input-col"><label>${t("wizFloorsLabel")}</label><input type="number" id="wizFloorsInput" value="${esc(wizData.floors)}" placeholder="9"></div>
+        </div>
+        <div class="wiz-field">
+          <label>${t("wizDescLabel")}</label>
+          <textarea id="wizDescInput" rows="4" placeholder="${t("wizDescPh")}">${esc(wizData.desc)}</textarea>
+        </div>
+        <div class="wiz-field">
+          <label>${t("wizPhoneLabel")} <span class="req" style="color:#e74c3c;">*</span></label>
+          <input type="tel" id="wizPhoneInput" value="${esc(wizData.phone)}" placeholder="+7 701 123 45 67">
+        </div>
+      `;
+      return;
+    }
+  }
+
+  function wizGotoStep(n){
+    saveCurrentStepInputs();
+    wizStep = n; wizSearchTerm=""; renderWizardStep();
+  }
+
+  function wizPickDeal(v){ wizData.deal = v; renderWizardStep(); }
+  function wizPickType(v){ wizData.type = v; renderWizardStep(); }
+  function wizPickCity(v){ wizData.city = v; wizData.district=""; wizData.micro=""; wizStep=3; wizSearchTerm=""; renderWizardStep(); }
+  function wizPickDistrict(v){ wizData.district = v; wizData.micro=""; wizStep=4; wizSearchTerm=""; renderWizardStep(); }
+  function wizPickMicro(v){ wizData.micro = v; wizStep=5; wizSearchTerm=""; renderWizardStep(); }
+
+  function wizSearch(val){ wizSearchTerm = val; renderWizardStep(); }
+
+  function toggleHideHouse(){
+    wizData.hideHouse = !wizData.hideHouse;
+    renderWizardStep();
+  }
+
+  function saveCurrentStepInputs(){
+    if(wizStep === 5){
+      const s = document.getElementById("wizStreetInput"); if(s) wizData.street = s.value.trim();
+      const h = document.getElementById("wizHouseInput"); if(h) wizData.house = h.value.trim();
+      const l = document.getElementById("wizLandmarkInput"); if(l) wizData.landmark = l.value.trim();
+    }
+    if(wizStep === 6){
+      const p = document.getElementById("wizPriceInput"); if(p) wizData.price = p.value.trim();
+      const r = document.getElementById("wizRoomsInput"); if(r) wizData.rooms = r.value.trim();
+      const a = document.getElementById("wizAreaInput"); if(a) wizData.area = a.value.trim();
+      const f = document.getElementById("wizFloorInput"); if(f) wizData.floor = f.value.trim();
+      const fl = document.getElementById("wizFloorsInput"); if(fl) wizData.floors = fl.value.trim();
+      const d = document.getElementById("wizDescInput"); if(d) wizData.desc = d.value.trim();
+      const ph = document.getElementById("wizPhoneInput"); if(ph) wizData.phone = ph.value.trim();
+    }
+  }
+
+  /* wizNext алдында енгізілген мәнді сақтаймыз */
+  const origWizNext = wizNext;
+  wizNext = function(){
+    saveCurrentStepInputs();
+    if(!wizValidateStep()) return;
+    if(wizStep < WIZ_TOTAL - 1){ wizStep++; wizSearchTerm=""; renderWizardStep(); }
+    else { submitWizardAd(); }
+  };
+
+  async function submitWizardAd(){
+    if(!currentUser){ closeWizard(); alert(t("confirmLoginAd")); openModal("authModal"); switchAuth("register"); return; }
+    try {
+      const areaNum = parseInt(String(wizData.area).replace(/\D/g,"")) || 0;
+      const titleParts = [];
+      if(wizData.rooms) titleParts.push(wizData.rooms + " " + t("rooms"));
+      titleParts.push(t("typeAptShort"));
+      const title = titleParts.join(" ");
+
+      const fullAddress = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
+
+      const payload = {
+        title: title,
+        description: wizData.desc || "",
+        property_type: wizData.type || "Пәтер",
+        deal_type: wizData.deal === "rentin" ? "jal" : wizData.deal,
+        city: wizData.city,
+        address: fullAddress,
+        price: parseInt(wizData.price) || 0,
+        rooms: parseInt(wizData.rooms) || 0,
+        area: (wizData.area || "—") + " м²",
+        area_num: areaNum,
+        phone: wizData.phone,
+        owner_email: currentUser.email
+      };
+
+      const { data, error } = await db.from("properties").insert([payload]).select();
+      if(error) throw error;
+      closeWizard();
+      alert(t("adSuccess"));
+      await loadPropertiesFromDB();
+      renderCabinet();
+    } catch(err){
+      console.error(err);
+      alert("Қате: " + (err.message || "Белгісіз қате"));
+    }
+  }
+
+  /* ===== НЕГІЗГІ ЛОГИКА ===== */
   let properties = [];
   let users = [];
   try { users = JSON.parse(localStorage.getItem("qamqor_users")) || []; } catch(e) { users = []; }
@@ -708,7 +1228,6 @@
     return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
   }
 
-  /* ===== SUPABASE ===== */
   async function loadPropertiesFromDB(){
     const box = document.getElementById("propertyList");
     if(box) box.innerHTML = '<div class="empty-state">' + t("loading") + '</div>';
@@ -787,7 +1306,6 @@
 
   function closeAllViews(){ hideAllViews(); document.body.style.overflow = ""; setActiveNav("navHome"); }
 
-  /* ===== САТУ / ЖАЛҒА ===== */
   function openDeal(deal){
     const list = document.getElementById("dealList");
     const title = document.getElementById("dealTitle");
@@ -842,7 +1360,6 @@
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
-  /* ===== КАРТА ===== */
   function openMap(){
     const params = new URLSearchParams();
     if(currentDeal) params.set("deal", currentDeal);
@@ -855,7 +1372,6 @@
     window.location.href = "map.html" + (params.toString() ? "?" + params.toString() : "");
   }
 
-  /* ===== СҮЗГІ ===== */
   function openFilter(){
     document.getElementById("fCity").value = filter.city;
     document.getElementById("fMin").value = filter.min || "";
@@ -891,7 +1407,6 @@
     });
   });
 
-  /* ===== ТАҢДАУЛЫ ===== */
   function openFav(){
     hideAllViews();
     document.getElementById("favView").classList.add("open");
@@ -908,7 +1423,6 @@
     box.innerHTML = list.map(p => cardHTML(p, false)).join("");
   }
 
-  /* ===== ЖАҢАЛЫҚТАР ===== */
   function openNews(){ hideAllViews(); document.getElementById("newsView").classList.add("open"); document.body.style.overflow = "hidden"; renderNews(); }
   function closeNews(){ document.getElementById("newsView").classList.remove("open"); document.body.style.overflow=""; }
   function renderNews(){
@@ -947,7 +1461,6 @@
     document.getElementById(from === "guide" ? "guideView" : "newsView").classList.add("open");
   }
 
-  /* ===== ГИД ===== */
   function openGuide(){ hideAllViews(); document.getElementById("guideView").classList.add("open"); document.body.style.overflow = "hidden"; renderGuide(); }
   function closeGuide(){ document.getElementById("guideView").classList.remove("open"); document.body.style.overflow=""; }
   function renderGuide(){
@@ -980,7 +1493,6 @@
     document.getElementById("articleView").dataset.from = "guide";
   }
 
-  /* ===== БАҒАЛАУ ===== */
   function openValuation(){
     hideAllViews();
     document.getElementById("valuationView").classList.add("open");
@@ -1023,7 +1535,6 @@
     `;
   }
 
-  /* ===== АГЕНТТЕР ===== */
   function openAgents(){ hideAllViews(); document.getElementById("agentsView").classList.add("open"); document.body.style.overflow = "hidden"; renderAgents(); }
   function closeAgents(){ document.getElementById("agentsView").classList.remove("open"); document.body.style.overflow=""; }
   function renderAgents(){
@@ -1043,7 +1554,6 @@
     `).join("");
   }
 
-  /* ===== ХАБАРЛАМАЛАР ===== */
   function updateMsgBadge(){
     const badge = document.getElementById("msgBadge");
     if(!currentUser || !chats.length){ badge.style.display = "none"; return; }
@@ -1151,7 +1661,6 @@
     }, 1200);
   }
 
-  /* ===== АККАУНТ ===== */
   function switchAuth(mode){
     document.getElementById("tabLogin").classList.toggle("active", mode==="login");
     document.getElementById("tabRegister").classList.toggle("active", mode==="register");
@@ -1192,7 +1701,6 @@
     alert(t("loggedOut")); loadPropertiesFromDB();
   }
 
-  /* ===== КАБИНЕТ ===== */
   function openCabinet(){ hideAllViews(); document.getElementById("cabinetView").classList.add("open"); document.body.style.overflow = "hidden"; setActiveNav("navCabinet"); renderCabinet(); }
   function closeCabinet(){ document.getElementById("cabinetView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
 
@@ -1240,45 +1748,15 @@
 
   function openAuth(){ closeModal("cabinetView"); openModal("authModal"); switchAuth("login"); }
 
-  /* ===== ЖАРНАМА ===== */
   function tryOpenAd(){
     if(!currentUser){
       if(confirm(t("confirmLoginAd"))){ openModal("authModal"); switchAuth("register"); }
       return;
     }
-    openModal("adModal");
+    openWizard();
   }
 
-  async function submitAd(e){
-    e.preventDefault();
-    if(!currentUser){ alert(t("notLoggedIn")); return; }
-    const deal = document.getElementById("adDeal").value;
-    const type = document.getElementById("adType").value;
-    const city = document.getElementById("adCity").value;
-    const address = document.getElementById("adAddress").value;
-    const price = parseInt(document.getElementById("adPrice").value) || 0;
-    const rooms = parseInt(document.getElementById("adRooms").value) || 0;
-    const areaRaw = document.getElementById("adArea").value || "—";
-    const areaNum = parseInt(areaRaw.replace(/\D/g, "")) || 0;
-    const desc = document.getElementById("adDesc").value;
-    const phone = document.getElementById("adPhone").value;
-
-    try {
-      const { data, error } = await db.from("properties").insert([{
-        title: (rooms ? rooms + " " + t("rooms") + " " : "") + type,
-        description: desc, property_type: type, deal_type: deal, city, address,
-        price, rooms, area: areaRaw, area_num: areaNum, phone, owner_email: currentUser.email
-      }]).select();
-      if(error) throw error;
-      closeModal("adModal");
-      document.getElementById("adForm").reset();
-      alert(t("adSuccess"));
-      await loadPropertiesFromDB();
-      renderCabinet();
-    } catch(err){ console.error(err); alert(err.message || "Error"); }
-  }
-
-  /* ===== ІСКЕ ҚОСУ ===== */
+  /* Іске қосу */
   applyLang();
   loadPropertiesFromDB();
   updateMsgBadge();
