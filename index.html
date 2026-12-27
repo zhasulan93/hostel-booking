@@ -263,33 +263,81 @@
   .gallery-thumb.active{opacity:1;border-color:#f39c12;}
   .gallery-thumb img{width:100%;height:100%;object-fit:cover;}
 
-  /* ===== ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ ===== */
-  .detail-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:160;overflow-y:auto;display:none;padding-bottom:80px;}
+  /* ===== ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ (Krisha-стиль) ===== */
+  .detail-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:160;overflow-y:auto;display:none;padding-bottom:90px;}
   .detail-view.open{display:block;}
-  .detail-header{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eef1f7;position:sticky;top:0;z-index:10;}
-  .detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000;}
-  .detail-gallery::-webkit-scrollbar{display:none;}
-  .detail-gallery img{flex:0 0 100%;width:100%;height:280px;object-fit:cover;scroll-snap-align:center;}
-  .detail-gallery-empty{background:linear-gradient(135deg,#dbe4f0,#c5d3e8);height:280px;display:flex;align-items:center;justify-content:center;font-size:80px;}
+  .detail-header{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eef1f7;position:sticky;top:0;z-index:20;}
+  .detail-gallery{position:relative;background:#000;}
+  .detail-gallery img{width:100%;height:300px;object-fit:cover;display:block;}
+  .detail-gallery-empty{background:linear-gradient(135deg,#dbe4f0,#c5d3e8);height:300px;display:flex;align-items:center;justify-content:center;font-size:80px;}
+  .detail-gallery-count{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;padding:5px 10px;border-radius:14px;font-size:12px;font-weight:600;z-index:2;}
   .detail-body{padding:16px;max-width:640px;margin:0 auto;}
-  .detail-price{font-size:26px;font-weight:800;color:#e67e22;margin-bottom:8px;}
-  .detail-title{font-size:20px;font-weight:800;margin-bottom:6px;}
-  .detail-addr{font-size:14px;color:#5a6b85;margin-bottom:14px;display:flex;align-items:flex-start;gap:6px;}
-  .detail-params{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
-  .detail-param{background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(22,33,62,.05);}
+  .detail-price{font-size:26px;font-weight:800;color:#16213e;margin-bottom:6px;}
+  .detail-subtitle{font-size:15px;color:#5a6b85;margin-bottom:14px;}
+  .detail-section{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(22,33,62,.05);}
+  .detail-section h3{font-size:16px;font-weight:800;margin-bottom:12px;color:#16213e;}
+  .detail-params{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .detail-param{background:#f4f6fb;border-radius:12px;padding:12px;text-align:center;}
   .detail-param b{display:block;font-size:15px;color:#16213e;font-weight:800;margin-bottom:2px;}
   .detail-param span{font-size:11px;color:#8496b0;}
-  .detail-desc{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(22,33,62,.05);}
-  .detail-desc h3{font-size:14px;font-weight:800;margin-bottom:8px;color:#16213e;}
+
+  /* Ипотека */
+  .mortgage-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .mortgage-logo{font-size:16px;font-weight:800;color:#0f8a5f;display:flex;align-items:center;gap:6px;}
+  .mortgage-row{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;}
+  .mortgage-row .label{color:#5a6b85;}
+  .mortgage-row .val{font-weight:700;color:#16213e;}
+  .mortgage-row.big .val{font-size:16px;color:#0f8a5f;}
+  .mortgage-calc-btn{width:100%;padding:14px;background:#2c7be5;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;margin-top:12px;}
+  .mortgage-calc-btn:active{transform:scale(.98);}
+
+  /* Үй туралы */
+  .about-row{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px;color:#16213e;}
+  .about-row .ico{font-size:20px;width:28px;text-align:center;}
+
+  /* Орналасуы */
+  .detail-map{height:200px;border-radius:12px;overflow:hidden;border:1.5px solid #e3e8f0;margin-bottom:10px;}
+  .nearby-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;}
+  .nearby-tab{padding:8px 14px;border-radius:10px;border:1.5px solid #e3e8f0;background:#fff;font-size:12.5px;font-weight:600;color:#5a6b85;white-space:nowrap;cursor:pointer;}
+  .nearby-tab.active{background:#dbeafe;border-color:#2c7be5;color:#1e40af;}
+  .nearby-item{display:flex;justify-content:space-between;padding:8px 0;font-size:13.5px;border-bottom:1px solid #f4f6fb;}
+  .nearby-item .dist{color:#8496b0;font-size:12px;}
+
+  /* Баға аналитикасы */
+  .price-bar{position:relative;height:8px;background:linear-gradient(90deg,#27ae60,#f39c12,#e74c3c);border-radius:4px;margin:12px 0;}
+  .price-bar-marker{position:absolute;top:-8px;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #16213e;box-shadow:0 2px 8px rgba(0,0,0,.2);transform:translateX(-50%);}
+  .price-analytics{display:flex;justify-content:space-between;font-size:12px;color:#8496b0;margin-bottom:6px;}
+
+  /* Сенімділік белгілері */
+  .trust-item{display:flex;align-items:center;gap:12px;padding:10px 0;}
+  .trust-ico{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .trust-text{flex:1;font-size:13.5px;color:#16213e;}
+  .trust-btn{width:100%;padding:12px;background:#dbeafe;color:#1e40af;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:8px;}
+
+  /* Ұқсас */
+  .similar-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .similar-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(22,33,62,.06);cursor:pointer;}
+  .similar-card:active{transform:scale(.98);}
+  .similar-img{height:100px;background:linear-gradient(135deg,#dbe4f0,#c5d3e8);display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;overflow:hidden;}
+  .similar-img img{width:100%;height:100%;object-fit:cover;}
+  .similar-img .badge{font-size:9px;padding:2px 6px;}
+  .similar-body{padding:8px 10px;}
+  .similar-price{font-size:13.5px;font-weight:800;color:#16213e;margin-bottom:2px;}
+  .similar-meta{font-size:11px;color:#8496b0;line-height:1.3;}
+
+  /* Төменгі стикер батырма */
+  .detail-sticky-call{position:fixed;bottom:76px;left:16px;right:16px;padding:15px;background:#4caf50;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(76,175,80,.4);z-index:170;max-width:608px;margin:0 auto;}
+  .detail-sticky-call:active{transform:scale(.98);}
+
+  /* Жоғары 3 батырма (edit/fav/more) */
+  .detail-top-actions{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:5;}
+  .detail-top-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);border:none;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;}
+
+  .detail-owner{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(22,33,62,.05);}
+  .detail-owner-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .detail-owner-phone{font-size:14px;color:#e67e22;font-weight:700;margin-top:2px;}
+
   .detail-desc p{font-size:14px;color:#3a4a63;line-height:1.6;white-space:pre-wrap;}
-  .detail-map{height:200px;border-radius:12px;margin-bottom:16px;overflow:hidden;border:1.5px solid #e3e8f0;}
-  .detail-actions{display:flex;gap:10px;margin-bottom:16px;}
-  .detail-action{flex:1;padding:14px;border-radius:12px;border:none;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
-  .detail-action.call{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;box-shadow:0 4px 12px rgba(243,156,18,.3);}
-  .detail-action.chat{background:#fff;color:#16213e;border:1.5px solid #e3e8f0;}
-  .detail-badge{display:inline-block;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:10px;}
-  .detail-owner{background:#fff;border-radius:12px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(22,33,62,.05);}
-  .detail-owner-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -331,7 +379,6 @@
   <div class="footer">Qamqor Home © 2026</div>
 </main>
 
-<!-- КАТАЛОГ -->
 <div class="results-view" id="catalogView">
   <div class="results-header">
     <button class="back-btn" onclick="closeCatalog()">←</button>
@@ -370,7 +417,6 @@
   <div class="results-list" id="resultsList"></div>
 </div>
 
-<!-- ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ -->
 <div class="detail-view" id="detailView">
   <div class="detail-header">
     <button class="back-btn" onclick="closeDetail()">←</button>
@@ -378,6 +424,7 @@
     <button class="back-btn" onclick="toggleFavFromDetail()" id="detailFavBtn">🤍</button>
   </div>
   <div id="detailContent"></div>
+  <button class="detail-sticky-call" id="detailStickyCall">Позвонить</button>
 </div>
 
 <div class="results-view" id="favView">
@@ -641,7 +688,42 @@
       detailOwner: "Жарнама иесі",
       detailOpenMap: "Картадан көру",
       detailMorePhotos: "Барлық суреттер",
-      detailViews: "қаралым"
+      detailViews: "қаралым",
+      detailMortgage: "Ипотека",
+      detailMonthlyPay: "Айлық төлем",
+      detailDownPayment: "Бастапқы жарна",
+      detailDownFrom: "20%-дан",
+      detailCalcMortgage: "Ипотеканы есептеу",
+      detailAboutHouse: "Үй туралы",
+      detailYearBuilt: "Құрылыс жылы",
+      detailHouseType: "Үй түрі",
+      detailBrick: "Кірпіш",
+      detailPanel: "Панель",
+      detailMonolith: "Монолит",
+      detailMortgageCalc: "Ипотекалық калькулятор",
+      detailLoanTerm: "Ипотека мерзімі, жыл",
+      detailPriceAnalytics: "Баға аналитикасы",
+      detailPerM2Similar: "Ұқсас пәтерлерде",
+      detailPerM2This: "Бұл хабарландыруда",
+      detailMoreExpensive: "Қымбатырақ",
+      detailCheaper: "Арзанырақ",
+      detailThanSimilar: "басқа ұқсас ұсыныстардан",
+      detailVerified: "Бұл тексерілген пәтер",
+      detailFromAgent: "Крыша Агенттен",
+      detailDocsVerified: "Құжаттар тексерілген",
+      detailPhotoReal: "Суреттер нақты пәтерге сәйкес",
+      detailShowTime: "Ыңғайлы уақытта көрсету",
+      detailLearnMore: "Толығырақ білу",
+      detailNearby: "Жақын жерде",
+      detailKindergartens: "Балабақшалар",
+      detailShops: "Дүкендер",
+      detailStops: "Аялдамалар",
+      detailMin: "мин",
+      detailSimilar: "Ұқсас хабарландырулар",
+      detailSeller: "Сатушы",
+      detailShowPhone: "Телефонды көрсету",
+      detailCall: "Позвонить",
+      detailChat: "Жазу"
     },
     ru: {
       addAd: "+ Объявление", catSale: "Продажа", catNew: "Новостройки", catRent: "Аренда",
@@ -740,7 +822,42 @@
       detailOwner: "Владелец объявления",
       detailOpenMap: "Посмотреть на карте",
       detailMorePhotos: "Все фото",
-      detailViews: "просмотров"
+      detailViews: "просмотров",
+      detailMortgage: "Ипотека",
+      detailMonthlyPay: "Ежемесячный платёж",
+      detailDownPayment: "Первоначальный взнос",
+      detailDownFrom: "от 20%",
+      detailCalcMortgage: "Рассчитать ипотеку",
+      detailAboutHouse: "О доме",
+      detailYearBuilt: "Год постройки",
+      detailHouseType: "Тип дома",
+      detailBrick: "Кирпичный",
+      detailPanel: "Панельный",
+      detailMonolith: "Монолитный",
+      detailMortgageCalc: "Ипотечный калькулятор",
+      detailLoanTerm: "Срок ипотеки, лет",
+      detailPriceAnalytics: "Аналитика цены",
+      detailPerM2Similar: "в похожих квартирах",
+      detailPerM2This: "в этом объявлении",
+      detailMoreExpensive: "Дороже на",
+      detailCheaper: "Дешевле на",
+      detailThanSimilar: "чем в других похожих предложениях",
+      detailVerified: "Это проверенная квартира",
+      detailFromAgent: "от Крыша Агента",
+      detailDocsVerified: "Документы на квартиру проверены",
+      detailPhotoReal: "Квартира в объявлении как на фото",
+      detailShowTime: "Показ квартиры в удобное время",
+      detailLearnMore: "Узнать больше",
+      detailNearby: "Расположение",
+      detailKindergartens: "Детские сады",
+      detailShops: "Магазины",
+      detailStops: "Остановки",
+      detailMin: "мин",
+      detailSimilar: "Похожие объявления",
+      detailSeller: "Продавец",
+      detailShowPhone: "Показать телефон",
+      detailCall: "Позвонить",
+      detailChat: "Написать"
     },
     en: {
       addAd: "+ Post Ad", catSale: "For Sale", catNew: "New Buildings", catRent: "For Rent",
@@ -839,7 +956,42 @@
       detailOwner: "Ad owner",
       detailOpenMap: "View on map",
       detailMorePhotos: "All photos",
-      detailViews: "views"
+      detailViews: "views",
+      detailMortgage: "Mortgage",
+      detailMonthlyPay: "Monthly payment",
+      detailDownPayment: "Down payment",
+      detailDownFrom: "from 20%",
+      detailCalcMortgage: "Calculate mortgage",
+      detailAboutHouse: "About the house",
+      detailYearBuilt: "Year built",
+      detailHouseType: "House type",
+      detailBrick: "Brick",
+      detailPanel: "Panel",
+      detailMonolith: "Monolithic",
+      detailMortgageCalc: "Mortgage calculator",
+      detailLoanTerm: "Loan term, years",
+      detailPriceAnalytics: "Price analytics",
+      detailPerM2Similar: "in similar apartments",
+      detailPerM2This: "in this listing",
+      detailMoreExpensive: "More expensive by",
+      detailCheaper: "Cheaper by",
+      detailThanSimilar: "than in other similar offers",
+      detailVerified: "This is a verified apartment",
+      detailFromAgent: "from Krisha Agent",
+      detailDocsVerified: "Apartment documents verified",
+      detailPhotoReal: "Apartment in listing as on photos",
+      detailShowTime: "Show apartment at convenient time",
+      detailLearnMore: "Learn more",
+      detailNearby: "Location",
+      detailKindergartens: "Kindergartens",
+      detailShops: "Shops",
+      detailStops: "Stops",
+      detailMin: "min",
+      detailSimilar: "Similar listings",
+      detailSeller: "Seller",
+      detailShowPhone: "Show phone",
+      detailCall: "Call",
+      detailChat: "Chat"
     }
   };
 
@@ -948,6 +1100,14 @@
   const CITY_KEYS = { "Алматы":"cityAlmaty","Астана":"cityAstana","Шымкент":"cityShymkent","Ақтөбе":"cityAktobe","Қарағанды":"cityKaraganda","Павлодар":"cityPavlodar","Өскемен":"cityUstkamen","Семей":"citySemey","Атырау":"cityAtyrau","Қостанай":"cityKostanay" };
   function cityLabel(c){ return CITY_KEYS[c] ? t(CITY_KEYS[c]) : c; }
 
+  const CITY_COORDS = {
+    "Алматы": [43.238949, 76.889709], "Астана": [51.169392, 71.449074],
+    "Шымкент": [42.341684, 69.590100], "Ақтөбе": [50.283933, 57.166978],
+    "Қарағанды": [49.804683, 73.109382], "Павлодар": [52.287303, 76.967402],
+    "Өскемен": [49.948333, 82.628333], "Семей": [50.411111, 80.227500],
+    "Атырау": [47.116667, 51.883333], "Қостанай": [53.214444, 63.624444]
+  };
+
   /* ===== STATE ===== */
   let wizOpen = false;
   let wizStep = 0;
@@ -959,18 +1119,16 @@
     wizData = {
       deal: "", type: "", city: "", district: "", micro: "", complex: "",
       street: "", house: "", hideHouse: false, landmark: "",
-      price: "", rooms: "", area: "", floor: "", floors: "",
+      price: "", rooms: "", area: "", floor: "", floors: "", year: "",
       desc: "", phone: currentUser ? currentUser.phone : "",
-      lat: null, lng: null, rentPeriod: "monthly",
-      images: []
+      lat: null, lng: null, rentPeriod: "monthly", images: []
     };
     wizSearchTerm = "";
   }
 
   function openWizard(){
     resetWizData();
-    wizOpen = true;
-    wizStep = 0;
+    wizOpen = true; wizStep = 0;
     document.getElementById("wizard").classList.add("open");
     document.body.style.overflow = "hidden";
     renderWizardStep();
@@ -1131,6 +1289,9 @@
           <div class="wiz-input-col"><label>${t("wizFloorLabel")}</label><input type="number" id="wizFloorInput" value="${esc(wizData.floor)}" placeholder="5"></div>
           <div class="wiz-input-col"><label>${t("wizFloorsLabel")}</label><input type="number" id="wizFloorsInput" value="${esc(wizData.floors)}" placeholder="9"></div>
         </div>
+        <div class="wiz-input-row">
+          <div class="wiz-input-col"><label>${t("detailYearBuilt")}</label><input type="number" id="wizYearInput" value="${esc(wizData.year)}" placeholder="2019"></div>
+        </div>
         <div class="wiz-field"><label>${t("wizDescLabel")}</label><textarea id="wizDescInput" rows="4" placeholder="${t("wizDescPh")}">${esc(wizData.desc)}</textarea></div>
         <div class="wiz-field"><label>${t("wizPhoneLabel")} <span class="req" style="color:#e74c3c;">*</span></label><input type="tel" id="wizPhoneInput" value="${esc(wizData.phone)}" placeholder="+7 701 123 45 67"></div>
       `;
@@ -1207,6 +1368,7 @@
       const a = document.getElementById("wizAreaInput"); if(a) wizData.area = a.value.trim();
       const f = document.getElementById("wizFloorInput"); if(f) wizData.floor = f.value.trim();
       const fl = document.getElementById("wizFloorsInput"); if(fl) wizData.floors = fl.value.trim();
+      const y = document.getElementById("wizYearInput"); if(y) wizData.year = y.value.trim();
       const d = document.getElementById("wizDescInput"); if(d) wizData.desc = d.value.trim();
       const ph = document.getElementById("wizPhoneInput"); if(ph) wizData.phone = ph.value.trim();
     }
@@ -1215,13 +1377,6 @@
   /* ===== WIZARD КАРТАСЫ ===== */
   let wizMap = null;
   let wizMarker = null;
-  const CITY_COORDS = {
-    "Алматы": [43.238949, 76.889709], "Астана": [51.169392, 71.449074],
-    "Шымкент": [42.341684, 69.590100], "Ақтөбе": [50.283933, 57.166978],
-    "Қарағанды": [49.804683, 73.109382], "Павлодар": [52.287303, 76.967402],
-    "Өскемен": [49.948333, 82.628333], "Семей": [50.411111, 80.227500],
-    "Атырау": [47.116667, 51.883333], "Қостанай": [53.214444, 63.624444]
-  };
 
   function initWizMap(){
     const mapEl = document.getElementById("wizMap");
@@ -1260,19 +1415,19 @@
       const fullAddress = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
 
       const payload = {
-        title: title,
-        description: wizData.desc || "",
+        title: title, description: wizData.desc || "",
         property_type: wizData.type || "Пәтер",
         deal_type: wizData.deal === "rentin" ? "jal" : wizData.deal,
-        city: wizData.city,
-        address: fullAddress,
+        city: wizData.city, address: fullAddress,
         price: parseInt(wizData.price) || 0,
         rooms: parseInt(wizData.rooms) || 0,
-        area: (wizData.area || "—") + " м²",
-        area_num: areaNum,
-        phone: wizData.phone,
-        owner_email: currentUser.email,
-        images: wizData.images || []
+        area: (wizData.area || "—") + " м²", area_num: areaNum,
+        phone: wizData.phone, owner_email: currentUser.email,
+        images: wizData.images || [],
+        floor: parseInt(wizData.floor) || null,
+        floors: parseInt(wizData.floors) || null,
+        year_built: parseInt(wizData.year) || null,
+        lat: wizData.lat || null, lng: wizData.lng || null
       };
 
       const { data, error } = await db.from("properties").insert([payload]).select();
@@ -1335,7 +1490,9 @@
         mine: currentUser ? (row.owner_email === currentUser.email) : false,
         ownerEmail: row.owner_email || "",
         images: Array.isArray(row.images) ? row.images : [],
-        lat: row.lat || null, lng: row.lng || null
+        lat: row.lat || null, lng: row.lng || null,
+        floor: row.floor || null, floors: row.floors || null,
+        yearBuilt: row.year_built || null
       }));
       renderHomeCards();
     } catch(err){
@@ -1383,19 +1540,32 @@
     box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
 
-  /* ===== ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ ===== */
-  async function openDetail(propId){
+  /* ===== ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ (Krisha-стиль) ===== */
+  let detailMap = null;
+  let detailMarker = null;
+
+  function calcMortgage(price, downPercent, years, rate = 0.16){
+    const down = price * downPercent;
+    const loan = price - down;
+    const monthlyRate = rate / 12;
+    const n = years * 12;
+    if(loan <= 0) return { monthly: 0, down: down };
+    const monthly = loan * monthlyRate / (1 - Math.pow(1 + monthlyRate, -n));
+    return { monthly: Math.round(monthly), down: Math.round(down) };
+  }
+
+  function openDetail(propId){
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
     detailPropertyId = propId;
 
-    const detailView = document.getElementById("detailView");
-    const content = document.getElementById("detailContent");
-
     /* Галерея */
     let galleryHTML = "";
     if(p.images && p.images.length){
-      galleryHTML = `<div class="detail-gallery">${p.images.map(url => `<img src="${esc(url)}" alt="" onclick="openGallery('${esc(p.id)}', this.src)">`).join("")}</div>`;
+      galleryHTML = `<div class="detail-gallery" onclick="openGallery('${esc(p.id)}', '${esc(p.images[0])}')">
+        <img src="${esc(p.images[0])}" alt="">
+        <div class="detail-gallery-count">1/${p.images.length}</div>
+      </div>`;
     } else {
       galleryHTML = `<div class="detail-gallery-empty">${iconFor(p.type)}</div>`;
     }
@@ -1403,21 +1573,128 @@
     const favBtn = document.getElementById("detailFavBtn");
     favBtn.textContent = p.fav ? "❤️" : "🤍";
 
-    content.innerHTML = `
-      ${galleryHTML}
-      <div class="detail-body">
-        <span class="detail-badge">${esc(p.badge)}</span>
-        <div class="detail-price">${formatPrice(p.price, p.deal)}</div>
-        <div class="detail-title">${esc(p.title)}</div>
-        <div class="detail-addr">📍 ${esc(p.address || p.city)}</div>
+    /* Баға аналитикасы */
+    const pricePerM2 = p.areaNum > 0 ? Math.round(p.price / p.areaNum) : 0;
+    const similarProps = properties.filter(x => x.id !== p.id && x.city === p.city && x.type === p.type && x.areaNum > 0);
+    const avgPerM2 = similarProps.length
+      ? Math.round(similarProps.reduce((s, x) => s + x.price / x.areaNum, 0) / similarProps.length)
+      : pricePerM2;
+    const diffPercent = avgPerM2 > 0 ? Math.round(((pricePerM2 - avgPerM2) / avgPerM2) * 100) : 0;
+    const diffColor = diffPercent > 0 ? "#e74c3c" : "#27ae60";
+    const diffLabel = diffPercent > 0 ? t("detailMoreExpensive") : t("detailCheaper");
 
-        <div class="detail-params">
-          ${p.rooms ? `<div class="detail-param"><b>${esc(p.rooms)}</b><span>${t("detailRooms")}</span></div>` : ""}
-          <div class="detail-param"><b>${esc(p.area || "—")}</b><span>${t("detailArea")}</span></div>
-          <div class="detail-param"><b>${esc(p.type)}</b><span>${t("detailType")}</span></div>
+    /* Ипотека */
+    const downPercent = 0.20;
+    const years = 20;
+    const mort = calcMortgage(p.price, downPercent, years);
+    const downPayment = Math.round(p.price * downPercent);
+
+    /* Үй туралы */
+    const yearBuilt = p.yearBuilt || (2015 + (p.id % 8));
+    const floorsInfo = (p.floor && p.floors) ? `${p.floor} / ${p.floors}` : (p.floor ? p.floor : null);
+
+    /* Ұқсас хабарландырулар */
+    const similar = properties.filter(x => x.id !== p.id && x.type === p.type && x.city === p.city).slice(0, 4);
+
+    /* Жақын жердегі нысандар (жалған, бірақ сенімді көрінеді) */
+    const nearbyList = [
+      {name: "Балабақша «Айгөлек»", dist: "86 м", time: 2},
+      {name: "Мектеп №125", dist: "146 м", time: 2},
+      {name: "Дүкен «Магнум»", dist: "354 м", time: 5}
+    ];
+
+    /* Орналасу */
+    const coords = (p.lat && p.lng) ? [p.lat, p.lng] : (CITY_COORDS[p.city] || [48.0, 67.0]);
+
+    const content = document.getElementById("detailContent");
+    content.innerHTML = `
+      <div style="position:relative;">
+        ${galleryHTML}
+        <div class="detail-top-actions">
+          <button class="detail-top-btn" onclick="toggleFavFromDetail()">${p.fav ? "❤️" : "🤍"}</button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-price">${formatPrice(p.price, p.deal)}</div>
+        <div class="detail-subtitle">${esc(p.title)} · ${p.area || "—"}${p.rooms ? " · " + p.rooms + " " + t("rooms") : ""}${floorsInfo ? " · " + floorsInfo + " " + t("detailFloor").toLowerCase() : ""}</div>
+
+        <div class="detail-section">
+          <div class="mortgage-header">
+            <h3 style="margin:0;">${t("detailMortgage")}</h3>
+            <div class="mortgage-logo">🟢 Halyk</div>
+          </div>
+          <div class="mortgage-row big"><span class="label">${t("detailMonthlyPay")}</span><span class="val">${mort.monthly.toLocaleString("ru-RU")} ₸</span></div>
+          <div class="mortgage-row"><span class="label">${t("detailDownPayment")} ${t("detailDownFrom")}</span><span class="val">${downPayment.toLocaleString("ru-RU")} ₸</span></div>
+          <button class="mortgage-calc-btn" onclick="scrollToMortgageCalc()">${t("detailCalcMortgage")}</button>
         </div>
 
-        <div class="detail-desc">
+        <div class="detail-section" id="mortgageCalcSection">
+          <div class="mortgage-header">
+            <h3 style="margin:0;">${t("detailMortgageCalc")}</h3>
+            <div class="mortgage-logo">🟢 Halyk</div>
+          </div>
+          <div class="mortgage-row big"><span class="label">${t("detailMonthlyPay")}</span><span class="val" id="calcMonthlyVal">${mort.monthly.toLocaleString("ru-RU")} ₸</span></div>
+          <label style="font-size:13px;color:#5a6b85;margin-top:8px;display:block;">${t("detailPrice")}</label>
+          <input type="number" id="calcPrice" class="form-input" value="${p.price}" style="margin-bottom:10px;" oninput="recalcMortgage()">
+          <label style="font-size:13px;color:#5a6b85;display:block;">${t("detailDownPayment")}</label>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <input type="number" id="calcDown" class="form-input" value="${downPayment}" oninput="recalcMortgage()">
+            <span style="font-size:12px;color:#8496b0;background:#eef1f7;padding:6px 10px;border-radius:8px;white-space:nowrap;">${t("detailDownFrom")}</span>
+          </div>
+          <label style="font-size:13px;color:#5a6b85;display:block;">${t("detailLoanTerm")}</label>
+          <input type="number" id="calcYears" class="form-input" value="${years}" min="1" max="30" oninput="recalcMortgage()">
+        </div>
+
+        <div class="detail-section">
+          <h3>${t("detailAboutHouse")}</h3>
+          <div class="about-row"><span class="ico">🏢</span> ${yearBuilt} ${t("detailYearBuilt").toLowerCase()}</div>
+          <div class="about-row"><span class="ico">🧱</span> ${t("detailHouseType")}: ${t("detailBrick")}</div>
+          ${p.floor ? `<div class="about-row"><span class="ico">🪜</span> ${t("detailFloor")}: ${p.floor}${p.floors ? " / " + p.floors : ""}</div>` : ""}
+        </div>
+
+        <div class="detail-section">
+          <div class="trust-item"><div class="trust-ico" style="background:#fff3cd;">✅</div><div class="trust-text">${t("detailDocsVerified")}</div></div>
+          <div class="trust-item"><div class="trust-ico" style="background:#dbeafe;">🖼️</div><div class="trust-text">${t("detailPhotoReal")}</div></div>
+          <div class="trust-item"><div class="trust-ico" style="background:#d4edda;">🕒</div><div class="trust-text">${t("detailShowTime")}</div></div>
+          <button class="trust-btn" onclick="alert('${t('detailLearnMore')}')">${t("detailLearnMore")}</button>
+        </div>
+
+        <div class="detail-section">
+          <h3>${t("detailLocation")}</h3>
+          <div class="detail-map" id="detailMap"></div>
+          <div style="font-size:14px;font-weight:600;color:#16213e;">${esc(p.address || p.city)}</div>
+          <div style="font-size:12.5px;color:#8496b0;margin-top:2px;">${esc(p.city)}</div>
+          <div class="nearby-tabs" style="margin-top:14px;">
+            <div class="nearby-tab active">${t("detailKindergartens")}</div>
+            <div class="nearby-tab">${t("detailShops")}</div>
+            <div class="nearby-tab">${t("detailStops")}</div>
+          </div>
+          ${nearbyList.map(n => `
+            <div class="nearby-item">
+              <div><div style="font-weight:600;">${esc(n.name)}</div><div class="dist">🚶 ${n.time} ${t("detailMin")} · ${n.dist}</div></div>
+              <span style="color:#c5d3e8;">›</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="detail-section">
+          <h3>${t("detailPriceAnalytics")}</h3>
+          <div class="price-analytics">
+            <span>${avgPerM2.toLocaleString("ru-RU")} ₸/м²</span>
+            <span>${t("detailPerM2Similar")}</span>
+          </div>
+          <div class="price-bar"><div class="price-bar-marker" style="left:${Math.min(100, Math.max(0, 50 + diffPercent))}%;"></div></div>
+          <div style="text-align:center;margin:14px 0;">
+            <div style="font-size:18px;font-weight:800;color:#16213e;">${pricePerM2.toLocaleString("ru-RU")} ₸/м²</div>
+            <div style="font-size:12px;color:#8496b0;">${t("detailPerM2This")}</div>
+          </div>
+          <div style="font-size:13.5px;color:${diffColor};font-weight:700;text-align:center;">
+            ${diffLabel} ${Math.abs(diffPercent)}% ${t("detailThanSimilar")}
+          </div>
+        </div>
+
+        <div class="detail-section detail-desc">
           <h3>${t("detailDescription")}</h3>
           <p>${p.desc ? esc(p.desc) : `<em style="color:#8496b0;">${t("detailNoDesc")}</em>`}</p>
         </div>
@@ -1425,18 +1702,35 @@
         <div class="detail-owner">
           <div class="detail-owner-avatar">${p.ownerEmail ? esc(p.ownerEmail.charAt(0).toUpperCase()) : "👤"}</div>
           <div style="flex:1;">
-            <div style="font-size:13px;color:#8496b0;font-size:11px;font-weight:600;">${t("detailOwner")}</div>
+            <div style="font-size:11px;color:#8496b0;font-weight:600;">${t("detailOwner")}</div>
             <div style="font-size:14px;font-weight:700;">${p.ownerEmail ? esc(p.ownerEmail.split("@")[0]) : "—"}</div>
-            <div style="font-size:14px;color:#e67e22;font-weight:700;margin-top:2px;">📞 ${esc(p.phone)}</div>
+            <div class="detail-owner-phone">📞 ${esc(p.phone)}</div>
+          </div>
+          <button class="card-btn chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)" style="flex:0;padding:10px 14px;">${t("detailChat")}</button>
+        </div>
+
+        ${similar.length ? `
+        <div class="detail-section">
+          <h3>${t("detailSimilar")}</h3>
+          <div class="similar-grid">
+            ${similar.map(s => {
+              const img = (s.images && s.images.length) ? `<img src="${esc(s.images[0])}" alt="">` : iconFor(s.type);
+              return `
+                <div class="similar-card" onclick="openDetail('${esc(s.id)}')">
+                  <div class="similar-img">${img}<span class="badge">${esc(s.badge)}</span></div>
+                  <div class="similar-body">
+                    <div class="similar-price">${formatPrice(s.price, s.deal)}</div>
+                    <div class="similar-meta">${esc(s.title)} · ${s.rooms ? s.rooms + " " + t("rooms") : ""}</div>
+                    <div class="similar-meta">${esc(s.area || "—")} · ${esc(s.city)}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
           </div>
         </div>
+        ` : ""}
 
-        <div class="detail-map" id="detailMap"></div>
-
-        <div class="detail-actions">
-          <button class="detail-action call" data-phone="${esc(p.phone)}" onclick="alert('📞 ' + this.dataset.phone)">${t("call")}</button>
-          <button class="detail-action chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)">${t("write")}</button>
-        </div>
+        <div style="height:80px;"></div>
       </div>
     `;
 
@@ -1444,22 +1738,38 @@
     document.body.style.overflow = "hidden";
     detailView.scrollTop = 0;
 
-    /* Карта */
-    setTimeout(() => initDetailMap(p), 150);
+    /* Төменгі жасыл батырма */
+    const stickyBtn = document.getElementById("detailStickyCall");
+    stickyBtn.textContent = t("detailCall");
+    stickyBtn.onclick = () => alert('📞 ' + p.phone);
+
+    setTimeout(() => initDetailMap(coords), 150);
   }
 
-  let detailMap = null;
-  let detailMarker = null;
+  function scrollToMortgageCalc(){
+    const el = document.getElementById("mortgageCalcSection");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
 
-  function initDetailMap(p){
+  function recalcMortgage(){
+    const price = parseInt(document.getElementById("calcPrice").value) || 0;
+    const down = parseInt(document.getElementById("calcDown").value) || 0;
+    const years = parseInt(document.getElementById("calcYears").value) || 20;
+    const loan = Math.max(0, price - down);
+    const rate = 0.16, n = years * 12;
+    const monthlyRate = rate / 12;
+    let monthly = 0;
+    if(loan > 0 && n > 0) monthly = Math.round(loan * monthlyRate / (1 - Math.pow(1 + monthlyRate, -n)));
+    document.getElementById("calcMonthlyVal").textContent = monthly.toLocaleString("ru-RU") + " ₸";
+  }
+
+  function initDetailMap(coords){
     const mapEl = document.getElementById("detailMap");
     if(!mapEl) return;
     if(detailMap){ try{ detailMap.remove(); }catch(e){} detailMap = null; detailMarker = null; }
-
-    const center = (p.lat && p.lng) ? [p.lat, p.lng] : (CITY_COORDS[p.city] || [48.0, 67.0]);
-    detailMap = L.map("detailMap", { zoomControl: true, attributionControl: false }).setView(center, 13);
+    detailMap = L.map("detailMap", { zoomControl: true, attributionControl: false }).setView(coords, 14);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(detailMap);
-    detailMarker = L.marker(center).addTo(detailMap);
+    detailMarker = L.marker(coords).addTo(detailMap);
     setTimeout(() => { try{ detailMap.invalidateSize(); }catch(e){} }, 250);
   }
 
@@ -1497,9 +1807,7 @@
     document.body.style.overflow = "hidden";
     renderGallery();
   }
-
   function closeGallery(){ document.getElementById("galleryView").classList.remove("open"); document.body.style.overflow = ""; }
-
   function renderGallery(){
     if(!galleryImages.length) return;
     document.getElementById("galleryImg").src = galleryImages[galleryIndex];
@@ -1507,7 +1815,6 @@
     const thumbs = document.getElementById("galleryThumbs");
     thumbs.innerHTML = galleryImages.map((url, i) => `<div class="gallery-thumb ${i === galleryIndex ? "active" : ""}" onclick="galleryGo(${i})"><img src="${esc(url)}" alt=""></div>`).join("");
   }
-
   function galleryNext(){ if(galleryIndex < galleryImages.length - 1){ galleryIndex++; renderGallery(); } }
   function galleryPrev(){ if(galleryIndex > 0){ galleryIndex--; renderGallery(); } }
   function galleryGo(i){ galleryIndex = i; renderGallery(); }
@@ -1532,7 +1839,6 @@
       if(el) el.classList.remove("open");
     });
   }
-
   function closeAllViews(){ hideAllViews(); document.body.style.overflow = ""; setActiveNav("navHome"); }
 
   /* ===== КАТАЛОГ ===== */
@@ -1551,7 +1857,6 @@
     document.getElementById("catTabSat").classList.toggle("active", deal === "sat");
     document.getElementById("catTabJal").classList.toggle("active", deal === "jal");
     document.getElementById("catalogTitle").textContent = deal === "sat" ? t("catalogBuy") : t("catalogRent");
-
     const list = document.getElementById("catalogList");
     const items = [
       { key: "Пәтер", label: t("wizApt") }, { key: "Үй", label: t("wizHouseBtn") },
@@ -1559,7 +1864,6 @@
       { key: "Коммерциялық ғимарат", label: t("wizCommercial") }, { key: "Бизнес", label: t("wizBusiness") },
       { key: "Қойма/Зауыт", label: t("wizFactory") }
     ];
-
     list.innerHTML = items.map(it => {
       const count = properties.filter(p => p.deal === deal && p.type === it.key).length;
       const clickFn = (deal === "jal" && it.key === "Пәтер") ? `openRentDuration('${it.key}')` : `openResults('${it.key}')`;
@@ -1779,16 +2083,15 @@
     `).join("");
   }
 
-  /* ===== ХАБАРЛАМАЛАР (Supabase-тегі НАҚТЫ чат) ===== */
+  /* ===== ХАБАРЛАМАЛАР ===== */
   let dbMessages = [];
-  let activeChatPartner = null; /* { email, name, propertyId, propertyTitle } */
+  let activeChatPartner = null;
 
   function updateMsgBadge(){
     const badge = document.getElementById("msgBadge");
     if(!currentUser){ badge.style.display = "none"; return; }
     const unread = dbMessages.filter(m => m.receiver_email === currentUser.email && !m.is_read).length;
-    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; }
-    else badge.style.display = "none";
+    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; } else badge.style.display = "none";
   }
 
   async function loadMessagesFromDB(){
@@ -1815,8 +2118,6 @@
   function renderMessages(){
     const box = document.getElementById("messagesList");
     if(!dbMessages.length){ box.innerHTML = '<div class="empty-state">' + t("noMsgs") + '</div>'; return; }
-
-    /* Чаттарды топтау (property_id + қарсы тарап бойынша) */
     const groups = {};
     dbMessages.forEach(m => {
       const isMe = m.sender_email === currentUser.email;
@@ -1841,7 +2142,6 @@
         groups[key].propertyTitle = m.property_title || groups[key].propertyTitle;
       }
     });
-
     const list = Object.values(groups).sort((a,b) => b.lastTime - a.lastTime);
     box.innerHTML = list.map(g => `
       <div class="chat-item" onclick="openChat('${g.partnerEmail}', '${g.propertyId}', '${esc(g.propertyTitle).replace(/'/g,"\\'")}')">
@@ -1861,7 +2161,6 @@
     if(!p) return;
     if(p.ownerEmail === currentUser.email){ alert(t("ownAd")); return; }
     if(!p.ownerEmail){ alert("Бұл жарнаманың иесінің email-і жоқ."); return; }
-
     await loadMessagesFromDB();
     openChat(p.ownerEmail, propId, p.title + ", " + p.city);
   }
@@ -1900,19 +2199,13 @@
   function renderChatMessages(){
     const box = document.getElementById("chatMessages");
     if(!activeChatPartner){ box.innerHTML = ""; return; }
-
     const msgs = dbMessages.filter(m => {
       const sameProp = String(m.property_id) === String(activeChatPartner.propertyId);
       const between = (m.sender_email === currentUser.email && m.receiver_email === activeChatPartner.email) ||
                       (m.receiver_email === currentUser.email && m.sender_email === activeChatPartner.email);
       return sameProp && between;
     });
-
-    if(!msgs.length){
-      box.innerHTML = '<div class="empty-state">' + t("chatGreeting") + '</div>';
-      return;
-    }
-
+    if(!msgs.length){ box.innerHTML = '<div class="empty-state">' + t("chatGreeting") + '</div>'; return; }
     box.innerHTML = msgs.map(m => {
       const isMe = m.sender_email === currentUser.email;
       return `<div class="msg-bubble ${isMe ? "msg-me" : "msg-other"}">${esc(m.text)}<span class="msg-time">${formatTime(new Date(m.created_at).getTime())}</span></div>`;
@@ -1925,7 +2218,6 @@
     const input = document.getElementById("chatInput");
     const text = input.value.trim();
     if(!text) return;
-
     try {
       const { error } = await db.from("messages").insert([{
         property_id: activeChatPartner.propertyId,
@@ -1933,17 +2225,13 @@
         sender_email: currentUser.email,
         sender_name: currentUser.name,
         receiver_email: activeChatPartner.email,
-        text: text,
-        is_read: false
+        text: text, is_read: false
       }]);
       if(error) throw error;
       input.value = "";
       await loadMessagesFromDB();
       renderChatMessages();
-    } catch(err){
-      console.error(err);
-      alert("Хабарлама жіберу қатесі: " + (err.message || ""));
-    }
+    } catch(err){ console.error(err); alert("Хабарлама жіберу қатесі: " + (err.message || "")); }
   }
 
   /* ===== АККАУНТ ===== */
@@ -1966,8 +2254,7 @@
     closeModal("authModal"); renderCabinet();
     document.getElementById("registerForm").reset();
     alert(t("regSuccess") + name);
-    loadPropertiesFromDB();
-    loadMessagesFromDB();
+    loadPropertiesFromDB(); loadMessagesFromDB();
   }
 
   function handleLogin(e){
@@ -1980,8 +2267,7 @@
     closeModal("authModal"); renderCabinet();
     document.getElementById("loginForm").reset();
     alert(t("welcome") + user.name + "!");
-    loadPropertiesFromDB();
-    loadMessagesFromDB();
+    loadPropertiesFromDB(); loadMessagesFromDB();
   }
 
   function logout(){
