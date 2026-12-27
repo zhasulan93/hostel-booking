@@ -225,7 +225,7 @@
   .wiz-loc-badge{display:flex;align-items:center;gap:6px;color:#e67e22;font-weight:600;margin-top:8px;}
 
   /* ОРНАЛАСУДЫ ТЕКСЕРУ ҚАДАМЫ */
-  .loc-check-map{position:relative;border-radius:16px;overflow:hidden;height:340px;border:1.5px solid #e3e8f0;margin-bottom:12px;background:#e8eef5;}
+  .loc-check-map{position:relative;border-radius:16px;overflow:hidden;height:340px;border:1.5px solid #e3e8f0;margin-bottom:12px;background:#e8eef5;touch-action:none;}
   .loc-check-map .leaflet-container{height:100%;width:100%;}
   .loc-back-btn{position:absolute;top:12px;left:12px;z-index:500;width:42px;height:42px;border-radius:50%;background:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#16213e;}
   .loc-gps-btn{position:absolute;top:12px;right:12px;z-index:500;width:42px;height:42px;border-radius:50%;background:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#2c7be5;}
@@ -309,7 +309,7 @@
   .about-row{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px;color:#16213e;}
   .about-row .ico{font-size:20px;width:28px;text-align:center;}
 
-  .detail-map{height:200px;border-radius:12px;overflow:hidden;border:1.5px solid #e3e8f0;margin-bottom:10px;}
+  .detail-map{height:200px;border-radius:12px;overflow:hidden;border:1.5px solid #e3e8f0;margin-bottom:10px;touch-action:none;}
   .nearby-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;}
   .nearby-tab{padding:8px 14px;border-radius:10px;border:1.5px solid #e3e8f0;background:#fff;font-size:12.5px;font-weight:600;color:#5a6b85;white-space:nowrap;cursor:pointer;}
   .nearby-tab.active{background:#dbeafe;border-color:#2c7be5;color:#1e40af;}
@@ -1341,7 +1341,7 @@
     }
   }
 
-  /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ ===== */
+  /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ (маркер сүйреу + мекенжай) ===== */
   let locCheckMap = null;
   let locCheckMarker = null;
 
@@ -1365,21 +1365,34 @@
     const cityCoords = CITY_COORDS[wizData.city] || [48.0, 67.0];
     let targetCoords = (wizData.lat && wizData.lng) ? [wizData.lat, wizData.lng] : cityCoords;
 
-    locCheckMap = L.map("locCheckMap", { zoomControl: true, attributionControl: false }).setView(targetCoords, 15);
+    locCheckMap = L.map("locCheckMap", {
+      zoomControl: true,
+      attributionControl: false,
+      tap: false
+    }).setView(targetCoords, 15);
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(locCheckMap);
 
-    locCheckMarker = L.marker(targetCoords, { draggable: true }).addTo(locCheckMap);
+    locCheckMarker = L.marker(targetCoords, {
+      draggable: true,
+      autoPan: true
+    }).addTo(locCheckMap);
+
     locCheckMarker.on("dragend", (e) => {
       const pos = e.target.getLatLng();
-      wizData.lat = pos.lat; wizData.lng = pos.lng;
+      wizData.lat = pos.lat;
+      wizData.lng = pos.lng;
       updateLocCheckInfo();
     });
+
     locCheckMap.on("click", (e) => {
       locCheckMarker.setLatLng(e.latlng);
-      wizData.lat = e.latlng.lat; wizData.lng = e.latlng.lng;
+      wizData.lat = e.latlng.lat;
+      wizData.lng = e.latlng.lng;
       updateLocCheckInfo();
     });
-    setTimeout(() => { try{ locCheckMap.invalidateSize(); }catch(e){} }, 250);
+
+    setTimeout(() => { try{ locCheckMap.invalidateSize(); }catch(e){} }, 300);
 
     if(!wizData.lat || !wizData.lng){
       const fullAddr = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
@@ -1388,7 +1401,8 @@
       const coords = await geocodeAddress(fullAddr);
       if(loadingEl) loadingEl.style.display = "none";
       if(coords){
-        wizData.lat = coords.lat; wizData.lng = coords.lng;
+        wizData.lat = coords.lat;
+        wizData.lng = coords.lng;
         locCheckMap.setView([coords.lat, coords.lng], 16);
         locCheckMarker.setLatLng([coords.lat, coords.lng]);
       }
@@ -1417,7 +1431,8 @@
       (pos) => {
         if(loadingEl) loadingEl.style.display = "none";
         const { latitude, longitude } = pos.coords;
-        wizData.lat = latitude; wizData.lng = longitude;
+        wizData.lat = latitude;
+        wizData.lng = longitude;
         if(locCheckMap) locCheckMap.setView([latitude, longitude], 16);
         if(locCheckMarker) locCheckMarker.setLatLng([latitude, longitude]);
         updateLocCheckInfo();
@@ -1437,7 +1452,6 @@
       const title = titleParts.join(" ");
       const fullAddress = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
 
-      /* Негізгі payload — тек бар бағандар */
       const payload = {
         title: title, description: wizData.desc || "",
         property_type: wizData.type || "Пәтер",
@@ -1451,7 +1465,6 @@
         lat: wizData.lat || null, lng: wizData.lng || null
       };
 
-      /* Қосымша бағандар — тек бар болса қосамыз */
       const { error: colErr } = await db.from("properties").select("floor").limit(1);
       if(!colErr){
         payload.floor = parseInt(wizData.floor) || null;
@@ -1788,9 +1801,9 @@
     const mapEl = document.getElementById("detailMap");
     if(!mapEl) return;
     if(detailMap){ try{ detailMap.remove(); }catch(e){} detailMap = null; detailMarker = null; }
-    detailMap = L.map("detailMap", { zoomControl: true, attributionControl: false }).setView(coords, 14);
+    detailMap = L.map("detailMap", { zoomControl: true, attributionControl: false, tap: false }).setView(coords, 14);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(detailMap);
-    detailMarker = L.marker(coords).addTo(detailMap);
+    detailMarker = L.marker(coords, { draggable: false }).addTo(detailMap);
     setTimeout(() => { try{ detailMap.invalidateSize(); }catch(e){} }, 250);
   }
 
