@@ -47,12 +47,12 @@
   @media(min-width:640px){.cards{grid-template-columns:1fr 1fr;}}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(22,33,62,.08);transition:transform .2s;position:relative;}
   .card:active{transform:scale(.98);}
-  .card-img{height:180px;background:linear-gradient(135deg,#dbe4f0,#c5d3e8);display:flex;align-items:center;justify-content:center;font-size:38px;color:#8496b0;position:relative;overflow:hidden;}
+  .card-img{height:180px;background:linear-gradient(135deg,#dbe4f0,#c5d3e8);display:flex;align-items:center;justify-content:center;font-size:38px;color:#8496b0;position:relative;overflow:hidden;cursor:pointer;}
   .card-img img{width:100%;height:100%;object-fit:cover;display:block;}
   .badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:2;}
   .fav{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2;}
   .img-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:3px 8px;border-radius:12px;z-index:2;}
-  .card-body{padding:12px;}
+  .card-body{padding:12px;cursor:pointer;}
   .card-price{font-size:17px;font-weight:800;color:#e67e22;margin-bottom:4px;}
   .card-title{font-size:14px;font-weight:700;margin-bottom:3px;color:#16213e;}
   .card-meta{font-size:12px;color:#6b7a8f;margin-bottom:8px;}
@@ -151,7 +151,7 @@
   .chat-preview{font-size:12.5px;color:#8496b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .chat-time{font-size:11px;color:#8496b0;flex-shrink:0;}
 
-  .chat-messages{padding:16px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:8px;}
+  .chat-messages{padding:16px;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 160px);}
   .msg-bubble{max-width:80%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;}
   .msg-me{align-self:flex-end;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border-bottom-right-radius:4px;}
   .msg-other{align-self:flex-start;background:#fff;color:#16213e;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(22,33,62,.06);}
@@ -234,10 +234,9 @@
   .cat-page-item .count{font-size:14px;color:#8496b0;font-weight:500;display:flex;align-items:center;gap:8px;}
   .cat-page-item .arrow{color:#c5d3e8;font-size:16px;}
 
-  /* ===== СУРЕТ ЖҮКТЕУ UI ===== */
+  /* СУРЕТ ЖҮКТЕУ */
   .upload-zone{border:2px dashed #c5d3e8;border-radius:12px;padding:24px 16px;text-align:center;cursor:pointer;transition:all .2s;background:#f9fafc;}
   .upload-zone:active{background:#eef1f7;}
-  .upload-zone.drag{border-color:#2c7be5;background:#dbeafe;}
   .upload-icon{font-size:36px;margin-bottom:8px;}
   .upload-text{font-size:14px;font-weight:600;color:#2c7be5;}
   .upload-hint{font-size:11.5px;color:#8496b0;margin-top:4px;}
@@ -248,13 +247,13 @@
   .upload-item .main-tag{position:absolute;bottom:4px;left:4px;background:#f39c12;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;}
   .upload-loading{font-size:12px;color:#2c7be5;margin-top:8px;text-align:center;}
 
-  /* Карточка суретін толық экранда көру (галерея) */
+  /* ГАЛЕРЕЯ */
   .gallery-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:400;display:none;flex-direction:column;}
   .gallery-view.open{display:flex;}
   .gallery-top{display:flex;justify-content:space-between;align-items:center;padding:16px;color:#fff;}
   .gallery-close{background:rgba(255,255,255,.15);border:none;width:38px;height:38px;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;}
   .gallery-counter{font-size:14px;font-weight:600;}
-  .gallery-body{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .gallery-body{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
   .gallery-body img{max-width:100%;max-height:100%;object-fit:contain;}
   .gallery-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;width:44px;height:44px;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;}
   .gallery-prev{left:12px;}
@@ -263,6 +262,34 @@
   .gallery-thumb{width:56px;height:56px;border-radius:8px;overflow:hidden;flex-shrink:0;opacity:.5;cursor:pointer;border:2px solid transparent;}
   .gallery-thumb.active{opacity:1;border-color:#f39c12;}
   .gallery-thumb img{width:100%;height:100%;object-fit:cover;}
+
+  /* ===== ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ ===== */
+  .detail-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f6fb;z-index:160;overflow-y:auto;display:none;padding-bottom:80px;}
+  .detail-view.open{display:block;}
+  .detail-header{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #eef1f7;position:sticky;top:0;z-index:10;}
+  .detail-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000;}
+  .detail-gallery::-webkit-scrollbar{display:none;}
+  .detail-gallery img{flex:0 0 100%;width:100%;height:280px;object-fit:cover;scroll-snap-align:center;}
+  .detail-gallery-empty{background:linear-gradient(135deg,#dbe4f0,#c5d3e8);height:280px;display:flex;align-items:center;justify-content:center;font-size:80px;}
+  .detail-body{padding:16px;max-width:640px;margin:0 auto;}
+  .detail-price{font-size:26px;font-weight:800;color:#e67e22;margin-bottom:8px;}
+  .detail-title{font-size:20px;font-weight:800;margin-bottom:6px;}
+  .detail-addr{font-size:14px;color:#5a6b85;margin-bottom:14px;display:flex;align-items:flex-start;gap:6px;}
+  .detail-params{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+  .detail-param{background:#fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(22,33,62,.05);}
+  .detail-param b{display:block;font-size:15px;color:#16213e;font-weight:800;margin-bottom:2px;}
+  .detail-param span{font-size:11px;color:#8496b0;}
+  .detail-desc{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(22,33,62,.05);}
+  .detail-desc h3{font-size:14px;font-weight:800;margin-bottom:8px;color:#16213e;}
+  .detail-desc p{font-size:14px;color:#3a4a63;line-height:1.6;white-space:pre-wrap;}
+  .detail-map{height:200px;border-radius:12px;margin-bottom:16px;overflow:hidden;border:1.5px solid #e3e8f0;}
+  .detail-actions{display:flex;gap:10px;margin-bottom:16px;}
+  .detail-action{flex:1;padding:14px;border-radius:12px;border:none;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .detail-action.call{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;box-shadow:0 4px 12px rgba(243,156,18,.3);}
+  .detail-action.chat{background:#fff;color:#16213e;border:1.5px solid #e3e8f0;}
+  .detail-badge{display:inline-block;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:10px;}
+  .detail-owner{background:#fff;border-radius:12px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(22,33,62,.05);}
+  .detail-owner-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -304,6 +331,7 @@
   <div class="footer">Qamqor Home © 2026</div>
 </main>
 
+<!-- КАТАЛОГ -->
 <div class="results-view" id="catalogView">
   <div class="results-header">
     <button class="back-btn" onclick="closeCatalog()">←</button>
@@ -322,18 +350,9 @@
     <div class="results-title" data-i18n="rentDurationTitle">Жалға беру</div>
   </div>
   <div class="cat-page-list">
-    <div class="cat-page-item" onclick="openRentType('monthly')">
-      <span class="name" data-i18n="rentMonthly">Айлық</span>
-      <span class="count"><span id="cntMonthly">0</span><span class="arrow">›</span></span>
-    </div>
-    <div class="cat-page-item" onclick="openRentType('daily')">
-      <span class="name" data-i18n="rentDaily">Тәуліктік</span>
-      <span class="count"><span id="cntDaily">0</span><span class="arrow">›</span></span>
-    </div>
-    <div class="cat-page-item" onclick="openRentType('hourly')">
-      <span class="name" data-i18n="rentHourly">Сағаттық</span>
-      <span class="count"><span id="cntHourly">0</span><span class="arrow">›</span></span>
-    </div>
+    <div class="cat-page-item" onclick="openRentType('monthly')"><span class="name" data-i18n="rentMonthly">Айлық</span><span class="count"><span id="cntMonthly">0</span><span class="arrow">›</span></span></div>
+    <div class="cat-page-item" onclick="openRentType('daily')"><span class="name" data-i18n="rentDaily">Тәуліктік</span><span class="count"><span id="cntDaily">0</span><span class="arrow">›</span></span></div>
+    <div class="cat-page-item" onclick="openRentType('hourly')"><span class="name" data-i18n="rentHourly">Сағаттық</span><span class="count"><span id="cntHourly">0</span><span class="arrow">›</span></span></div>
   </div>
 </div>
 
@@ -349,6 +368,16 @@
   </div>
   <div class="results-count" id="resultsCount">0 хабарландыру</div>
   <div class="results-list" id="resultsList"></div>
+</div>
+
+<!-- ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ -->
+<div class="detail-view" id="detailView">
+  <div class="detail-header">
+    <button class="back-btn" onclick="closeDetail()">←</button>
+    <div class="results-title" data-i18n="detailTitle">Хабарландыру</div>
+    <button class="back-btn" onclick="toggleFavFromDetail()" id="detailFavBtn">🤍</button>
+  </div>
+  <div id="detailContent"></div>
 </div>
 
 <div class="results-view" id="favView">
@@ -381,10 +410,7 @@
   <div class="results-header"><button class="back-btn" onclick="closeValuation()">←</button><div class="results-title" data-i18n="valuationTitle">Пәтерді бағалау</div></div>
   <div style="padding:16px;max-width:640px;margin:0 auto;">
     <div class="form-group"><label class="form-label" data-i18n="valCity">Қала *</label>
-      <select class="form-select" id="vCity">
-        <option value="Алматы">Алматы</option><option value="Астана">Астана</option><option value="Шымкент">Шымкент</option>
-        <option value="Қарағанды">Қарағанды</option><option value="Ақтөбе">Ақтөбе</option><option value="Тараз">Тараз</option>
-      </select>
+      <select class="form-select" id="vCity"><option value="Алматы">Алматы</option><option value="Астана">Астана</option><option value="Шымкент">Шымкент</option><option value="Қарағанды">Қарағанды</option><option value="Ақтөбе">Ақтөбе</option><option value="Тараз">Тараз</option></select>
     </div>
     <div class="form-row">
       <div class="form-group"><label class="form-label" data-i18n="valRooms">Бөлме саны *</label>
@@ -397,11 +423,7 @@
       <div class="form-group"><label class="form-label" data-i18n="valYear">Құрылыс жылы</label><input type="number" class="form-input" id="vYear" value="2015" min="1950" max="2026"></div>
     </div>
     <div class="form-group"><label class="form-label" data-i18n="valCondition">Жөндеу жағдайы</label>
-      <select class="form-select" id="vCondition">
-        <option value="1.0" data-i18n="condGood">Жақсы (еурожөндеу)</option>
-        <option value="0.9" data-i18n="condMid">Орташа (қарапайым жөндеу)</option>
-        <option value="0.8" data-i18n="condOld">Ескі (жөндеу қажет)</option>
-      </select>
+      <select class="form-select" id="vCondition"><option value="1.0" data-i18n="condGood">Жақсы (еурожөндеу)</option><option value="0.9" data-i18n="condMid">Орташа (қарапайым жөндеу)</option><option value="0.8" data-i18n="condOld">Ескі (жөндеу қажет)</option></select>
     </div>
     <button class="submit-btn" data-i18n="valCalcBtn" onclick="calculateValuation()">📊 Бағаны есептеу</button>
     <div id="valuationResult"></div>
@@ -425,7 +447,7 @@
   </div>
   <div class="chat-messages" id="chatMessages" style="padding-bottom:90px;"></div>
   <div class="chat-input-bar" id="chatInputBar">
-    <input type="text" class="chat-input" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="Хабарлама жазыңыз...">
+    <input type="text" class="chat-input" id="chatInput" data-i18n-placeholder="chatPlaceholder" placeholder="Хабарлама жазыңыз..." onkeydown="if(event.key==='Enter') sendMessage()">
     <button class="chat-send" onclick="sendMessage()">➤</button>
   </div>
 </div>
@@ -434,22 +456,10 @@
   <div class="modal-header"><div class="modal-title" data-i18n="filterTitle">Сүзгі</div><button class="modal-close" onclick="closeModal('filterModal')">✕</button></div>
   <div class="modal-body">
     <div class="form-group"><label class="form-label" data-i18n="filterCity">Қала</label>
-      <select class="form-select" id="fCity">
-        <option value="" data-i18n="all">Барлығы</option>
-        <option>Алматы</option><option>Астана</option><option>Шымкент</option>
-        <option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option>
-        <option>Павлодар</option><option>Өскемен</option><option>Атырау</option>
-        <option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
-      </select>
+      <select class="form-select" id="fCity"><option value="" data-i18n="all">Барлығы</option><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option><option>Павлодар</option><option>Өскемен</option><option>Атырау</option><option>Қызылорда</option><option>Ақтау</option><option>Костанай</option></select>
     </div>
     <div class="form-group"><label class="form-label" data-i18n="filterRooms">Бөлме саны</label>
-      <div class="filter-chips" id="fRooms">
-        <div class="filter-chip active" data-rooms="" data-i18n="all">Барлығы</div>
-        <div class="filter-chip" data-rooms="1">1</div>
-        <div class="filter-chip" data-rooms="2">2</div>
-        <div class="filter-chip" data-rooms="3">3</div>
-        <div class="filter-chip" data-rooms="4">4+</div>
-      </div>
+      <div class="filter-chips" id="fRooms"><div class="filter-chip active" data-rooms="" data-i18n="all">Барлығы</div><div class="filter-chip" data-rooms="1">1</div><div class="filter-chip" data-rooms="2">2</div><div class="filter-chip" data-rooms="3">3</div><div class="filter-chip" data-rooms="4">4+</div></div>
     </div>
     <div class="form-row">
       <div class="form-group"><label class="form-label" data-i18n="filterMin">Баға (мин)</label><input type="number" class="form-input" id="fMin" placeholder="0"></div>
@@ -487,23 +497,13 @@
   <div class="modal-header"><div class="modal-title" data-i18n="langTitle">Тілді таңдаңыз</div><button class="modal-close" onclick="closeModal('langModal')">✕</button></div>
   <div class="modal-body">
     <div class="lang-options">
-      <div class="lang-option" data-lang="kk" onclick="setLang('kk')">
-        <div class="lang-option-left"><div class="lang-flag">🇰🇿</div><div><div class="lang-name">Қазақша</div><div class="lang-native">Kazakh</div></div></div>
-        <div class="lang-check">✓</div>
-      </div>
-      <div class="lang-option" data-lang="ru" onclick="setLang('ru')">
-        <div class="lang-option-left"><div class="lang-flag">🇷🇺</div><div><div class="lang-name">Русский</div><div class="lang-native">Russian</div></div></div>
-        <div class="lang-check">✓</div>
-      </div>
-      <div class="lang-option" data-lang="en" onclick="setLang('en')">
-        <div class="lang-option-left"><div class="lang-flag">🇬🇧</div><div><div class="lang-name">English</div><div class="lang-native">English</div></div></div>
-        <div class="lang-check">✓</div>
-      </div>
+      <div class="lang-option" data-lang="kk" onclick="setLang('kk')"><div class="lang-option-left"><div class="lang-flag">🇰🇿</div><div><div class="lang-name">Қазақша</div><div class="lang-native">Kazakh</div></div></div><div class="lang-check">✓</div></div>
+      <div class="lang-option" data-lang="ru" onclick="setLang('ru')"><div class="lang-option-left"><div class="lang-flag">🇷🇺</div><div><div class="lang-name">Русский</div><div class="lang-native">Russian</div></div></div><div class="lang-check">✓</div></div>
+      <div class="lang-option" data-lang="en" onclick="setLang('en')"><div class="lang-option-left"><div class="lang-flag">🇬🇧</div><div><div class="lang-name">English</div><div class="lang-native">English</div></div></div><div class="lang-check">✓</div></div>
     </div>
   </div>
 </div>
 
-<!-- WIZARD -->
 <div class="wizard" id="wizard">
   <div class="wiz-top">
     <button class="wiz-back" id="wizBackBtn" onclick="wizPrev()" style="visibility:hidden;">←</button>
@@ -516,7 +516,6 @@
   </div>
 </div>
 
-<!-- ГАЛЕРЕЯ (толық экран) -->
 <div class="gallery-view" id="galleryView">
   <div class="gallery-top">
     <div class="gallery-counter" id="galleryCounter">1 / 1</div>
@@ -539,13 +538,11 @@
 </nav>
 
 <script>
-  /* ===== SUPABASE ===== */
   const SUPABASE_URL = "https://pblpblkudwfblaospqqv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_hNnQVyABYh--Dno1d0vNHQ_ur69Uqpv";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const BUCKET = "property-images";
 
-  /* ===== ТІЛ ЖҮЙЕСІ ===== */
   const I18N = {
     kk: {
       addAd: "+ Жарнама", catSale: "Сату", catNew: "Жаңа ғимараттар", catRent: "Жалға беру",
@@ -622,7 +619,6 @@
       cityAlmaty: "Алматы", cityAstana: "Астана", cityShymkent: "Шымкент",
       cityAktobe: "Ақтөбе", cityKaraganda: "Қарағанды", cityPavlodar: "Павлодар",
       cityUstkamen: "Өскемен", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Қостанай",
-      /* СУРЕТ */
       wizPhotosTitle: "Фотолар",
       wizPhotosHint: "Мүліктің суреттерін қосыңыз (ең көбі 10)",
       wizUploadBtn: "Сурет жүктеу",
@@ -633,7 +629,19 @@
       galleryOf: "сурет",
       uploadError: "Суретті жүктеу қатесі",
       tooManyPhotos: "Ең көбі 10 сурет қосуға болады",
-      photoTooBig: "Сурет тым үлкен (5 МБ-тан аспауы керек)"
+      photoTooBig: "Сурет тым үлкен (5 МБ-тан аспауы керек)",
+      detailTitle: "Хабарландыру",
+      detailRooms: "Бөлме",
+      detailArea: "Ауданы",
+      detailFloor: "Қабат",
+      detailType: "Түрі",
+      detailDescription: "Сипаттама",
+      detailLocation: "Орналасуы",
+      detailNoDesc: "Сипаттама қосылмаған",
+      detailOwner: "Жарнама иесі",
+      detailOpenMap: "Картадан көру",
+      detailMorePhotos: "Барлық суреттер",
+      detailViews: "қаралым"
     },
     ru: {
       addAd: "+ Объявление", catSale: "Продажа", catNew: "Новостройки", catRent: "Аренда",
@@ -720,7 +728,19 @@
       galleryOf: "фото",
       uploadError: "Ошибка загрузки фото",
       tooManyPhotos: "Максимум 10 фото",
-      photoTooBig: "Фото слишком большое (до 5 МБ)"
+      photoTooBig: "Фото слишком большое (до 5 МБ)",
+      detailTitle: "Объявление",
+      detailRooms: "Комнат",
+      detailArea: "Площадь",
+      detailFloor: "Этаж",
+      detailType: "Тип",
+      detailDescription: "Описание",
+      detailLocation: "Расположение",
+      detailNoDesc: "Описание отсутствует",
+      detailOwner: "Владелец объявления",
+      detailOpenMap: "Посмотреть на карте",
+      detailMorePhotos: "Все фото",
+      detailViews: "просмотров"
     },
     en: {
       addAd: "+ Post Ad", catSale: "For Sale", catNew: "New Buildings", catRent: "For Rent",
@@ -807,7 +827,19 @@
       galleryOf: "photos",
       uploadError: "Upload error",
       tooManyPhotos: "Max 10 photos",
-      photoTooBig: "Photo too large (up to 5 MB)"
+      photoTooBig: "Photo too large (up to 5 MB)",
+      detailTitle: "Listing",
+      detailRooms: "Rooms",
+      detailArea: "Area",
+      detailFloor: "Floor",
+      detailType: "Type",
+      detailDescription: "Description",
+      detailLocation: "Location",
+      detailNoDesc: "No description",
+      detailOwner: "Ad owner",
+      detailOpenMap: "View on map",
+      detailMorePhotos: "All photos",
+      detailViews: "views"
     }
   };
 
@@ -818,14 +850,8 @@
   function applyLang(){
     document.documentElement.lang = currentLang;
     document.getElementById("langBtn").textContent = currentLang.toUpperCase();
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const val = t(el.dataset.i18n);
-      if(val) el.textContent = val;
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-      const val = t(el.dataset.i18nPlaceholder);
-      if(val) el.placeholder = val;
-    });
+    document.querySelectorAll("[data-i18n]").forEach(el => { const val = t(el.dataset.i18n); if(val) el.textContent = val; });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { const val = t(el.dataset.i18nPlaceholder); if(val) el.placeholder = val; });
     document.querySelectorAll(".lang-option").forEach(o => o.classList.toggle("active", o.dataset.lang === currentLang));
     renderHomeCards();
     if(wizOpen) renderWizardStep();
@@ -841,7 +867,6 @@
   }
   function openLangModal(){ openModal("langModal"); }
 
-  /* ===== ДЕРЕКТЕР ===== */
   const NEWS_DATA = [
     {id:1, icon:"📈", title:"Қазақстанда баспана бағасы қалай өзгерді?", date:"2026 жыл, желтоқсан", titleRu:"Как изменились цены на жильё в Казахстане?", titleEn:"How housing prices changed in Kazakhstan", content:"Соңғы айда Қазақстанның ірі қалаларында пәтер бағасы орта есеппен 2-3%-ға өсті. Алматы мен Астанада жаңа тұрғын үй кешендеріне сұраныс жоғары.\n\nСарапшылардың пішінше, 2027 жылы ипотекалық бағдарламалардың кеңеюіне байланысты баспана бағасы тұрақты өсуі мүмкін.\n\nСатып алушыларға кеңес: бағаны салыстырып, бірнеше нұсқаны қарап шығу керек."},
     {id:2, icon:"🏗️", title:"Жаңа тұрғын үй кешендері: неге назар аудару керек?", date:"2026 жыл, қараша", titleRu:"Новостройки: на что обратить внимание?", titleEn:"New buildings: what to pay attention to?", content:"Жаңа ғимараттардан пәтер сатып алу — тиімді инвестиция. Бірақ мердігердің сенімділігін тексеру маңызды.\n\nҚұрылыс рұқсаты, жобалық құжаттама, мердігердің бұрынғы нысандары — мұның бәрін тексеріп алыңыз.\n\nQamqor Home-да «Жаңа ғимараттар» бөлімі жақын арада іске қосылады."},
@@ -920,14 +945,10 @@
     }}
   };
 
-  const CITY_KEYS = {
-    "Алматы":"cityAlmaty","Астана":"cityAstana","Шымкент":"cityShymkent",
-    "Ақтөбе":"cityAktobe","Қарағанды":"cityKaraganda","Павлодар":"cityPavlodar",
-    "Өскемен":"cityUstkamen","Семей":"citySemey","Атырау":"cityAtyrau","Қостанай":"cityKostanay"
-  };
+  const CITY_KEYS = { "Алматы":"cityAlmaty","Астана":"cityAstana","Шымкент":"cityShymkent","Ақтөбе":"cityAktobe","Қарағанды":"cityKaraganda","Павлодар":"cityPavlodar","Өскемен":"cityUstkamen","Семей":"citySemey","Атырау":"cityAtyrau","Қостанай":"cityKostanay" };
   function cityLabel(c){ return CITY_KEYS[c] ? t(CITY_KEYS[c]) : c; }
 
-  /* ===== WIZARD STATE ===== */
+  /* ===== STATE ===== */
   let wizOpen = false;
   let wizStep = 0;
   const WIZ_TOTAL = 8;
@@ -941,7 +962,7 @@
       price: "", rooms: "", area: "", floor: "", floors: "",
       desc: "", phone: currentUser ? currentUser.phone : "",
       lat: null, lng: null, rentPeriod: "monthly",
-      images: []  /* Сурет URL-дері */
+      images: []
     };
     wizSearchTerm = "";
   }
@@ -959,13 +980,10 @@
     wizOpen = false;
     document.getElementById("wizard").classList.remove("open");
     document.body.style.overflow = "";
-    /* Картаны тазалау */
     if(wizMap){ try{ wizMap.remove(); }catch(e){} wizMap = null; wizMarker = null; }
   }
 
-  function wizPrev(){
-    if(wizStep > 0){ saveCurrentStepInputs(); wizStep--; wizSearchTerm=""; renderWizardStep(); }
-  }
+  function wizPrev(){ if(wizStep > 0){ saveCurrentStepInputs(); wizStep--; wizSearchTerm=""; renderWizardStep(); } }
   function wizNext(){
     saveCurrentStepInputs();
     if(!wizValidateStep()) return;
@@ -977,10 +995,8 @@
     if(wizStep === 0){ if(!wizData.deal){ alert(t("wizChooseDeal")); return false; } }
     if(wizStep === 1){ if(!wizData.type){ alert(t("wizChooseType")); return false; } }
     if(wizStep === 2){ if(!wizData.city){ alert(t("wizChooseCity")); return false; } }
-    if(wizStep === 6){ /* Фото */
-      if(!wizData.images || !wizData.images.length){ alert(t("wizPhotoRequired")); return false; }
-    }
-    if(wizStep === 7){ /* Баға */
+    if(wizStep === 6){ if(!wizData.images || !wizData.images.length){ alert(t("wizPhotoRequired")); return false; } }
+    if(wizStep === 7){
       if(!wizData.price){ alert(t("wizRequired")); return false; }
       if(!wizData.phone){ alert(t("wizRequired")); return false; }
     }
@@ -1017,20 +1033,15 @@
 
     if(wizStep === 1){
       const types = [
-        {k:"Пәтер", l:t("wizApt")},
-        {k:"Үй", l:t("wizHouseBtn")},
-        {k:"Гараж", l:t("wizGarage")},
-        {k:"Жер учаскесі", l:t("wizPlot")},
-        {k:"Коммерциялық ғимарат", l:t("wizCommercial")},
-        {k:"Бизнес", l:t("wizBusiness")},
+        {k:"Пәтер", l:t("wizApt")}, {k:"Үй", l:t("wizHouseBtn")},
+        {k:"Гараж", l:t("wizGarage")}, {k:"Жер учаскесі", l:t("wizPlot")},
+        {k:"Коммерциялық ғимарат", l:t("wizCommercial")}, {k:"Бизнес", l:t("wizBusiness")},
         {k:"Қойма/Зауыт", l:t("wizFactory")}
       ];
       body.innerHTML = `
         <div class="wiz-title">${t("wizPost")}</div>
         <div class="wiz-subtitle">${t("wizNewAd")}</div>
-        <div class="wiz-chips">
-          ${types.map(x => `<div class="wiz-chip ${wizData.type===x.k?'active':''}" onclick="wizPickType('${x.k}')">${x.l}</div>`).join("")}
-        </div>
+        <div class="wiz-chips">${types.map(x => `<div class="wiz-chip ${wizData.type===x.k?'active':''}" onclick="wizPickType('${x.k}')">${x.l}</div>`).join("")}</div>
       `;
       return;
     }
@@ -1040,10 +1051,7 @@
       const filtered = cities.filter(c => cityLabel(c).toLowerCase().includes(wizSearchTerm.toLowerCase()));
       body.innerHTML = `
         <div class="wiz-title">${t("wizChooseCity")}</div>
-        <div class="wiz-search">
-          <span class="wiz-search-icon">🔍</span>
-          <input type="text" id="wizSearchInput" placeholder="${t("wizSearchCity")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
-        </div>
+        <div class="wiz-search"><span class="wiz-search-icon">🔍</span><input type="text" id="wizSearchInput" placeholder="${t("wizSearchCity")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)"></div>
         <div style="font-size:12.5px;color:#8496b0;margin-bottom:8px;font-weight:600;">${t("wizPopularCities")}</div>
         ${filtered.map(c => `<div class="wiz-list-item" onclick="wizPickCity('${c}')"><span class="name">${cityLabel(c)}</span><span class="arrow">›</span></div>`).join("")}
       `;
@@ -1055,10 +1063,7 @@
       const filtered = districts.filter(d => d.toLowerCase().includes(wizSearchTerm.toLowerCase()));
       body.innerHTML = `
         <div class="wiz-title">${t("wizChooseDistrict")}</div>
-        <div class="wiz-search">
-          <span class="wiz-search-icon">🔍</span>
-          <input type="text" id="wizSearchInput" placeholder="${t("wizSearchDistrict")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
-        </div>
+        <div class="wiz-search"><span class="wiz-search-icon">🔍</span><input type="text" id="wizSearchInput" placeholder="${t("wizSearchDistrict")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)"></div>
         ${filtered.map(d => `<div class="wiz-list-item" onclick="wizPickDistrict('${d}')"><span class="name">${d}</span><span class="arrow">›</span></div>`).join("")}
         <button class="wiz-skip-btn" onclick="wizPickDistrict('')">${t("wizSkipDistrict")}</button>
       `;
@@ -1071,10 +1076,7 @@
       const filtered = micros.filter(m => m.toLowerCase().includes(wizSearchTerm.toLowerCase()));
       body.innerHTML = `
         <div class="wiz-title">${t("wizChooseMicro")}</div>
-        <div class="wiz-search">
-          <span class="wiz-search-icon">🔍</span>
-          <input type="text" id="wizSearchInput" placeholder="${t("wizSearchMicro")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
-        </div>
+        <div class="wiz-search"><span class="wiz-search-icon">🔍</span><input type="text" id="wizSearchInput" placeholder="${t("wizSearchMicro")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)"></div>
         ${filtered.map(m => `<div class="wiz-list-item" onclick="wizPickMicro('${m}')"><span class="name">${m}</span><span class="arrow">›</span></div>`).join("")}
         <button class="wiz-skip-btn" onclick="wizPickMicro('')">${t("wizSkipMicro")}</button>
       `;
@@ -1084,36 +1086,15 @@
     if(wizStep === 5){
       body.innerHTML = `
         <div class="wiz-title">${t("wizChooseAddress")}</div>
-        <div class="wiz-addr-row" onclick="wizGotoStep(2)">
-          <div class="label">${t("wizCity")} <span class="req">*</span></div>
-          <div class="value ${wizData.city?'filled':''}">${wizData.city ? cityLabel(wizData.city) : "—"} <span class="arrow">›</span></div>
-        </div>
-        <div class="wiz-addr-row" onclick="wizGotoStep(3)">
-          <div class="label">${t("wizDistrict")}</div>
-          <div class="value ${wizData.district?'filled':''}">${wizData.district || "—"} <span class="arrow">›</span></div>
-        </div>
-        <div class="wiz-addr-row" onclick="wizGotoStep(4)">
-          <div class="label">${t("wizMicro")}</div>
-          <div class="value ${wizData.micro?'filled':''}">${wizData.micro || "—"} <span class="arrow">›</span></div>
-        </div>
+        <div class="wiz-addr-row" onclick="wizGotoStep(2)"><div class="label">${t("wizCity")} <span class="req">*</span></div><div class="value ${wizData.city?'filled':''}">${wizData.city ? cityLabel(wizData.city) : "—"} <span class="arrow">›</span></div></div>
+        <div class="wiz-addr-row" onclick="wizGotoStep(3)"><div class="label">${t("wizDistrict")}</div><div class="value ${wizData.district?'filled':''}">${wizData.district || "—"} <span class="arrow">›</span></div></div>
+        <div class="wiz-addr-row" onclick="wizGotoStep(4)"><div class="label">${t("wizMicro")}</div><div class="value ${wizData.micro?'filled':''}">${wizData.micro || "—"} <span class="arrow">›</span></div></div>
         <div class="wiz-input-row">
-          <div class="wiz-input-col">
-            <label>${t("wizStreet")} <span class="req">*</span></label>
-            <input type="text" id="wizStreetInput" value="${esc(wizData.street || wizData.micro || '')}" placeholder="${t("wizStreet")}">
-          </div>
-          <div class="wiz-input-col" style="max-width:130px;">
-            <label>${t("wizHouseNum")} <span class="req">*</span></label>
-            <input type="text" id="wizHouseInput" value="${esc(wizData.house)}" placeholder="5">
-          </div>
+          <div class="wiz-input-col"><label>${t("wizStreet")} <span class="req">*</span></label><input type="text" id="wizStreetInput" value="${esc(wizData.street || wizData.micro || '')}" placeholder="${t("wizStreet")}"></div>
+          <div class="wiz-input-col" style="max-width:130px;"><label>${t("wizHouseNum")} <span class="req">*</span></label><input type="text" id="wizHouseInput" value="${esc(wizData.house)}" placeholder="5"></div>
         </div>
-        <div class="wiz-check-row" onclick="toggleHideHouse()">
-          <span>${t("wizHideHouse")}</span>
-          <input type="checkbox" ${wizData.hideHouse?'checked':''} onclick="event.stopPropagation()" onchange="toggleHideHouse()">
-        </div>
-        <div class="wiz-field">
-          <label>${t("wizLandmark")}</label>
-          <input type="text" id="wizLandmarkInput" value="${esc(wizData.landmark)}" placeholder="${t("wizNearby")}">
-        </div>
+        <div class="wiz-check-row" onclick="toggleHideHouse()"><span>${t("wizHideHouse")}</span><input type="checkbox" ${wizData.hideHouse?'checked':''} onclick="event.stopPropagation()" onchange="toggleHideHouse()"></div>
+        <div class="wiz-field"><label>${t("wizLandmark")}</label><input type="text" id="wizLandmarkInput" value="${esc(wizData.landmark)}" placeholder="${t("wizNearby")}"></div>
         <div id="wizMap" style="height:220px;border-radius:12px;margin-top:16px;border:1.5px solid #e3e8f0;overflow:hidden;"></div>
         <div class="wiz-loc-badge" id="wizLocNote" style="font-size:12px;color:#5a6b85;margin-top:8px;">📍 ${t("wizMapNote")}: ${wizData.city ? cityLabel(wizData.city) : ""}</div>
       `;
@@ -1121,7 +1102,6 @@
       return;
     }
 
-    /* 6: СУРЕТТЕР (ЖАҢА ҚАДАМ) */
     if(wizStep === 6){
       body.innerHTML = `
         <div class="wiz-title">${t("wizPhotosTitle")}</div>
@@ -1139,14 +1119,10 @@
       return;
     }
 
-    /* 7: Баға + сипаттама */
     if(wizStep === 7){
       body.innerHTML = `
         <div class="wiz-title">${t("wizPriceTitle")}</div>
-        <div class="wiz-field">
-          <label>${t("wizPrice")} <span class="req" style="color:#e74c3c;">*</span></label>
-          <input type="number" id="wizPriceInput" value="${esc(wizData.price)}" placeholder="18500000">
-        </div>
+        <div class="wiz-field"><label>${t("wizPrice")} <span class="req" style="color:#e74c3c;">*</span></label><input type="number" id="wizPriceInput" value="${esc(wizData.price)}" placeholder="18500000"></div>
         <div class="wiz-input-row">
           <div class="wiz-input-col"><label>${t("wizRoomsLabel")}</label><input type="number" id="wizRoomsInput" value="${esc(wizData.rooms)}" placeholder="2"></div>
           <div class="wiz-input-col"><label>${t("wizAreaLabel")}</label><input type="number" id="wizAreaInput" value="${esc(wizData.area)}" placeholder="65"></div>
@@ -1155,14 +1131,8 @@
           <div class="wiz-input-col"><label>${t("wizFloorLabel")}</label><input type="number" id="wizFloorInput" value="${esc(wizData.floor)}" placeholder="5"></div>
           <div class="wiz-input-col"><label>${t("wizFloorsLabel")}</label><input type="number" id="wizFloorsInput" value="${esc(wizData.floors)}" placeholder="9"></div>
         </div>
-        <div class="wiz-field">
-          <label>${t("wizDescLabel")}</label>
-          <textarea id="wizDescInput" rows="4" placeholder="${t("wizDescPh")}">${esc(wizData.desc)}</textarea>
-        </div>
-        <div class="wiz-field">
-          <label>${t("wizPhoneLabel")} <span class="req" style="color:#e74c3c;">*</span></label>
-          <input type="tel" id="wizPhoneInput" value="${esc(wizData.phone)}" placeholder="+7 701 123 45 67">
-        </div>
+        <div class="wiz-field"><label>${t("wizDescLabel")}</label><textarea id="wizDescInput" rows="4" placeholder="${t("wizDescPh")}">${esc(wizData.desc)}</textarea></div>
+        <div class="wiz-field"><label>${t("wizPhoneLabel")} <span class="req" style="color:#e74c3c;">*</span></label><input type="tel" id="wizPhoneInput" value="${esc(wizData.phone)}" placeholder="+7 701 123 45 67"></div>
       `;
       return;
     }
@@ -1170,25 +1140,16 @@
 
   /* ===== СУРЕТ ЖҮКТЕУ ===== */
   const MAX_PHOTOS = 10;
-  const MAX_SIZE = 5 * 1024 * 1024; /* 5 МБ */
+  const MAX_SIZE = 5 * 1024 * 1024;
 
   async function handlePhotoSelect(e){
     const files = Array.from(e.target.files || []);
     if(!files.length) return;
-
-    if(wizData.images.length + files.length > MAX_PHOTOS){
-      alert(t("tooManyPhotos"));
-      return;
-    }
-
+    if(wizData.images.length + files.length > MAX_PHOTOS){ alert(t("tooManyPhotos")); return; }
     const loadingEl = document.getElementById("uploadLoading");
     loadingEl.style.display = "block";
-
     for(const file of files){
-      if(file.size > MAX_SIZE){
-        alert(t("photoTooBig") + ": " + file.name);
-        continue;
-      }
+      if(file.size > MAX_SIZE){ alert(t("photoTooBig") + ": " + file.name); continue; }
       try {
         const url = await uploadPhoto(file);
         if(url) wizData.images.push(url);
@@ -1197,23 +1158,16 @@
         alert(t("uploadError") + ": " + (err.message || ""));
       }
     }
-
     loadingEl.style.display = "none";
     document.getElementById("photoInput").value = "";
     renderPhotoPreview();
   }
 
   async function uploadPhoto(file){
-    /* Уникалды атау */
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
     const fileName = `${currentUser.email.replace(/[^a-z0-9]/gi,"_")}_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
-
-    const { data, error } = await db.storage
-      .from(BUCKET)
-      .upload(fileName, file, { cacheControl: "3600", upsert: false });
-
+    const { data, error } = await db.storage.from(BUCKET).upload(fileName, file, { cacheControl: "3600", upsert: false });
     if(error) throw error;
-
     const { data: urlData } = db.storage.from(BUCKET).getPublicUrl(fileName);
     return urlData.publicUrl;
   }
@@ -1230,13 +1184,8 @@
       </div>
     `).join("");
   }
+  function removePhoto(i){ wizData.images.splice(i, 1); renderPhotoPreview(); }
 
-  function removePhoto(i){
-    wizData.images.splice(i, 1);
-    renderPhotoPreview();
-  }
-
-  /* ===== WIZARD ФУНКЦИЯЛАРЫ ===== */
   function wizGotoStep(n){ saveCurrentStepInputs(); wizStep = n; wizSearchTerm=""; renderWizardStep(); }
   function wizPickDeal(v){ wizData.deal = v; renderWizardStep(); }
   function wizPickType(v){ wizData.type = v; renderWizardStep(); }
@@ -1278,21 +1227,13 @@
     const mapEl = document.getElementById("wizMap");
     if(!mapEl) return;
     if(wizMap){ try{ wizMap.remove(); }catch(e){} wizMap = null; wizMarker = null; }
-
     const center = CITY_COORDS[wizData.city] || [48.0, 67.0];
     wizMap = L.map("wizMap", { zoomControl: true, attributionControl: false }).setView(center, 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(wizMap);
-
     const startPos = (wizData.lat && wizData.lng) ? [wizData.lat, wizData.lng] : center;
     wizMarker = L.marker(startPos, { draggable: true }).addTo(wizMap);
-    wizMarker.on("dragend", function(e){
-      const pos = e.target.getLatLng();
-      wizData.lat = pos.lat; wizData.lng = pos.lng; updateLocNote();
-    });
-    wizMap.on("click", function(e){
-      wizMarker.setLatLng(e.latlng);
-      wizData.lat = e.latlng.lat; wizData.lng = e.latlng.lng; updateLocNote();
-    });
+    wizMarker.on("dragend", function(e){ const pos = e.target.getLatLng(); wizData.lat = pos.lat; wizData.lng = pos.lng; updateLocNote(); });
+    wizMap.on("click", function(e){ wizMarker.setLatLng(e.latlng); wizData.lat = e.latlng.lat; wizData.lng = e.latlng.lng; updateLocNote(); });
     updateLocNote();
     setTimeout(() => { try{ wizMap.invalidateSize(); }catch(e){} }, 250);
   }
@@ -1362,6 +1303,7 @@
   let currentType = "";
   let currentRentPeriod = "monthly";
   let filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
+  let detailPropertyId = null;
 
   function saveUsers(){ try{ localStorage.setItem("qamqor_users", JSON.stringify(users)); }catch(e){} }
   function saveCurrentUser(){ try{
@@ -1370,20 +1312,13 @@
   }catch(e){} }
   function saveChats(){ try{ localStorage.setItem("qamqor_chats", JSON.stringify(chats)); }catch(e){} }
 
-  function esc(v){
-    return String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  }
+  function esc(v){ return String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
   function formatPrice(p, deal){
     if(deal === "jal") return Number(p || 0).toLocaleString("ru-RU") + " " + t("perMonth");
     return Number(p || 0).toLocaleString("ru-RU") + " ₸";
   }
-  function iconFor(type){
-    return type === "Үй" ? "🏡" : type === "Жер учаскесі" ? "🌍" : type === "Коммерциялық ғимарат" ? "🏢" : "🏠";
-  }
-  function formatTime(ts){
-    const d = new Date(ts);
-    return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
-  }
+  function iconFor(type){ return type === "Үй" ? "🏡" : type === "Жер учаскесі" ? "🌍" : type === "Коммерциялық ғимарат" ? "🏢" : "🏠"; }
+  function formatTime(ts){ const d = new Date(ts); return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0"); }
 
   async function loadPropertiesFromDB(){
     const box = document.getElementById("propertyList");
@@ -1399,7 +1334,8 @@
         fav: favIds.has(String(row.id)),
         mine: currentUser ? (row.owner_email === currentUser.email) : false,
         ownerEmail: row.owner_email || "",
-        images: Array.isArray(row.images) ? row.images : []
+        images: Array.isArray(row.images) ? row.images : [],
+        lat: row.lat || null, lng: row.lng || null
       }));
       renderHomeCards();
     } catch(err){
@@ -1417,20 +1353,22 @@
 
     return `
       <div class="card">
-        <div class="card-img" onclick="openGallery('${esc(p.id)}')">
+        <div class="card-img" data-id="${esc(p.id)}" onclick="openDetail(this.dataset.id)">
           ${imgHTML}
           <span class="badge">${esc(p.badge)}</span>
           <button class="fav" data-id="${esc(p.id)}" onclick="event.stopPropagation(); toggleFav(this.dataset.id, this)">${p.fav ? "❤️" : "🤍"}</button>
           ${countBadge}
         </div>
-        <div class="card-body">
+        <div class="card-body" data-id="${esc(p.id)}" onclick="openDetail(this.dataset.id)">
           <div class="card-price">${formatPrice(p.price, p.deal)}</div>
           <div class="card-title">${esc(p.title)}, ${esc(p.city)}</div>
           <div class="card-meta">${esc(p.area || "—")} ${p.rooms ? "· " + esc(p.rooms) + " " + t("rooms") : ""}</div>
           <div class="card-phone">📞 ${esc(p.phone)}</div>
+        </div>
+        <div class="card-body" style="padding-top:0;cursor:default;">
           <div class="card-btn-row">
-            <button class="card-btn call" data-phone="${esc(p.phone)}" onclick="alert('📞 ' + this.dataset.phone)">${t("call")}</button>
-            <button class="card-btn chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)">${t("write")}</button>
+            <button class="card-btn call" data-phone="${esc(p.phone)}" onclick="event.stopPropagation(); alert('📞 ' + this.dataset.phone)">${t("call")}</button>
+            <button class="card-btn chat" data-id="${esc(p.id)}" onclick="event.stopPropagation(); startChat(this.dataset.id)">${t("write")}</button>
           </div>
           ${showDelete ? `<button class="submit-btn" style="background:#e74c3c;margin-top:10px;padding:10px;" data-id="${esc(p.id)}" onclick="deleteAd(this.dataset.id)">${t("delete")}</button>` : ""}
         </div>
@@ -1445,35 +1383,129 @@
     box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
 
-  /* ===== ГАЛЕРЕЯ (толық экран) ===== */
+  /* ===== ХАБАРЛАНДЫРУДЫҢ ТОЛЫҚ БЕТІ ===== */
+  async function openDetail(propId){
+    const p = properties.find(x => String(x.id) === String(propId));
+    if(!p) return;
+    detailPropertyId = propId;
+
+    const detailView = document.getElementById("detailView");
+    const content = document.getElementById("detailContent");
+
+    /* Галерея */
+    let galleryHTML = "";
+    if(p.images && p.images.length){
+      galleryHTML = `<div class="detail-gallery">${p.images.map(url => `<img src="${esc(url)}" alt="" onclick="openGallery('${esc(p.id)}', this.src)">`).join("")}</div>`;
+    } else {
+      galleryHTML = `<div class="detail-gallery-empty">${iconFor(p.type)}</div>`;
+    }
+
+    const favBtn = document.getElementById("detailFavBtn");
+    favBtn.textContent = p.fav ? "❤️" : "🤍";
+
+    content.innerHTML = `
+      ${galleryHTML}
+      <div class="detail-body">
+        <span class="detail-badge">${esc(p.badge)}</span>
+        <div class="detail-price">${formatPrice(p.price, p.deal)}</div>
+        <div class="detail-title">${esc(p.title)}</div>
+        <div class="detail-addr">📍 ${esc(p.address || p.city)}</div>
+
+        <div class="detail-params">
+          ${p.rooms ? `<div class="detail-param"><b>${esc(p.rooms)}</b><span>${t("detailRooms")}</span></div>` : ""}
+          <div class="detail-param"><b>${esc(p.area || "—")}</b><span>${t("detailArea")}</span></div>
+          <div class="detail-param"><b>${esc(p.type)}</b><span>${t("detailType")}</span></div>
+        </div>
+
+        <div class="detail-desc">
+          <h3>${t("detailDescription")}</h3>
+          <p>${p.desc ? esc(p.desc) : `<em style="color:#8496b0;">${t("detailNoDesc")}</em>`}</p>
+        </div>
+
+        <div class="detail-owner">
+          <div class="detail-owner-avatar">${p.ownerEmail ? esc(p.ownerEmail.charAt(0).toUpperCase()) : "👤"}</div>
+          <div style="flex:1;">
+            <div style="font-size:13px;color:#8496b0;font-size:11px;font-weight:600;">${t("detailOwner")}</div>
+            <div style="font-size:14px;font-weight:700;">${p.ownerEmail ? esc(p.ownerEmail.split("@")[0]) : "—"}</div>
+            <div style="font-size:14px;color:#e67e22;font-weight:700;margin-top:2px;">📞 ${esc(p.phone)}</div>
+          </div>
+        </div>
+
+        <div class="detail-map" id="detailMap"></div>
+
+        <div class="detail-actions">
+          <button class="detail-action call" data-phone="${esc(p.phone)}" onclick="alert('📞 ' + this.dataset.phone)">${t("call")}</button>
+          <button class="detail-action chat" data-id="${esc(p.id)}" onclick="startChat(this.dataset.id)">${t("write")}</button>
+        </div>
+      </div>
+    `;
+
+    detailView.classList.add("open");
+    document.body.style.overflow = "hidden";
+    detailView.scrollTop = 0;
+
+    /* Карта */
+    setTimeout(() => initDetailMap(p), 150);
+  }
+
+  let detailMap = null;
+  let detailMarker = null;
+
+  function initDetailMap(p){
+    const mapEl = document.getElementById("detailMap");
+    if(!mapEl) return;
+    if(detailMap){ try{ detailMap.remove(); }catch(e){} detailMap = null; detailMarker = null; }
+
+    const center = (p.lat && p.lng) ? [p.lat, p.lng] : (CITY_COORDS[p.city] || [48.0, 67.0]);
+    detailMap = L.map("detailMap", { zoomControl: true, attributionControl: false }).setView(center, 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(detailMap);
+    detailMarker = L.marker(center).addTo(detailMap);
+    setTimeout(() => { try{ detailMap.invalidateSize(); }catch(e){} }, 250);
+  }
+
+  function closeDetail(){
+    document.getElementById("detailView").classList.remove("open");
+    document.body.style.overflow = "";
+    if(detailMap){ try{ detailMap.remove(); }catch(e){} detailMap = null; detailMarker = null; }
+    detailPropertyId = null;
+  }
+
+  function toggleFavFromDetail(){
+    if(!detailPropertyId) return;
+    const p = properties.find(x => String(x.id) === String(detailPropertyId));
+    if(!p) return;
+    p.fav = !p.fav;
+    document.getElementById("detailFavBtn").textContent = p.fav ? "❤️" : "🤍";
+    if(p.fav) favIds.add(String(p.id)); else favIds.delete(String(p.id));
+    try{ localStorage.setItem("qamqor_favs", JSON.stringify([...favIds])); }catch(e){}
+  }
+
+  /* ===== ГАЛЕРЕЯ ===== */
   let galleryImages = [];
   let galleryIndex = 0;
 
-  function openGallery(propId){
+  function openGallery(propId, currentSrc){
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p || !p.images || !p.images.length) return;
     galleryImages = p.images;
     galleryIndex = 0;
+    if(currentSrc){
+      const idx = galleryImages.indexOf(currentSrc);
+      if(idx >= 0) galleryIndex = idx;
+    }
     document.getElementById("galleryView").classList.add("open");
     document.body.style.overflow = "hidden";
     renderGallery();
   }
 
-  function closeGallery(){
-    document.getElementById("galleryView").classList.remove("open");
-    document.body.style.overflow = "";
-  }
+  function closeGallery(){ document.getElementById("galleryView").classList.remove("open"); document.body.style.overflow = ""; }
 
   function renderGallery(){
     if(!galleryImages.length) return;
     document.getElementById("galleryImg").src = galleryImages[galleryIndex];
     document.getElementById("galleryCounter").textContent = (galleryIndex + 1) + " / " + galleryImages.length + " " + t("galleryOf");
     const thumbs = document.getElementById("galleryThumbs");
-    thumbs.innerHTML = galleryImages.map((url, i) => `
-      <div class="gallery-thumb ${i === galleryIndex ? "active" : ""}" onclick="galleryGo(${i})">
-        <img src="${esc(url)}" alt="">
-      </div>
-    `).join("");
+    thumbs.innerHTML = galleryImages.map((url, i) => `<div class="gallery-thumb ${i === galleryIndex ? "active" : ""}" onclick="galleryGo(${i})"><img src="${esc(url)}" alt=""></div>`).join("");
   }
 
   function galleryNext(){ if(galleryIndex < galleryImages.length - 1){ galleryIndex++; renderGallery(); } }
@@ -1491,15 +1523,11 @@
 
   function openModal(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow="hidden"; }
   function closeModal(id){ document.getElementById(id).classList.remove("open"); document.body.style.overflow=""; }
-
-  function setActiveNav(id){
-    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-    if(id) document.getElementById(id).classList.add("active");
-  }
+  function setActiveNav(id){ document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active")); if(id) document.getElementById(id).classList.add("active"); }
 
   function hideAllViews(){
     document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
-    ["resultsView","favView","cabinetView","newsView","articleView","guideView","valuationView","agentsView","messagesView","chatView","catalogView","rentDurationView"].forEach(id => {
+    ["resultsView","favView","cabinetView","newsView","articleView","guideView","valuationView","agentsView","messagesView","chatView","catalogView","rentDurationView","detailView"].forEach(id => {
       const el = document.getElementById(id);
       if(el) el.classList.remove("open");
     });
@@ -1526,24 +1554,16 @@
 
     const list = document.getElementById("catalogList");
     const items = [
-      { key: "Пәтер", label: t("wizApt") },
-      { key: "Үй", label: t("wizHouseBtn") },
-      { key: "Гараж", label: t("wizGarage") },
-      { key: "Жер учаскесі", label: t("wizPlot") },
-      { key: "Коммерциялық ғимарат", label: t("wizCommercial") },
-      { key: "Бизнес", label: t("wizBusiness") },
+      { key: "Пәтер", label: t("wizApt") }, { key: "Үй", label: t("wizHouseBtn") },
+      { key: "Гараж", label: t("wizGarage") }, { key: "Жер учаскесі", label: t("wizPlot") },
+      { key: "Коммерциялық ғимарат", label: t("wizCommercial") }, { key: "Бизнес", label: t("wizBusiness") },
       { key: "Қойма/Зауыт", label: t("wizFactory") }
     ];
 
     list.innerHTML = items.map(it => {
       const count = properties.filter(p => p.deal === deal && p.type === it.key).length;
       const clickFn = (deal === "jal" && it.key === "Пәтер") ? `openRentDuration('${it.key}')` : `openResults('${it.key}')`;
-      return `
-        <div class="cat-page-item" onclick="${clickFn}">
-          <span class="name">${it.label}</span>
-          <span class="count"><span>${count}</span><span class="arrow">›</span></span>
-        </div>
-      `;
+      return `<div class="cat-page-item" onclick="${clickFn}"><span class="name">${it.label}</span><span class="count"><span>${count}</span><span class="arrow">›</span></span></div>`;
     }).join("");
   }
 
@@ -1555,18 +1575,10 @@
     document.getElementById("cntDaily").textContent = 0;
     document.getElementById("cntHourly").textContent = 0;
   }
-  function closeRentDuration(){
-    document.getElementById("rentDurationView").classList.remove("open");
-    document.getElementById("catalogView").classList.add("open");
-  }
-  function openRentType(period){
-    currentRentPeriod = period;
-    document.getElementById("rentDurationView").classList.remove("open");
-    openResults(currentType);
-  }
+  function closeRentDuration(){ document.getElementById("rentDurationView").classList.remove("open"); document.getElementById("catalogView").classList.add("open"); }
+  function openRentType(period){ currentRentPeriod = period; document.getElementById("rentDurationView").classList.remove("open"); openResults(currentType); }
   function openDailyRent(){
-    hideAllViews();
-    currentDeal = "jal"; currentType = "Пәтер"; currentRentPeriod = "daily";
+    hideAllViews(); currentDeal = "jal"; currentType = "Пәтер"; currentRentPeriod = "daily";
     document.getElementById("rentDurationView").classList.add("open");
     document.body.style.overflow = "hidden";
     document.getElementById("cntMonthly").textContent = properties.filter(p => p.deal === "jal" && p.type === "Пәтер").length;
@@ -1577,11 +1589,7 @@
   function openDeal(deal){
     const list = document.getElementById("dealList");
     const title = document.getElementById("dealTitle");
-    if(deal === "new"){
-      title.textContent = t("catNew");
-      list.innerHTML = '<div class="empty-state">' + t("newBuildingSoon") + '</div>';
-      openModal("dealModal"); return;
-    }
+    if(deal === "new"){ title.textContent = t("catNew"); list.innerHTML = '<div class="empty-state">' + t("newBuildingSoon") + '</div>'; openModal("dealModal"); return; }
     openCatalog(deal);
   }
 
@@ -1728,12 +1736,7 @@
     document.getElementById("articleView").dataset.from = "guide";
   }
 
-  function openValuation(){
-    hideAllViews();
-    document.getElementById("valuationView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    document.getElementById("valuationResult").innerHTML = "";
-  }
+  function openValuation(){ hideAllViews(); document.getElementById("valuationView").classList.add("open"); document.body.style.overflow = "hidden"; document.getElementById("valuationResult").innerHTML = ""; }
   function closeValuation(){ document.getElementById("valuationView").classList.remove("open"); document.body.style.overflow=""; }
 
   function calculateValuation(){
@@ -1743,7 +1746,6 @@
     const floor = parseInt(document.getElementById("vFloor").value) || 5;
     const year = parseInt(document.getElementById("vYear").value) || 2015;
     const condition = parseFloat(document.getElementById("vCondition").value) || 1.0;
-
     const cityPrices = { "Алматы": 650000, "Астана": 580000, "Шымкент": 380000, "Қарағанды": 350000, "Ақтөбе": 330000, "Тараз": 300000 };
     let basePrice = cityPrices[city] || 350000;
     let pricePerM2 = basePrice * condition;
@@ -1754,7 +1756,6 @@
     const total = Math.round(area * pricePerM2 / 100000) * 100000;
     const min = Math.round(total * 0.92 / 100000) * 100000;
     const max = Math.round(total * 1.08 / 100000) * 100000;
-
     document.getElementById("valuationResult").innerHTML = `
       <div class="valuation-result">
         <h2>${t("valTitle")}</h2>
@@ -1778,12 +1779,26 @@
     `).join("");
   }
 
+  /* ===== ХАБАРЛАМАЛАР (Supabase-тегі НАҚТЫ чат) ===== */
+  let dbMessages = [];
+  let activeChatPartner = null; /* { email, name, propertyId, propertyTitle } */
+
   function updateMsgBadge(){
     const badge = document.getElementById("msgBadge");
-    if(!currentUser || !chats.length){ badge.style.display = "none"; return; }
-    const myChats = chats.filter(c => c.userEmail === currentUser.email);
-    const unread = myChats.reduce((sum, c) => sum + (c.unread || 0), 0);
-    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; } else badge.style.display = "none";
+    if(!currentUser){ badge.style.display = "none"; return; }
+    const unread = dbMessages.filter(m => m.receiver_email === currentUser.email && !m.is_read).length;
+    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; }
+    else badge.style.display = "none";
+  }
+
+  async function loadMessagesFromDB(){
+    if(!currentUser) return;
+    try {
+      const { data, error } = await db.from("messages").select("*").order("created_at", { ascending: true });
+      if(error) throw error;
+      dbMessages = data || [];
+      updateMsgBadge();
+    } catch(err){ console.error("Messages load:", err); }
   }
 
   function openMessages(){
@@ -1792,75 +1807,146 @@
     document.getElementById("messagesView").classList.add("open");
     document.body.style.overflow = "hidden";
     setActiveNav("navMsg");
+    loadMessagesFromDB().then(renderMessages);
     renderMessages();
   }
   function closeMessages(){ document.getElementById("messagesView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
 
   function renderMessages(){
     const box = document.getElementById("messagesList");
-    const myChats = chats.filter(c => c.userEmail === currentUser.email).sort((a,b) => b.updatedAt - a.updatedAt);
-    if(!myChats.length){ box.innerHTML = '<div class="empty-state">' + t("noMsgs") + '</div>'; return; }
-    box.innerHTML = myChats.map(c => {
-      const last = c.messages[c.messages.length-1];
-      return `<div class="chat-item" onclick="openChat('${c.id}')"><div class="chat-avatar">${esc(c.propTitle.charAt(0))}</div><div class="chat-info"><div class="chat-name">${esc(c.propTitle)}</div><div class="chat-preview">${last ? esc(last.text) : "—"}</div></div><div class="chat-time">${last ? formatTime(last.time) : ""}</div></div>`;
-    }).join("");
+    if(!dbMessages.length){ box.innerHTML = '<div class="empty-state">' + t("noMsgs") + '</div>'; return; }
+
+    /* Чаттарды топтау (property_id + қарсы тарап бойынша) */
+    const groups = {};
+    dbMessages.forEach(m => {
+      const isMe = m.sender_email === currentUser.email;
+      const partner = isMe ? m.receiver_email : m.sender_email;
+      const key = (m.property_id || "0") + "_" + partner;
+      if(!groups[key]){
+        groups[key] = {
+          partnerEmail: partner,
+          partnerName: isMe ? (m.receiver_email.split("@")[0]) : (m.sender_name || m.sender_email.split("@")[0]),
+          propertyId: m.property_id,
+          propertyTitle: m.property_title || "—",
+          lastMessage: m,
+          lastTime: new Date(m.created_at).getTime(),
+          unread: 0
+        };
+      }
+      if(m.receiver_email === currentUser.email && !m.is_read) groups[key].unread++;
+      const ts = new Date(m.created_at).getTime();
+      if(ts > groups[key].lastTime){
+        groups[key].lastMessage = m;
+        groups[key].lastTime = ts;
+        groups[key].propertyTitle = m.property_title || groups[key].propertyTitle;
+      }
+    });
+
+    const list = Object.values(groups).sort((a,b) => b.lastTime - a.lastTime);
+    box.innerHTML = list.map(g => `
+      <div class="chat-item" onclick="openChat('${g.partnerEmail}', '${g.propertyId}', '${esc(g.propertyTitle).replace(/'/g,"\\'")}')">
+        <div class="chat-avatar">${esc(g.partnerName.charAt(0).toUpperCase())}</div>
+        <div class="chat-info">
+          <div class="chat-name">${esc(g.partnerName)} ${g.unread ? `<span style="background:#e74c3c;color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:4px;">${g.unread}</span>` : ""}</div>
+          <div class="chat-preview">${esc(g.propertyTitle)}</div>
+        </div>
+        <div class="chat-time">${formatTime(g.lastTime)}</div>
+      </div>
+    `).join("");
   }
 
-  function startChat(propId){
+  async function startChat(propId){
     if(!currentUser){ if(confirm(t("confirmLoginChat"))){ openModal("authModal"); switchAuth("login"); } return; }
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
     if(p.ownerEmail === currentUser.email){ alert(t("ownAd")); return; }
+    if(!p.ownerEmail){ alert("Бұл жарнаманың иесінің email-і жоқ."); return; }
 
-    let chat = chats.find(c => String(c.propId) === String(propId) && c.userEmail === currentUser.email);
-    if(!chat){
-      chat = { id: "chat_" + Date.now(), propId: p.id, propTitle: p.title + ", " + p.city, userEmail: currentUser.email, ownerEmail: p.ownerEmail || "owner", messages: [], unread: 0, updatedAt: Date.now() };
-      chats.push(chat); saveChats();
-    }
-    openChat(chat.id);
+    await loadMessagesFromDB();
+    openChat(p.ownerEmail, propId, p.title + ", " + p.city);
   }
 
-  function openChat(chatId){
-    activeChatId = chatId;
-    const chat = chats.find(c => c.id === chatId);
-    if(!chat) return;
-    document.getElementById("chatTitle").textContent = chat.propTitle;
+  async function openChat(partnerEmail, propertyId, propertyTitle){
+    if(!currentUser) return;
+    activeChatPartner = { email: partnerEmail, propertyId: propertyId, propertyTitle: propertyTitle };
+    document.getElementById("chatTitle").textContent = propertyTitle || partnerEmail;
     document.getElementById("messagesView").classList.remove("open");
+    document.getElementById("detailView").classList.remove("open");
     document.getElementById("chatView").classList.add("open");
-    chat.unread = 0;
-    saveChats(); updateMsgBadge(); renderChatMessages();
+    await loadMessagesFromDB();
+    await markMessagesRead();
+    renderChatMessages();
   }
+
+  async function markMessagesRead(){
+    if(!currentUser || !activeChatPartner) return;
+    try {
+      await db.from("messages").update({ is_read: true })
+        .eq("receiver_email", currentUser.email)
+        .eq("sender_email", activeChatPartner.email)
+        .eq("property_id", activeChatPartner.propertyId)
+        .eq("is_read", false);
+      await loadMessagesFromDB();
+    } catch(err){ console.error(err); }
+  }
+
   function closeChat(){
     document.getElementById("chatView").classList.remove("open");
     document.getElementById("messagesView").classList.add("open");
-    activeChatId = null; renderMessages();
+    activeChatPartner = null;
+    renderMessages();
   }
 
   function renderChatMessages(){
-    const chat = chats.find(c => c.id === activeChatId);
     const box = document.getElementById("chatMessages");
-    if(!chat || !chat.messages.length){ box.innerHTML = '<div class="empty-state">' + t("chatGreeting") + '</div>'; return; }
-    box.innerHTML = chat.messages.map(m => `<div class="msg-bubble ${m.me ? "msg-me" : "msg-other"}">${esc(m.text)}<span class="msg-time">${formatTime(m.time)}</span></div>`).join("");
+    if(!activeChatPartner){ box.innerHTML = ""; return; }
+
+    const msgs = dbMessages.filter(m => {
+      const sameProp = String(m.property_id) === String(activeChatPartner.propertyId);
+      const between = (m.sender_email === currentUser.email && m.receiver_email === activeChatPartner.email) ||
+                      (m.receiver_email === currentUser.email && m.sender_email === activeChatPartner.email);
+      return sameProp && between;
+    });
+
+    if(!msgs.length){
+      box.innerHTML = '<div class="empty-state">' + t("chatGreeting") + '</div>';
+      return;
+    }
+
+    box.innerHTML = msgs.map(m => {
+      const isMe = m.sender_email === currentUser.email;
+      return `<div class="msg-bubble ${isMe ? "msg-me" : "msg-other"}">${esc(m.text)}<span class="msg-time">${formatTime(new Date(m.created_at).getTime())}</span></div>`;
+    }).join("");
     box.scrollTop = box.scrollHeight;
   }
 
-  function sendMessage(){
-    if(!activeChatId) return;
+  async function sendMessage(){
+    if(!activeChatPartner || !currentUser) return;
     const input = document.getElementById("chatInput");
     const text = input.value.trim();
     if(!text) return;
-    const chat = chats.find(c => c.id === activeChatId);
-    if(!chat) return;
-    chat.messages.push({text, time: Date.now(), me: true});
-    chat.updatedAt = Date.now();
-    saveChats(); input.value = ""; renderChatMessages();
-    setTimeout(() => {
-      chat.messages.push({ text: t("autoReply"), time: Date.now(), me: false });
-      chat.updatedAt = Date.now(); saveChats();
-      if(activeChatId === chat.id) renderChatMessages();
-    }, 1200);
+
+    try {
+      const { error } = await db.from("messages").insert([{
+        property_id: activeChatPartner.propertyId,
+        property_title: activeChatPartner.propertyTitle,
+        sender_email: currentUser.email,
+        sender_name: currentUser.name,
+        receiver_email: activeChatPartner.email,
+        text: text,
+        is_read: false
+      }]);
+      if(error) throw error;
+      input.value = "";
+      await loadMessagesFromDB();
+      renderChatMessages();
+    } catch(err){
+      console.error(err);
+      alert("Хабарлама жіберу қатесі: " + (err.message || ""));
+    }
   }
 
+  /* ===== АККАУНТ ===== */
   function switchAuth(mode){
     document.getElementById("tabLogin").classList.toggle("active", mode==="login");
     document.getElementById("tabRegister").classList.toggle("active", mode==="register");
@@ -1881,6 +1967,7 @@
     document.getElementById("registerForm").reset();
     alert(t("regSuccess") + name);
     loadPropertiesFromDB();
+    loadMessagesFromDB();
   }
 
   function handleLogin(e){
@@ -1894,6 +1981,7 @@
     document.getElementById("loginForm").reset();
     alert(t("welcome") + user.name + "!");
     loadPropertiesFromDB();
+    loadMessagesFromDB();
   }
 
   function logout(){
@@ -1942,16 +2030,14 @@
   function openAuth(){ closeModal("cabinetView"); openModal("authModal"); switchAuth("login"); }
 
   function tryOpenAd(){
-    if(!currentUser){
-      if(confirm(t("confirmLoginAd"))){ openModal("authModal"); switchAuth("register"); }
-      return;
-    }
+    if(!currentUser){ if(confirm(t("confirmLoginAd"))){ openModal("authModal"); switchAuth("register"); } return; }
     openWizard();
   }
 
   /* Іске қосу */
   applyLang();
   loadPropertiesFromDB();
+  loadMessagesFromDB();
   updateMsgBadge();
 
   window.addEventListener("load", async () => {
@@ -1961,21 +2047,8 @@
     if(!properties.length) await loadPropertiesFromDB();
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
-    currentDeal = p.deal; currentType = p.type;
-    document.getElementById("resultsTitle").textContent = p.type;
-    document.getElementById("resultsView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    renderResults();
-    setTimeout(() => {
-      const cards = document.querySelectorAll("#resultsList .card");
-      let target = null;
-      cards.forEach(c => {
-        const btn = c.querySelector('.card-btn.chat');
-        if(btn && String(btn.dataset.id) === String(propId)) target = c;
-      });
-      if(target) target.scrollIntoView({behavior:"smooth", block:"center"});
-    }, 350);
     window.history.replaceState({}, "", "index.html");
+    openDetail(propId);
   });
 </script>
 </body>
