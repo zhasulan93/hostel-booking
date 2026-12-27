@@ -47,9 +47,11 @@
   @media(min-width:640px){.cards{grid-template-columns:1fr 1fr;}}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(22,33,62,.08);transition:transform .2s;position:relative;}
   .card:active{transform:scale(.98);}
-  .card-img{height:160px;background:linear-gradient(135deg,#dbe4f0,#c5d3e8);display:flex;align-items:center;justify-content:center;font-size:38px;color:#8496b0;position:relative;}
-  .badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2);}
-  .fav{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+  .card-img{height:180px;background:linear-gradient(135deg,#dbe4f0,#c5d3e8);display:flex;align-items:center;justify-content:center;font-size:38px;color:#8496b0;position:relative;overflow:hidden;}
+  .card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2);z-index:2;}
+  .fav{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.92);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:2;}
+  .img-count{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:3px 8px;border-radius:12px;z-index:2;}
   .card-body{padding:12px;}
   .card-price{font-size:17px;font-weight:800;color:#e67e22;margin-bottom:4px;}
   .card-title{font-size:14px;font-weight:700;margin-bottom:3px;color:#16213e;}
@@ -73,13 +75,6 @@
   .modal-title{font-size:17px;font-weight:800;}
   .modal-close{background:#eef1f7;border:none;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:#5a6b85;}
   .modal-body{padding:16px;max-width:640px;margin:0 auto;width:100%;}
-
-  .sub-list{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(22,33,62,.06);margin-bottom:16px;}
-  .sub-item{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f7;cursor:pointer;transition:background .2s;}
-  .sub-item:last-child{border-bottom:none;}
-  .sub-item:active{background:#f9fafc;}
-  .sub-item-name{font-size:15px;font-weight:600;color:#16213e;}
-  .sub-item-count{font-size:13px;color:#8496b0;font-weight:500;}
 
   .form-group{margin-bottom:14px;}
   .form-label{font-size:12.5px;font-weight:700;color:#5a6b85;margin-bottom:6px;display:block;}
@@ -178,6 +173,7 @@
   .lang-check{font-size:18px;color:#f39c12;visibility:hidden;}
   .lang-option.active .lang-check{visibility:visible;}
 
+  /* WIZARD */
   .wizard{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:300;display:none;flex-direction:column;}
   .wizard.open{display:flex;}
   .wiz-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;}
@@ -228,7 +224,6 @@
   .wiz-next:disabled{background:#c5d3e8;box-shadow:none;cursor:not-allowed;}
   .wiz-loc-badge{display:flex;align-items:center;gap:6px;color:#e67e22;font-weight:600;margin-top:8px;}
 
-  /* Каталог беті (Купить / Арендовать) */
   .cat-page-tabs{display:flex;gap:6px;padding:12px 16px;background:#fff;border-bottom:1px solid #eef1f7;}
   .cat-page-tab{flex:1;padding:12px;border-radius:10px;border:none;background:#eef1f7;font-weight:700;font-size:14px;color:#5a6b85;cursor:pointer;}
   .cat-page-tab.active{background:#fff;color:#16213e;box-shadow:0 2px 8px rgba(22,33,62,.08);}
@@ -238,6 +233,36 @@
   .cat-page-item .name{font-size:15px;color:#16213e;font-weight:500;}
   .cat-page-item .count{font-size:14px;color:#8496b0;font-weight:500;display:flex;align-items:center;gap:8px;}
   .cat-page-item .arrow{color:#c5d3e8;font-size:16px;}
+
+  /* ===== СУРЕТ ЖҮКТЕУ UI ===== */
+  .upload-zone{border:2px dashed #c5d3e8;border-radius:12px;padding:24px 16px;text-align:center;cursor:pointer;transition:all .2s;background:#f9fafc;}
+  .upload-zone:active{background:#eef1f7;}
+  .upload-zone.drag{border-color:#2c7be5;background:#dbeafe;}
+  .upload-icon{font-size:36px;margin-bottom:8px;}
+  .upload-text{font-size:14px;font-weight:600;color:#2c7be5;}
+  .upload-hint{font-size:11.5px;color:#8496b0;margin-top:4px;}
+  .upload-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+  .upload-item{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eef1f7;}
+  .upload-item img{width:100%;height:100%;object-fit:cover;}
+  .upload-item .rm{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .upload-item .main-tag{position:absolute;bottom:4px;left:4px;background:#f39c12;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;}
+  .upload-loading{font-size:12px;color:#2c7be5;margin-top:8px;text-align:center;}
+
+  /* Карточка суретін толық экранда көру (галерея) */
+  .gallery-view{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:400;display:none;flex-direction:column;}
+  .gallery-view.open{display:flex;}
+  .gallery-top{display:flex;justify-content:space-between;align-items:center;padding:16px;color:#fff;}
+  .gallery-close{background:rgba(255,255,255,.15);border:none;width:38px;height:38px;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;}
+  .gallery-counter{font-size:14px;font-weight:600;}
+  .gallery-body{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .gallery-body img{max-width:100%;max-height:100%;object-fit:contain;}
+  .gallery-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;width:44px;height:44px;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;}
+  .gallery-prev{left:12px;}
+  .gallery-next{right:12px;}
+  .gallery-thumbs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:#000;}
+  .gallery-thumb{width:56px;height:56px;border-radius:8px;overflow:hidden;flex-shrink:0;opacity:.5;cursor:pointer;border:2px solid transparent;}
+  .gallery-thumb.active{opacity:1;border-color:#f39c12;}
+  .gallery-thumb img{width:100%;height:100%;object-fit:cover;}
 </style>
 </head>
 <body>
@@ -279,7 +304,6 @@
   <div class="footer">Qamqor Home © 2026</div>
 </main>
 
-<!-- Каталог беті -->
 <div class="results-view" id="catalogView">
   <div class="results-header">
     <button class="back-btn" onclick="closeCatalog()">←</button>
@@ -292,7 +316,6 @@
   <div class="cat-page-list" id="catalogList"></div>
 </div>
 
-<!-- Жалға беру (ұзақ мерзім) таңдауы -->
 <div class="results-view" id="rentDurationView">
   <div class="results-header">
     <button class="back-btn" onclick="closeRentDuration()">←</button>
@@ -480,6 +503,7 @@
   </div>
 </div>
 
+<!-- WIZARD -->
 <div class="wizard" id="wizard">
   <div class="wiz-top">
     <button class="wiz-back" id="wizBackBtn" onclick="wizPrev()" style="visibility:hidden;">←</button>
@@ -490,6 +514,20 @@
   <div class="wiz-footer" id="wizFooter">
     <button class="wiz-next" id="wizNextBtn" onclick="wizNext()">Далее</button>
   </div>
+</div>
+
+<!-- ГАЛЕРЕЯ (толық экран) -->
+<div class="gallery-view" id="galleryView">
+  <div class="gallery-top">
+    <div class="gallery-counter" id="galleryCounter">1 / 1</div>
+    <button class="gallery-close" onclick="closeGallery()">✕</button>
+  </div>
+  <div class="gallery-body">
+    <button class="gallery-nav gallery-prev" onclick="galleryPrev()">‹</button>
+    <img id="galleryImg" src="" alt="">
+    <button class="gallery-nav gallery-next" onclick="galleryNext()">›</button>
+  </div>
+  <div class="gallery-thumbs" id="galleryThumbs"></div>
 </div>
 
 <nav class="bottom-nav">
@@ -505,6 +543,7 @@
   const SUPABASE_URL = "https://pblpblkudwfblaospqqv.supabase.co";
   const SUPABASE_KEY = "sb_publishable_hNnQVyABYh--Dno1d0vNHQ_ur69Uqpv";
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const BUCKET = "property-images";
 
   /* ===== ТІЛ ЖҮЙЕСІ ===== */
   const I18N = {
@@ -580,10 +619,21 @@
       rentMonthly: "Айлық", rentDaily: "Тәуліктік", rentHourly: "Сағаттық",
       perDay: "₸/тәул.", perHour: "₸/сағ",
       catalogTitle: "Каталог", catalogBuy: "Сату", catalogRent: "Жалға беру",
-      /* Қалалар */
       cityAlmaty: "Алматы", cityAstana: "Астана", cityShymkent: "Шымкент",
       cityAktobe: "Ақтөбе", cityKaraganda: "Қарағанды", cityPavlodar: "Павлодар",
-      cityUstkamen: "Өскемен", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Қостанай"
+      cityUstkamen: "Өскемен", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Қостанай",
+      /* СУРЕТ */
+      wizPhotosTitle: "Фотолар",
+      wizPhotosHint: "Мүліктің суреттерін қосыңыз (ең көбі 10)",
+      wizUploadBtn: "Сурет жүктеу",
+      wizUploadHint: "JPG, PNG · 5 МБ-қа дейін",
+      wizMainTag: "Негізгі",
+      wizUploading: "Жүктелуде...",
+      wizPhotoRequired: "Кем дегенде 1 сурет қосыңыз",
+      galleryOf: "сурет",
+      uploadError: "Суретті жүктеу қатесі",
+      tooManyPhotos: "Ең көбі 10 сурет қосуға болады",
+      photoTooBig: "Сурет тым үлкен (5 МБ-тан аспауы керек)"
     },
     ru: {
       addAd: "+ Объявление", catSale: "Продажа", catNew: "Новостройки", catRent: "Аренда",
@@ -659,7 +709,18 @@
       catalogTitle: "Каталог", catalogBuy: "Купить", catalogRent: "Арендовать",
       cityAlmaty: "Алматы", cityAstana: "Астана", cityShymkent: "Шымкент",
       cityAktobe: "Актобе", cityKaraganda: "Караганда", cityPavlodar: "Павлодар",
-      cityUstkamen: "Усть-Каменогорск", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Костанай"
+      cityUstkamen: "Усть-Каменогорск", citySemey: "Семей", cityAtyrau: "Атырау", cityKostanay: "Костанай",
+      wizPhotosTitle: "Фотографии",
+      wizPhotosHint: "Добавьте фото недвижимости (максимум 10)",
+      wizUploadBtn: "Загрузить фото",
+      wizUploadHint: "JPG, PNG · до 5 МБ",
+      wizMainTag: "Главное",
+      wizUploading: "Загрузка...",
+      wizPhotoRequired: "Добавьте хотя бы 1 фото",
+      galleryOf: "фото",
+      uploadError: "Ошибка загрузки фото",
+      tooManyPhotos: "Максимум 10 фото",
+      photoTooBig: "Фото слишком большое (до 5 МБ)"
     },
     en: {
       addAd: "+ Post Ad", catSale: "For Sale", catNew: "New Buildings", catRent: "For Rent",
@@ -735,36 +796,37 @@
       catalogTitle: "Catalog", catalogBuy: "Buy", catalogRent: "Rent",
       cityAlmaty: "Almaty", cityAstana: "Astana", cityShymkent: "Shymkent",
       cityAktobe: "Aktobe", cityKaraganda: "Karaganda", cityPavlodar: "Pavlodar",
-      cityUstkamen: "Ust-Kamenogorsk", citySemey: "Semey", cityAtyrau: "Atyrau", cityKostanay: "Kostanay"
+      cityUstkamen: "Ust-Kamenogorsk", citySemey: "Semey", cityAtyrau: "Atyrau", cityKostanay: "Kostanay",
+      wizPhotosTitle: "Photos",
+      wizPhotosHint: "Add property photos (max 10)",
+      wizUploadBtn: "Upload photo",
+      wizUploadHint: "JPG, PNG · up to 5 MB",
+      wizMainTag: "Main",
+      wizUploading: "Uploading...",
+      wizPhotoRequired: "Add at least 1 photo",
+      galleryOf: "photos",
+      uploadError: "Upload error",
+      tooManyPhotos: "Max 10 photos",
+      photoTooBig: "Photo too large (up to 5 MB)"
     }
   };
 
   let currentLang = "kk";
-  try {
-    const saved = localStorage.getItem("qamqor_lang");
-    if(saved && I18N[saved]) currentLang = saved;
-  } catch(e){}
-
-  function t(key){
-    return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.kk[key]) || key;
-  }
+  try { const saved = localStorage.getItem("qamqor_lang"); if(saved && I18N[saved]) currentLang = saved; } catch(e){}
+  function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.kk[key]) || key; }
 
   function applyLang(){
     document.documentElement.lang = currentLang;
     document.getElementById("langBtn").textContent = currentLang.toUpperCase();
     document.querySelectorAll("[data-i18n]").forEach(el => {
-      const key = el.dataset.i18n;
-      const val = t(key);
+      const val = t(el.dataset.i18n);
       if(val) el.textContent = val;
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-      const key = el.dataset.i18nPlaceholder;
-      const val = t(key);
+      const val = t(el.dataset.i18nPlaceholder);
       if(val) el.placeholder = val;
     });
-    document.querySelectorAll(".lang-option").forEach(o => {
-      o.classList.toggle("active", o.dataset.lang === currentLang);
-    });
+    document.querySelectorAll(".lang-option").forEach(o => o.classList.toggle("active", o.dataset.lang === currentLang));
     renderHomeCards();
     if(wizOpen) renderWizardStep();
   }
@@ -777,7 +839,6 @@
     closeModal("langModal");
     alert(t("langTitle") + ": " + lang.toUpperCase());
   }
-
   function openLangModal(){ openModal("langModal"); }
 
   /* ===== ДЕРЕКТЕР ===== */
@@ -806,91 +867,70 @@
     {id:6, name:"Асхат Тоқтаров", city:"Қарағанды", exp:"4 жыл", deals:"60+", phone:"+7 701 666 77 88"}
   ];
 
-  /* ===== ҚАЛАЛАР / АУДАНДАР ===== */
   const CITIES_DATA = {
-    "Алматы": {
-      districts: {
-        "Алатауский р-н": ["мкр Айнабулак-1","мкр Айнабулак-2","мкр Айнабулак-3","мкр Айнабулак-4"],
-        "Алмалинский р-н": ["мкр Тастак-1","мкр Тастак-2","мкр Самал-1","мкр Самал-2"],
-        "Ауэзовский р-н": ["мкр Аксай-1","мкр Аксай-2","мкр Аксай-3","мкр Аксай-4"],
-        "Бостандыкский р-н": ["мкр Орбита-1","мкр Орбита-2","мкр Орбита-3","мкр Орбита-4"],
-        "Жетысуский р-н": ["мкр Кокмайса (Дорожник)","мкр Кемел (Первомайское)","мкр Кокжиек","мкр Кулагер"],
-        "Медеуский р-н": ["мкр Самал-3","мкр Горный Гигант","мкр Кольсай","мкр Думан"],
-        "Наурызбайский р-н": ["мкр Калкаман-1","мкр Калкаман-2","мкр Шугыла","мкр Акжар"],
-        "Турксибский р-н": ["мкр Жулдыз-1","мкр Жулдыз-2","мкр Маяк","мкр Алмасу"]
-      }
-    },
-    "Астана": {
-      districts: {
-        "Алматинский р-н": ["мкр Сарыарка","мкр Мамыр","мкр Коктал-1","мкр Коктал-2"],
-        "Есильский р-н": ["мкр Есиль","мкр Нурсая","мкр Жастар","мкр Акбулак"],
-        "Сарыаркинский р-н": ["мкр Целинный","мкр Молодежный","мкр Караоткель-1","мкр Караоткель-2"],
-        "Байконырский р-н": ["мкр Байконыр","мкр Уркер","мкр Железнодорожный"]
-      }
-    },
-    "Шымкент": {
-      districts: {
-        "Абайский р-н": ["мкр Нуртас","мкр Шапырашты","мкр Карабастау"],
-        "Аль-Фарабийский р-н": ["мкр Самал","мкр Тауке хана","мкр Шымсити"],
-        "Енбекшинский р-н": ["мкр Сайрам","мкр Бозарык","мкр Темирлановка"],
-        "Каратауский р-н": ["мкр Каратау","мкр Аксу","мкр Туран"]
-      }
-    },
-    "Ақтөбе": {
-      districts: {
-        "Алматы р-ны": ["мкр Нур Актобе","мкр Жанаконыс","мкр Астана"],
-        "Астана р-ны": ["мкр Батыс-2","мкр 11-й микрорайон","мкр 12-й микрорайон"]
-      }
-    },
-    "Қарағанды": {
-      districts: {
-        "Алихан Бөкейхан р-ны": ["мкр Степной-1","мкр Степной-2","мкр Восток"],
-        "Қазыбек би р-ны": ["мкр Центральный","мкр Новый город","мкр Юго-Восток"]
-      }
-    },
-    "Павлодар": {
-      districts: {
-        "Орталық р-н": ["мкр Усольский","мкр Сарыарка","мкр Зеленый"],
-        "Солтүстік р-н": ["мкр Северный","мкр Достык","мкр Нурлы"]
-      }
-    },
-    "Өскемен": {
-      districts: {
-        "Октябрь р-ны": ["мкр Новый","мкр Защита","мкр Мирный"],
-        "Әуезов р-ны": ["мкр Ахмирово","мкр КШТ","мкр Стрелка"]
-      }
-    },
-    "Семей": {
-      districts: {
-        "Орталық р-н": ["мкр Центральный","мкр Затон","мкр Восточный"],
-        "Жаңа Семей р-ны": ["мкр Новый","мкр Карагайлы","мкр Жоламан"]
-      }
-    },
-    "Атырау": {
-      districts: {
-        "Орталық р-н": ["мкр Авангард","мкр Жулдыз","мкр Нурсая"],
-        "Авангард р-ны": ["мкр Балыкши","мкр Томарлы","мкр Привокзальный"]
-      }
-    },
-    "Қостанай": {
-      districts: {
-        "Орталық р-н": ["мкр Центральный","мкр Юбилейный","мкр Нариман"],
-        "Емтихан р-ны": ["мкр КЖБИ","мкр Дружба","мкр Аэропорт"]
-      }
-    }
+    "Алматы": { districts: {
+      "Алатауский р-н": ["мкр Айнабулак-1","мкр Айнабулак-2","мкр Айнабулак-3","мкр Айнабулак-4"],
+      "Алмалинский р-н": ["мкр Тастак-1","мкр Тастак-2","мкр Самал-1","мкр Самал-2"],
+      "Ауэзовский р-н": ["мкр Аксай-1","мкр Аксай-2","мкр Аксай-3","мкр Аксай-4"],
+      "Бостандыкский р-н": ["мкр Орбита-1","мкр Орбита-2","мкр Орбита-3","мкр Орбита-4"],
+      "Жетысуский р-н": ["мкр Кокмайса (Дорожник)","мкр Кемел (Первомайское)","мкр Кокжиек","мкр Кулагер"],
+      "Медеуский р-н": ["мкр Самал-3","мкр Горный Гигант","мкр Кольсай","мкр Думан"],
+      "Наурызбайский р-н": ["мкр Калкаман-1","мкр Калкаман-2","мкр Шугыла","мкр Акжар"],
+      "Турксибский р-н": ["мкр Жулдыз-1","мкр Жулдыз-2","мкр Маяк","мкр Алмасу"]
+    }},
+    "Астана": { districts: {
+      "Алматинский р-н": ["мкр Сарыарка","мкр Мамыр","мкр Коктал-1","мкр Коктал-2"],
+      "Есильский р-н": ["мкр Есиль","мкр Нурсая","мкр Жастар","мкр Акбулак"],
+      "Сарыаркинский р-н": ["мкр Целинный","мкр Молодежный","мкр Караоткель-1","мкр Караоткель-2"],
+      "Байконырский р-н": ["мкр Байконыр","мкр Уркер","мкр Железнодорожный"]
+    }},
+    "Шымкент": { districts: {
+      "Абайский р-н": ["мкр Нуртас","мкр Шапырашты","мкр Карабастау"],
+      "Аль-Фарабийский р-н": ["мкр Самал","мкр Тауке хана","мкр Шымсити"],
+      "Енбекшинский р-н": ["мкр Сайрам","мкр Бозарык","мкр Темирлановка"],
+      "Каратауский р-н": ["мкр Каратау","мкр Аксу","мкр Туран"]
+    }},
+    "Ақтөбе": { districts: {
+      "Алматы р-ны": ["мкр Нур Актобе","мкр Жанаконыс","мкр Астана"],
+      "Астана р-ны": ["мкр Батыс-2","мкр 11-й микрорайон","мкр 12-й микрорайон"]
+    }},
+    "Қарағанды": { districts: {
+      "Алихан Бөкейхан р-ны": ["мкр Степной-1","мкр Степной-2","мкр Восток"],
+      "Қазыбек би р-ны": ["мкр Центральный","мкр Новый город","мкр Юго-Восток"]
+    }},
+    "Павлодар": { districts: {
+      "Орталық р-н": ["мкр Усольский","мкр Сарыарка","мкр Зеленый"],
+      "Солтүстік р-н": ["мкр Северный","мкр Достык","мкр Нурлы"]
+    }},
+    "Өскемен": { districts: {
+      "Октябрь р-ны": ["мкр Новый","мкр Защита","мкр Мирный"],
+      "Әуезов р-ны": ["мкр Ахмирово","мкр КШТ","мкр Стрелка"]
+    }},
+    "Семей": { districts: {
+      "Орталық р-н": ["мкр Центральный","мкр Затон","мкр Восточный"],
+      "Жаңа Семей р-ны": ["мкр Новый","мкр Карагайлы","мкр Жоламан"]
+    }},
+    "Атырау": { districts: {
+      "Орталық р-н": ["мкр Авангард","мкр Жулдыз","мкр Нурсая"],
+      "Авангард р-ны": ["мкр Балыкши","мкр Томарлы","мкр Привокзальный"]
+    }},
+    "Қостанай": { districts: {
+      "Орталық р-н": ["мкр Центральный","мкр Юбилейный","мкр Нариман"],
+      "Емтихан р-ны": ["мкр КЖБИ","мкр Дружба","мкр Аэропорт"]
+    }}
   };
 
   const CITY_KEYS = {
-    "Алматы":"cityAlmaty", "Астана":"cityAstana", "Шымкент":"cityShymkent",
-    "Ақтөбе":"cityAktobe", "Қарағанды":"cityKaraganda", "Павлодар":"cityPavlodar",
-    "Өскемен":"cityUstkamen", "Семей":"citySemey", "Атырау":"cityAtyrau", "Қостанай":"cityKostanay"
+    "Алматы":"cityAlmaty","Астана":"cityAstana","Шымкент":"cityShymkent",
+    "Ақтөбе":"cityAktobe","Қарағанды":"cityKaraganda","Павлодар":"cityPavlodar",
+    "Өскемен":"cityUstkamen","Семей":"citySemey","Атырау":"cityAtyrau","Қостанай":"cityKostanay"
   };
   function cityLabel(c){ return CITY_KEYS[c] ? t(CITY_KEYS[c]) : c; }
 
-  /* ===== WIZARD ===== */
+  /* ===== WIZARD STATE ===== */
   let wizOpen = false;
   let wizStep = 0;
-  const WIZ_TOTAL = 7;
+  const WIZ_TOTAL = 8;
   let wizData = {};
   let wizSearchTerm = "";
 
@@ -900,7 +940,8 @@
       street: "", house: "", hideHouse: false, landmark: "",
       price: "", rooms: "", area: "", floor: "", floors: "",
       desc: "", phone: currentUser ? currentUser.phone : "",
-      lat: null, lng: null, rentPeriod: "monthly"
+      lat: null, lng: null, rentPeriod: "monthly",
+      images: []  /* Сурет URL-дері */
     };
     wizSearchTerm = "";
   }
@@ -918,6 +959,8 @@
     wizOpen = false;
     document.getElementById("wizard").classList.remove("open");
     document.body.style.overflow = "";
+    /* Картаны тазалау */
+    if(wizMap){ try{ wizMap.remove(); }catch(e){} wizMap = null; wizMarker = null; }
   }
 
   function wizPrev(){
@@ -934,11 +977,10 @@
     if(wizStep === 0){ if(!wizData.deal){ alert(t("wizChooseDeal")); return false; } }
     if(wizStep === 1){ if(!wizData.type){ alert(t("wizChooseType")); return false; } }
     if(wizStep === 2){ if(!wizData.city){ alert(t("wizChooseCity")); return false; } }
-    if(wizStep === 5){
-      if(!wizData.street){ alert(t("wizRequired")); return false; }
-      if(!wizData.house){ alert(t("wizRequired")); return false; }
+    if(wizStep === 6){ /* Фото */
+      if(!wizData.images || !wizData.images.length){ alert(t("wizPhotoRequired")); return false; }
     }
-    if(wizStep === 6){
+    if(wizStep === 7){ /* Баға */
       if(!wizData.price){ alert(t("wizRequired")); return false; }
       if(!wizData.phone){ alert(t("wizRequired")); return false; }
     }
@@ -960,7 +1002,6 @@
     const nextBtn = document.getElementById("wizNextBtn");
     nextBtn.textContent = wizStep === WIZ_TOTAL - 1 ? t("wizPublish") : t("wizNext");
 
-    /* 0: Мәміле */
     if(wizStep === 0){
       body.innerHTML = `
         <div class="wiz-title">${t("wizPost")}</div>
@@ -974,7 +1015,6 @@
       return;
     }
 
-    /* 1: Мүлік түрі */
     if(wizStep === 1){
       const types = [
         {k:"Пәтер", l:t("wizApt")},
@@ -995,7 +1035,6 @@
       return;
     }
 
-    /* 2: Қала */
     if(wizStep === 2){
       const cities = Object.keys(CITIES_DATA);
       const filtered = cities.filter(c => cityLabel(c).toLowerCase().includes(wizSearchTerm.toLowerCase()));
@@ -1006,17 +1045,11 @@
           <input type="text" id="wizSearchInput" placeholder="${t("wizSearchCity")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
         </div>
         <div style="font-size:12.5px;color:#8496b0;margin-bottom:8px;font-weight:600;">${t("wizPopularCities")}</div>
-        ${filtered.map(c => `
-          <div class="wiz-list-item" onclick="wizPickCity('${c}')">
-            <span class="name">${cityLabel(c)}</span>
-            <span class="arrow">›</span>
-          </div>
-        `).join("")}
+        ${filtered.map(c => `<div class="wiz-list-item" onclick="wizPickCity('${c}')"><span class="name">${cityLabel(c)}</span><span class="arrow">›</span></div>`).join("")}
       `;
       return;
     }
 
-    /* 3: Аудан */
     if(wizStep === 3){
       const districts = Object.keys((CITIES_DATA[wizData.city] && CITIES_DATA[wizData.city].districts) || {});
       const filtered = districts.filter(d => d.toLowerCase().includes(wizSearchTerm.toLowerCase()));
@@ -1026,18 +1059,12 @@
           <span class="wiz-search-icon">🔍</span>
           <input type="text" id="wizSearchInput" placeholder="${t("wizSearchDistrict")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
         </div>
-        ${filtered.map(d => `
-          <div class="wiz-list-item" onclick="wizPickDistrict('${d}')">
-            <span class="name">${d}</span>
-            <span class="arrow">›</span>
-          </div>
-        `).join("")}
+        ${filtered.map(d => `<div class="wiz-list-item" onclick="wizPickDistrict('${d}')"><span class="name">${d}</span><span class="arrow">›</span></div>`).join("")}
         <button class="wiz-skip-btn" onclick="wizPickDistrict('')">${t("wizSkipDistrict")}</button>
       `;
       return;
     }
 
-    /* 4: Шағын аудан */
     if(wizStep === 4){
       const dObj = CITIES_DATA[wizData.city] && CITIES_DATA[wizData.city].districts;
       const micros = (dObj && wizData.district && dObj[wizData.district]) ? dObj[wizData.district] : [];
@@ -1048,18 +1075,12 @@
           <span class="wiz-search-icon">🔍</span>
           <input type="text" id="wizSearchInput" placeholder="${t("wizSearchMicro")}" value="${esc(wizSearchTerm)}" oninput="wizSearch(this.value)">
         </div>
-        ${filtered.map(m => `
-          <div class="wiz-list-item" onclick="wizPickMicro('${m}')">
-            <span class="name">${m}</span>
-            <span class="arrow">›</span>
-          </div>
-        `).join("")}
+        ${filtered.map(m => `<div class="wiz-list-item" onclick="wizPickMicro('${m}')"><span class="name">${m}</span><span class="arrow">›</span></div>`).join("")}
         <button class="wiz-skip-btn" onclick="wizPickMicro('')">${t("wizSkipMicro")}</button>
       `;
       return;
     }
 
-    /* 5: Мекенжай + КАРТА */
     if(wizStep === 5){
       body.innerHTML = `
         <div class="wiz-title">${t("wizChooseAddress")}</div>
@@ -1100,8 +1121,26 @@
       return;
     }
 
-    /* 6: Баға + сипаттама */
+    /* 6: СУРЕТТЕР (ЖАҢА ҚАДАМ) */
     if(wizStep === 6){
+      body.innerHTML = `
+        <div class="wiz-title">${t("wizPhotosTitle")}</div>
+        <div class="wiz-subtitle">${t("wizPhotosHint")}</div>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">${t("wizUploadBtn")}</div>
+          <div class="upload-hint">${t("wizUploadHint")}</div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoSelect(event)">
+        <div id="uploadLoading" class="upload-loading" style="display:none;">⏳ ${t("wizUploading")}</div>
+        <div class="upload-preview" id="uploadPreview"></div>
+      `;
+      renderPhotoPreview();
+      return;
+    }
+
+    /* 7: Баға + сипаттама */
+    if(wizStep === 7){
       body.innerHTML = `
         <div class="wiz-title">${t("wizPriceTitle")}</div>
         <div class="wiz-field">
@@ -1129,6 +1168,75 @@
     }
   }
 
+  /* ===== СУРЕТ ЖҮКТЕУ ===== */
+  const MAX_PHOTOS = 10;
+  const MAX_SIZE = 5 * 1024 * 1024; /* 5 МБ */
+
+  async function handlePhotoSelect(e){
+    const files = Array.from(e.target.files || []);
+    if(!files.length) return;
+
+    if(wizData.images.length + files.length > MAX_PHOTOS){
+      alert(t("tooManyPhotos"));
+      return;
+    }
+
+    const loadingEl = document.getElementById("uploadLoading");
+    loadingEl.style.display = "block";
+
+    for(const file of files){
+      if(file.size > MAX_SIZE){
+        alert(t("photoTooBig") + ": " + file.name);
+        continue;
+      }
+      try {
+        const url = await uploadPhoto(file);
+        if(url) wizData.images.push(url);
+      } catch(err){
+        console.error(err);
+        alert(t("uploadError") + ": " + (err.message || ""));
+      }
+    }
+
+    loadingEl.style.display = "none";
+    document.getElementById("photoInput").value = "";
+    renderPhotoPreview();
+  }
+
+  async function uploadPhoto(file){
+    /* Уникалды атау */
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const fileName = `${currentUser.email.replace(/[^a-z0-9]/gi,"_")}_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+
+    const { data, error } = await db.storage
+      .from(BUCKET)
+      .upload(fileName, file, { cacheControl: "3600", upsert: false });
+
+    if(error) throw error;
+
+    const { data: urlData } = db.storage.from(BUCKET).getPublicUrl(fileName);
+    return urlData.publicUrl;
+  }
+
+  function renderPhotoPreview(){
+    const box = document.getElementById("uploadPreview");
+    if(!box) return;
+    if(!wizData.images.length){ box.innerHTML = ""; return; }
+    box.innerHTML = wizData.images.map((url, i) => `
+      <div class="upload-item">
+        <img src="${esc(url)}" alt="">
+        <button class="rm" onclick="removePhoto(${i})">✕</button>
+        ${i === 0 ? `<div class="main-tag">${t("wizMainTag")}</div>` : ""}
+      </div>
+    `).join("");
+  }
+
+  function removePhoto(i){
+    wizData.images.splice(i, 1);
+    renderPhotoPreview();
+  }
+
+  /* ===== WIZARD ФУНКЦИЯЛАРЫ ===== */
   function wizGotoStep(n){ saveCurrentStepInputs(); wizStep = n; wizSearchTerm=""; renderWizardStep(); }
   function wizPickDeal(v){ wizData.deal = v; renderWizardStep(); }
   function wizPickType(v){ wizData.type = v; renderWizardStep(); }
@@ -1144,7 +1252,7 @@
       const h = document.getElementById("wizHouseInput"); if(h) wizData.house = h.value.trim();
       const l = document.getElementById("wizLandmarkInput"); if(l) wizData.landmark = l.value.trim();
     }
-    if(wizStep === 6){
+    if(wizStep === 7){
       const p = document.getElementById("wizPriceInput"); if(p) wizData.price = p.value.trim();
       const r = document.getElementById("wizRoomsInput"); if(r) wizData.rooms = r.value.trim();
       const a = document.getElementById("wizAreaInput"); if(a) wizData.area = a.value.trim();
@@ -1158,50 +1266,33 @@
   /* ===== WIZARD КАРТАСЫ ===== */
   let wizMap = null;
   let wizMarker = null;
-
   const CITY_COORDS = {
-    "Алматы": [43.238949, 76.889709],
-    "Астана": [51.169392, 71.449074],
-    "Шымкент": [42.341684, 69.590100],
-    "Ақтөбе": [50.283933, 57.166978],
-    "Қарағанды": [49.804683, 73.109382],
-    "Павлодар": [52.287303, 76.967402],
-    "Өскемен": [49.948333, 82.628333],
-    "Семей": [50.411111, 80.227500],
-    "Атырау": [47.116667, 51.883333],
-    "Қостанай": [53.214444, 63.624444]
+    "Алматы": [43.238949, 76.889709], "Астана": [51.169392, 71.449074],
+    "Шымкент": [42.341684, 69.590100], "Ақтөбе": [50.283933, 57.166978],
+    "Қарағанды": [49.804683, 73.109382], "Павлодар": [52.287303, 76.967402],
+    "Өскемен": [49.948333, 82.628333], "Семей": [50.411111, 80.227500],
+    "Атырау": [47.116667, 51.883333], "Қостанай": [53.214444, 63.624444]
   };
 
   function initWizMap(){
     const mapEl = document.getElementById("wizMap");
     if(!mapEl) return;
-
     if(wizMap){ try{ wizMap.remove(); }catch(e){} wizMap = null; wizMarker = null; }
 
     const center = CITY_COORDS[wizData.city] || [48.0, 67.0];
     wizMap = L.map("wizMap", { zoomControl: true, attributionControl: false }).setView(center, 12);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19
-    }).addTo(wizMap);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(wizMap);
 
     const startPos = (wizData.lat && wizData.lng) ? [wizData.lat, wizData.lng] : center;
     wizMarker = L.marker(startPos, { draggable: true }).addTo(wizMap);
-
     wizMarker.on("dragend", function(e){
       const pos = e.target.getLatLng();
-      wizData.lat = pos.lat;
-      wizData.lng = pos.lng;
-      updateLocNote();
+      wizData.lat = pos.lat; wizData.lng = pos.lng; updateLocNote();
     });
-
     wizMap.on("click", function(e){
       wizMarker.setLatLng(e.latlng);
-      wizData.lat = e.latlng.lat;
-      wizData.lng = e.latlng.lng;
-      updateLocNote();
+      wizData.lat = e.latlng.lat; wizData.lng = e.latlng.lng; updateLocNote();
     });
-
     updateLocNote();
     setTimeout(() => { try{ wizMap.invalidateSize(); }catch(e){} }, 250);
   }
@@ -1239,7 +1330,8 @@
         area: (wizData.area || "—") + " м²",
         area_num: areaNum,
         phone: wizData.phone,
-        owner_email: currentUser.email
+        owner_email: currentUser.email,
+        images: wizData.images || []
       };
 
       const { data, error } = await db.from("properties").insert([payload]).select();
@@ -1306,7 +1398,8 @@
         badge: row.deal_type === "sat" ? t("save") : t("rent"),
         fav: favIds.has(String(row.id)),
         mine: currentUser ? (row.owner_email === currentUser.email) : false,
-        ownerEmail: row.owner_email || ""
+        ownerEmail: row.owner_email || "",
+        images: Array.isArray(row.images) ? row.images : []
       }));
       renderHomeCards();
     } catch(err){
@@ -1316,11 +1409,19 @@
   }
 
   function cardHTML(p, showDelete){
+    const hasImg = p.images && p.images.length > 0;
+    const imgHTML = hasImg
+      ? `<img src="${esc(p.images[0])}" alt="" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'font-size:38px\\'>${iconFor(p.type)}</span>'">`
+      : iconFor(p.type);
+    const countBadge = hasImg && p.images.length > 1 ? `<div class="img-count">📷 ${p.images.length}</div>` : "";
+
     return `
       <div class="card">
-        <div class="card-img">${iconFor(p.type)}
+        <div class="card-img" onclick="openGallery('${esc(p.id)}')">
+          ${imgHTML}
           <span class="badge">${esc(p.badge)}</span>
-          <button class="fav" data-id="${esc(p.id)}" onclick="toggleFav(this.dataset.id, this)">${p.fav ? "❤️" : "🤍"}</button>
+          <button class="fav" data-id="${esc(p.id)}" onclick="event.stopPropagation(); toggleFav(this.dataset.id, this)">${p.fav ? "❤️" : "🤍"}</button>
+          ${countBadge}
         </div>
         <div class="card-body">
           <div class="card-price">${formatPrice(p.price, p.deal)}</div>
@@ -1343,6 +1444,41 @@
     if(!properties.length){ box.innerHTML = '<div class="empty-state">' + t("noAds") + '</div>'; return; }
     box.innerHTML = properties.slice(0,4).map(p => cardHTML(p, false)).join("");
   }
+
+  /* ===== ГАЛЕРЕЯ (толық экран) ===== */
+  let galleryImages = [];
+  let galleryIndex = 0;
+
+  function openGallery(propId){
+    const p = properties.find(x => String(x.id) === String(propId));
+    if(!p || !p.images || !p.images.length) return;
+    galleryImages = p.images;
+    galleryIndex = 0;
+    document.getElementById("galleryView").classList.add("open");
+    document.body.style.overflow = "hidden";
+    renderGallery();
+  }
+
+  function closeGallery(){
+    document.getElementById("galleryView").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function renderGallery(){
+    if(!galleryImages.length) return;
+    document.getElementById("galleryImg").src = galleryImages[galleryIndex];
+    document.getElementById("galleryCounter").textContent = (galleryIndex + 1) + " / " + galleryImages.length + " " + t("galleryOf");
+    const thumbs = document.getElementById("galleryThumbs");
+    thumbs.innerHTML = galleryImages.map((url, i) => `
+      <div class="gallery-thumb ${i === galleryIndex ? "active" : ""}" onclick="galleryGo(${i})">
+        <img src="${esc(url)}" alt="">
+      </div>
+    `).join("");
+  }
+
+  function galleryNext(){ if(galleryIndex < galleryImages.length - 1){ galleryIndex++; renderGallery(); } }
+  function galleryPrev(){ if(galleryIndex > 0){ galleryIndex--; renderGallery(); } }
+  function galleryGo(i){ galleryIndex = i; renderGallery(); }
 
   function toggleFav(id, btn){
     const p = properties.find(x => String(x.id) === String(id));
@@ -1371,7 +1507,7 @@
 
   function closeAllViews(){ hideAllViews(); document.body.style.overflow = ""; setActiveNav("navHome"); }
 
-  /* ===== КАТАЛОГ БЕТІ (Купить / Арендовать) ===== */
+  /* ===== КАТАЛОГ ===== */
   function openCatalog(deal){
     hideAllViews();
     currentDeal = deal;
@@ -1380,7 +1516,6 @@
     document.body.style.overflow = "hidden";
     switchCatalogTab(deal);
   }
-
   function closeCatalog(){ document.getElementById("catalogView").classList.remove("open"); document.body.style.overflow=""; setActiveNav("navHome"); }
 
   function switchCatalogTab(deal){
@@ -1400,7 +1535,6 @@
       { key: "Қойма/Зауыт", label: t("wizFactory") }
     ];
 
-    /* Егер жалға беру болса — "Пәтер" басылса, ұзақтық таңдауын ашамыз */
     list.innerHTML = items.map(it => {
       const count = properties.filter(p => p.deal === deal && p.type === it.key).length;
       const clickFn = (deal === "jal" && it.key === "Пәтер") ? `openRentDuration('${it.key}')` : `openResults('${it.key}')`;
@@ -1421,24 +1555,18 @@
     document.getElementById("cntDaily").textContent = 0;
     document.getElementById("cntHourly").textContent = 0;
   }
-
   function closeRentDuration(){
     document.getElementById("rentDurationView").classList.remove("open");
     document.getElementById("catalogView").classList.add("open");
   }
-
   function openRentType(period){
     currentRentPeriod = period;
     document.getElementById("rentDurationView").classList.remove("open");
     openResults(currentType);
   }
-
-  /* «Күндерді таңдау» баннер — тәуліктік жалға */
   function openDailyRent(){
     hideAllViews();
-    currentDeal = "jal";
-    currentType = "Пәтер";
-    currentRentPeriod = "daily";
+    currentDeal = "jal"; currentType = "Пәтер"; currentRentPeriod = "daily";
     document.getElementById("rentDurationView").classList.add("open");
     document.body.style.overflow = "hidden";
     document.getElementById("cntMonthly").textContent = properties.filter(p => p.deal === "jal" && p.type === "Пәтер").length;
@@ -1446,7 +1574,6 @@
     document.getElementById("cntHourly").textContent = 0;
   }
 
-  /* ===== САТУ / ЖАЛҒА (ескі) ===== */
   function openDeal(deal){
     const list = document.getElementById("dealList");
     const title = document.getElementById("dealTitle");
@@ -1467,10 +1594,7 @@
     document.body.style.overflow = "hidden";
     renderResults();
   }
-  function closeResults(){
-    document.getElementById("resultsView").classList.remove("open");
-    document.body.style.overflow="";
-  }
+  function closeResults(){ document.getElementById("resultsView").classList.remove("open"); document.body.style.overflow=""; }
 
   function getFiltered(){
     return properties.filter(p => {
@@ -1565,15 +1689,7 @@
     const box = document.getElementById("newsList");
     box.innerHTML = NEWS_DATA.map(n => {
       const title = currentLang === "ru" ? n.titleRu : currentLang === "en" ? n.titleEn : n.title;
-      return `
-        <div class="news-item" onclick="openArticle(${n.id})">
-          <div class="news-icon">${n.icon}</div>
-          <div class="news-text">
-            <div class="news-title">${title}</div>
-            <div class="news-date">${n.date}</div>
-          </div>
-        </div>
-      `;
+      return `<div class="news-item" onclick="openArticle(${n.id})"><div class="news-icon">${n.icon}</div><div class="news-text"><div class="news-title">${title}</div><div class="news-date">${n.date}</div></div></div>`;
     }).join("");
   }
   function openArticle(id){
@@ -1581,12 +1697,7 @@
     if(!n) return;
     const title = currentLang === "ru" ? n.titleRu : currentLang === "en" ? n.titleEn : n.title;
     document.getElementById("articleTitle").textContent = title;
-    document.getElementById("articleContent").innerHTML = `
-      <div class="article-icon">${n.icon}</div>
-      <h1>${title}</h1>
-      <p style="color:#8496b0;font-size:12.5px;">${n.date}</p>
-      ${n.content.split("\n\n").map(p => `<p>${p}</p>`).join("")}
-    `;
+    document.getElementById("articleContent").innerHTML = `<div class="article-icon">${n.icon}</div><h1>${title}</h1><p style="color:#8496b0;font-size:12.5px;">${n.date}</p>${n.content.split("\n\n").map(p => `<p>${p}</p>`).join("")}`;
     document.getElementById("newsView").classList.remove("open");
     document.getElementById("articleView").classList.add("open");
     document.getElementById("articleView").dataset.from = "news";
@@ -1603,15 +1714,7 @@
     const box = document.getElementById("guideList");
     box.innerHTML = GUIDE_DATA.map(g => {
       const title = currentLang === "ru" ? g.titleRu : currentLang === "en" ? g.titleEn : g.title;
-      return `
-        <div class="news-item" onclick="openGuideItem(${g.id})">
-          <div class="news-icon">${g.icon}</div>
-          <div class="news-text">
-            <div class="news-title">${title}</div>
-            <div class="news-date">${t("quickGuide")}</div>
-          </div>
-        </div>
-      `;
+      return `<div class="news-item" onclick="openGuideItem(${g.id})"><div class="news-icon">${g.icon}</div><div class="news-text"><div class="news-title">${title}</div><div class="news-date">${t("quickGuide")}</div></div></div>`;
     }).join("");
   }
   function openGuideItem(id){
@@ -1619,11 +1722,7 @@
     if(!g) return;
     const title = currentLang === "ru" ? g.titleRu : currentLang === "en" ? g.titleEn : g.title;
     document.getElementById("articleTitle").textContent = title;
-    document.getElementById("articleContent").innerHTML = `
-      <div class="article-icon">${g.icon}</div>
-      <h1>${title}</h1>
-      ${g.content.split("\n").map(line => `<p>${line}</p>`).join("")}
-    `;
+    document.getElementById("articleContent").innerHTML = `<div class="article-icon">${g.icon}</div><h1>${title}</h1>${g.content.split("\n").map(line => `<p>${line}</p>`).join("")}`;
     document.getElementById("guideView").classList.remove("open");
     document.getElementById("articleView").classList.add("open");
     document.getElementById("articleView").dataset.from = "guide";
@@ -1648,15 +1747,10 @@
     const cityPrices = { "Алматы": 650000, "Астана": 580000, "Шымкент": 380000, "Қарағанды": 350000, "Ақтөбе": 330000, "Тараз": 300000 };
     let basePrice = cityPrices[city] || 350000;
     let pricePerM2 = basePrice * condition;
-    if(floor === 1) pricePerM2 *= 0.95;
-    else if(floor >= 10) pricePerM2 *= 0.97;
+    if(floor === 1) pricePerM2 *= 0.95; else if(floor >= 10) pricePerM2 *= 0.97;
     const age = 2026 - year;
-    if(age <= 5) pricePerM2 *= 1.08;
-    else if(age <= 15) pricePerM2 *= 1.0;
-    else if(age <= 30) pricePerM2 *= 0.92;
-    else pricePerM2 *= 0.85;
-    if(rooms === 1) pricePerM2 *= 1.02;
-    else if(rooms >= 4) pricePerM2 *= 0.98;
+    if(age <= 5) pricePerM2 *= 1.08; else if(age <= 15) pricePerM2 *= 1.0; else if(age <= 30) pricePerM2 *= 0.92; else pricePerM2 *= 0.85;
+    if(rooms === 1) pricePerM2 *= 1.02; else if(rooms >= 4) pricePerM2 *= 0.98;
     const total = Math.round(area * pricePerM2 / 100000) * 100000;
     const min = Math.round(total * 0.92 / 100000) * 100000;
     const max = Math.round(total * 1.08 / 100000) * 100000;
@@ -1677,14 +1771,8 @@
     const box = document.getElementById("agentsList");
     box.innerHTML = AGENTS_DATA.map(a => `
       <div class="agent-card">
-        <div class="agent-top">
-          <div class="agent-avatar">${a.name.charAt(0)}</div>
-          <div><div class="agent-name">${a.name}</div><div class="agent-city">📍 ${a.city}</div></div>
-        </div>
-        <div class="agent-info">
-          <div class="agent-stat"><b>${a.exp}</b><span>${t("exp")}</span></div>
-          <div class="agent-stat"><b>${a.deals}</b><span>${t("dealsStat")}</span></div>
-        </div>
+        <div class="agent-top"><div class="agent-avatar">${a.name.charAt(0)}</div><div><div class="agent-name">${a.name}</div><div class="agent-city">📍 ${a.city}</div></div></div>
+        <div class="agent-info"><div class="agent-stat"><b>${a.exp}</b><span>${t("exp")}</span></div><div class="agent-stat"><b>${a.deals}</b><span>${t("dealsStat")}</span></div></div>
         <button class="agent-phone" onclick="alert('📞 ${a.phone}')">${t("callAgent")}</button>
       </div>
     `).join("");
@@ -1695,15 +1783,11 @@
     if(!currentUser || !chats.length){ badge.style.display = "none"; return; }
     const myChats = chats.filter(c => c.userEmail === currentUser.email);
     const unread = myChats.reduce((sum, c) => sum + (c.unread || 0), 0);
-    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; }
-    else badge.style.display = "none";
+    if(unread > 0){ badge.style.display = "block"; badge.textContent = unread; } else badge.style.display = "none";
   }
 
   function openMessages(){
-    if(!currentUser){
-      if(confirm(t("confirmLoginMsg"))){ openModal("authModal"); switchAuth("login"); }
-      return;
-    }
+    if(!currentUser){ if(confirm(t("confirmLoginMsg"))){ openModal("authModal"); switchAuth("login"); } return; }
     hideAllViews();
     document.getElementById("messagesView").classList.add("open");
     document.body.style.overflow = "hidden";
@@ -1718,24 +1802,12 @@
     if(!myChats.length){ box.innerHTML = '<div class="empty-state">' + t("noMsgs") + '</div>'; return; }
     box.innerHTML = myChats.map(c => {
       const last = c.messages[c.messages.length-1];
-      return `
-        <div class="chat-item" onclick="openChat('${c.id}')">
-          <div class="chat-avatar">${esc(c.propTitle.charAt(0))}</div>
-          <div class="chat-info">
-            <div class="chat-name">${esc(c.propTitle)}</div>
-            <div class="chat-preview">${last ? esc(last.text) : "—"}</div>
-          </div>
-          <div class="chat-time">${last ? formatTime(last.time) : ""}</div>
-        </div>
-      `;
+      return `<div class="chat-item" onclick="openChat('${c.id}')"><div class="chat-avatar">${esc(c.propTitle.charAt(0))}</div><div class="chat-info"><div class="chat-name">${esc(c.propTitle)}</div><div class="chat-preview">${last ? esc(last.text) : "—"}</div></div><div class="chat-time">${last ? formatTime(last.time) : ""}</div></div>`;
     }).join("");
   }
 
   function startChat(propId){
-    if(!currentUser){
-      if(confirm(t("confirmLoginChat"))){ openModal("authModal"); switchAuth("login"); }
-      return;
-    }
+    if(!currentUser){ if(confirm(t("confirmLoginChat"))){ openModal("authModal"); switchAuth("login"); } return; }
     const p = properties.find(x => String(x.id) === String(propId));
     if(!p) return;
     if(p.ownerEmail === currentUser.email){ alert(t("ownAd")); return; }
@@ -1758,7 +1830,6 @@
     chat.unread = 0;
     saveChats(); updateMsgBadge(); renderChatMessages();
   }
-
   function closeChat(){
     document.getElementById("chatView").classList.remove("open");
     document.getElementById("messagesView").classList.add("open");
@@ -1769,12 +1840,7 @@
     const chat = chats.find(c => c.id === activeChatId);
     const box = document.getElementById("chatMessages");
     if(!chat || !chat.messages.length){ box.innerHTML = '<div class="empty-state">' + t("chatGreeting") + '</div>'; return; }
-    box.innerHTML = chat.messages.map(m => `
-      <div class="msg-bubble ${m.me ? "msg-me" : "msg-other"}">
-        ${esc(m.text)}
-        <span class="msg-time">${formatTime(m.time)}</span>
-      </div>
-    `).join("");
+    box.innerHTML = chat.messages.map(m => `<div class="msg-bubble ${m.me ? "msg-me" : "msg-other"}">${esc(m.text)}<span class="msg-time">${formatTime(m.time)}</span></div>`).join("");
     box.scrollTop = box.scrollHeight;
   }
 
@@ -1788,11 +1854,9 @@
     chat.messages.push({text, time: Date.now(), me: true});
     chat.updatedAt = Date.now();
     saveChats(); input.value = ""; renderChatMessages();
-
     setTimeout(() => {
       chat.messages.push({ text: t("autoReply"), time: Date.now(), me: false });
-      chat.updatedAt = Date.now();
-      saveChats();
+      chat.updatedAt = Date.now(); saveChats();
       if(activeChatId === chat.id) renderChatMessages();
     }, 1200);
   }
@@ -1843,14 +1907,7 @@
   function renderCabinet(){
     const box = document.getElementById("cabinetContent");
     if(!currentUser){
-      box.innerHTML = `
-        <div class="profile-box">
-          <div style="font-size:44px;">👤</div>
-          <div class="profile-name">${t("notLoggedIn")}</div>
-          <div class="profile-info">${t("loginToPost")}</div>
-        </div>
-        <button class="submit-btn" onclick="openAuth()">${t("loginOrRegister")}</button>
-      `;
+      box.innerHTML = `<div class="profile-box"><div style="font-size:44px;">👤</div><div class="profile-name">${t("notLoggedIn")}</div><div class="profile-info">${t("loginToPost")}</div></div><button class="submit-btn" onclick="openAuth()">${t("loginOrRegister")}</button>`;
       return;
     }
     const myList = properties.filter(p => p.mine);
