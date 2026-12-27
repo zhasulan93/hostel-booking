@@ -21,24 +21,6 @@
 
   .main{padding:14px 16px;max-width:960px;margin:0 auto;}
 
-  .search-box{background:#fff;border-radius:16px;padding:14px;margin-bottom:16px;box-shadow:0 4px 16px rgba(22,33,62,.08);}
-  .search-input-wrap{position:relative;margin-bottom:10px;}
-  .search-input-wrap input{width:100%;padding:14px 14px 14px 44px;border:1.5px solid #e3e8f0;border-radius:12px;font-size:14px;font-family:inherit;background:#f9fafc;color:#16213e;}
-  .search-input-wrap input:focus{outline:none;border-color:#f39c12;background:#fff;}
-  .search-input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:#8496b0;}
-  .search-row{display:flex;gap:8px;margin-bottom:10px;}
-  .search-row .search-select{flex:1;padding:12px 12px;border:1.5px solid #e3e8f0;border-radius:10px;font-size:13px;font-family:inherit;background:#fff;color:#16213e;}
-  .search-row .search-select:focus{outline:none;border-color:#f39c12;}
-  .search-chips{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
-  .search-chip{padding:7px 12px;border-radius:8px;border:1.5px solid #e3e8f0;background:#fff;font-size:12px;font-weight:600;color:#5a6b85;cursor:pointer;transition:all .2s;}
-  .search-chip.active{background:#dbeafe;border-color:#2c7be5;color:#1e40af;}
-  .search-btn{width:100%;padding:14px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(243,156,18,.35);}
-  .search-btn:active{transform:scale(.98);}
-  .search-price-row{display:flex;gap:8px;margin-bottom:10px;align-items:center;}
-  .search-price-row input{flex:1;padding:10px 12px;border:1.5px solid #e3e8f0;border-radius:10px;font-size:13px;font-family:inherit;background:#fff;}
-  .search-price-row input:focus{outline:none;border-color:#f39c12;}
-  .search-price-row .dash{color:#8496b0;font-weight:700;}
-
   .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
   .cat-card{background:#fff;border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 14px rgba(22,33,62,.06);cursor:pointer;transition:transform .2s;min-height:88px;}
   .cat-card:active{transform:scale(.97);}
@@ -377,48 +359,6 @@
 </header>
 
 <main class="main">
-  <!-- ІЗДЕУ ЖОЛАҒЫ -->
-  <div class="search-box">
-    <div class="search-input-wrap">
-      <span class="search-input-icon">🔍</span>
-      <input type="text" id="searchQuery" data-i18n-placeholder="searchPlaceholder" placeholder="Қала, аудан, көше немесе сипаттама..." onkeydown="if(event.key==='Enter') doSearch()">
-    </div>
-    <div class="search-chips" id="searchDealChips">
-      <div class="search-chip active" data-deal="sat" onclick="selectSearchDeal('sat')">🔑 <span data-i18n="searchBuy">Сату</span></div>
-      <div class="search-chip" data-deal="jal" onclick="selectSearchDeal('jal')">🛋️ <span data-i18n="searchRent">Жалға беру</span></div>
-    </div>
-    <div class="search-row">
-      <select class="search-select" id="searchType">
-        <option value="" data-i18n="searchAllTypes">Барлық түрлері</option>
-        <option value="Пәтер" data-i18n="typeApt">Пәтер</option>
-        <option value="Үй" data-i18n="typeHouse">Үй</option>
-        <option value="Гараж" data-i18n="wizGarage">Гараж</option>
-        <option value="Жер учаскесі" data-i18n="typeLand">Жер учаскесі</option>
-        <option value="Коммерциялық ғимарат" data-i18n="typeComm">Коммерциялық ғимарат</option>
-      </select>
-      <select class="search-select" id="searchCity">
-        <option value="" data-i18n="searchAllCities">Барлық қалалар</option>
-        <option>Алматы</option><option>Астана</option><option>Шымкент</option>
-        <option>Қарағанды</option><option>Ақтөбе</option><option>Тараз</option>
-        <option>Павлодар</option><option>Өскемен</option><option>Семей</option>
-        <option>Атырау</option><option>Қызылорда</option><option>Ақтау</option><option>Костанай</option>
-      </select>
-    </div>
-    <div class="search-price-row">
-      <input type="number" id="searchMin" data-i18n-placeholder="searchMinPh" placeholder="Бағадан" onkeydown="if(event.key==='Enter') doSearch()">
-      <span class="dash">—</span>
-      <input type="number" id="searchMax" data-i18n-placeholder="searchMaxPh" placeholder="Бағаға дейін" onkeydown="if(event.key==='Enter') doSearch()">
-    </div>
-    <div class="search-chips" id="searchRoomsChips">
-      <div class="search-chip active" data-rooms="" data-i18n="all">Барлығы</div>
-      <div class="search-chip" data-rooms="1">1</div>
-      <div class="search-chip" data-rooms="2">2</div>
-      <div class="search-chip" data-rooms="3">3</div>
-      <div class="search-chip" data-rooms="4">4+</div>
-    </div>
-    <button class="search-btn" onclick="doSearch()">🔍 <span data-i18n="searchBtn">Іздеу</span></button>
-  </div>
-
   <div class="cat-grid">
     <div class="cat-card" onclick="openCatalog('sat')"><div class="cat-text" data-i18n="catSale">Сату</div><div class="cat-icon">🔑</div></div>
     <div class="cat-card tall" onclick="openDeal('new')"><div class="cat-text" data-i18n="catNew">Жаңа ғимараттар</div><div class="cat-icon">🏗️</div></div>
@@ -767,12 +707,7 @@
       detailNearby: "Жақын жерде", detailKindergartens: "Балабақшалар",
       detailShops: "Дүкендер", detailStops: "Аялдамалар", detailMin: "мин",
       detailSimilar: "Ұқсас хабарландырулар", detailSeller: "Сатушы",
-      detailShowPhone: "Телефонды көрсету", detailCall: "Позвонить", detailChat: "Жазу",
-      searchPlaceholder: "Қала, аудан, көше немесе сипаттама...",
-      searchBuy: "Сату", searchRent: "Жалға беру",
-      searchAllTypes: "Барлық түрлері", searchAllCities: "Барлық қалалар",
-      searchMinPh: "Бағадан", searchMaxPh: "Бағаға дейін",
-      searchBtn: "Іздеу", searchResults: "Іздеу нәтижелері"
+      detailShowPhone: "Телефонды көрсету", detailCall: "Позвонить", detailChat: "Жазу"
     },
     ru: {
       addAd: "+ Объявление", catSale: "Продажа", catNew: "Новостройки", catRent: "Аренда",
@@ -882,12 +817,7 @@
       detailNearby: "Расположение", detailKindergartens: "Детские сады",
       detailShops: "Магазины", detailStops: "Остановки", detailMin: "мин",
       detailSimilar: "Похожие объявления", detailSeller: "Продавец",
-      detailShowPhone: "Показать телефон", detailCall: "Позвонить", detailChat: "Написать",
-      searchPlaceholder: "Город, район, улица или описание...",
-      searchBuy: "Продажа", searchRent: "Аренда",
-      searchAllTypes: "Все типы", searchAllCities: "Все города",
-      searchMinPh: "Цена от", searchMaxPh: "Цена до",
-      searchBtn: "Найти", searchResults: "Результаты поиска"
+      detailShowPhone: "Показать телефон", detailCall: "Позвонить", detailChat: "Написать"
     },
     en: {
       addAd: "+ Post Ad", catSale: "For Sale", catNew: "New Buildings", catRent: "For Rent",
@@ -997,12 +927,7 @@
       detailNearby: "Location", detailKindergartens: "Kindergartens",
       detailShops: "Shops", detailStops: "Stops", detailMin: "min",
       detailSimilar: "Similar listings", detailSeller: "Seller",
-      detailShowPhone: "Show phone", detailCall: "Call", detailChat: "Chat",
-      searchPlaceholder: "City, district, street or description...",
-      searchBuy: "Sale", searchRent: "Rent",
-      searchAllTypes: "All types", searchAllCities: "All cities",
-      searchMinPh: "Price from", searchMaxPh: "Price to",
-      searchBtn: "Search", searchResults: "Search results"
+      detailShowPhone: "Show phone", detailCall: "Call", detailChat: "Chat"
     }
   };
 
@@ -1125,7 +1050,6 @@
   const WIZ_TOTAL = 9;
   let wizData = {};
   let wizSearchTerm = "";
-  let searchDeal = "sat";
 
   function resetWizData(){
     wizData = {
@@ -1150,7 +1074,6 @@
     wizOpen = false;
     document.getElementById("wizard").classList.remove("open");
     document.body.style.overflow = "";
-    if(wizMap){ try{ wizMap.remove(); }catch(e){} wizMap = null; wizMarker = null; }
     if(locCheckMap){ try{ locCheckMap.remove(); }catch(e){} locCheckMap = null; locCheckMarker = null; }
   }
 
@@ -1196,11 +1119,8 @@
     const wizFooter = document.getElementById("wizFooter");
     nextBtn.textContent = wizStep === WIZ_TOTAL - 1 ? t("wizPublish") : t("wizNext");
 
-    if(wizStep === 6){
-      wizFooter.style.display = "none";
-    } else {
-      wizFooter.style.display = "block";
-    }
+    if(wizStep === 6){ wizFooter.style.display = "none"; }
+    else { wizFooter.style.display = "block"; }
 
     if(wizStep === 0){
       body.innerHTML = `
@@ -1421,10 +1341,6 @@
     }
   }
 
-  /* ===== WIZARD КАРТАСЫ (ескі, енді қолданылмайды, бірақ сақталады) ===== */
-  let wizMap = null;
-  let wizMarker = null;
-
   /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ ===== */
   let locCheckMap = null;
   let locCheckMarker = null;
@@ -1444,7 +1360,6 @@
   async function initLocCheckMap(){
     const mapEl = document.getElementById("locCheckMap");
     if(!mapEl) return;
-
     if(locCheckMap){ try{ locCheckMap.remove(); }catch(e){} locCheckMap = null; locCheckMarker = null; }
 
     const cityCoords = CITY_COORDS[wizData.city] || [48.0, 67.0];
@@ -1456,31 +1371,24 @@
     locCheckMarker = L.marker(targetCoords, { draggable: true }).addTo(locCheckMap);
     locCheckMarker.on("dragend", (e) => {
       const pos = e.target.getLatLng();
-      wizData.lat = pos.lat;
-      wizData.lng = pos.lng;
+      wizData.lat = pos.lat; wizData.lng = pos.lng;
       updateLocCheckInfo();
     });
-
     locCheckMap.on("click", (e) => {
       locCheckMarker.setLatLng(e.latlng);
-      wizData.lat = e.latlng.lat;
-      wizData.lng = e.latlng.lng;
+      wizData.lat = e.latlng.lat; wizData.lng = e.latlng.lng;
       updateLocCheckInfo();
     });
-
     setTimeout(() => { try{ locCheckMap.invalidateSize(); }catch(e){} }, 250);
 
     if(!wizData.lat || !wizData.lng){
       const fullAddr = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
       const loadingEl = document.getElementById("locLoading");
       if(loadingEl) loadingEl.style.display = "block";
-
       const coords = await geocodeAddress(fullAddr);
       if(loadingEl) loadingEl.style.display = "none";
-
       if(coords){
-        wizData.lat = coords.lat;
-        wizData.lng = coords.lng;
+        wizData.lat = coords.lat; wizData.lng = coords.lng;
         locCheckMap.setView([coords.lat, coords.lng], 16);
         locCheckMarker.setLatLng([coords.lat, coords.lng]);
       }
@@ -1488,7 +1396,6 @@
       const loadingEl = document.getElementById("locLoading");
       if(loadingEl) loadingEl.style.display = "none";
     }
-
     updateLocCheckInfo();
   }
 
@@ -1506,21 +1413,16 @@
     if(!navigator.geolocation){ alert("GPS қолжетімсіз"); return; }
     const loadingEl = document.getElementById("locLoading");
     if(loadingEl){ loadingEl.style.display = "block"; loadingEl.textContent = "📍 " + t("wizLoadingMap"); }
-
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         if(loadingEl) loadingEl.style.display = "none";
         const { latitude, longitude } = pos.coords;
-        wizData.lat = latitude;
-        wizData.lng = longitude;
+        wizData.lat = latitude; wizData.lng = longitude;
         if(locCheckMap) locCheckMap.setView([latitude, longitude], 16);
         if(locCheckMarker) locCheckMarker.setLatLng([latitude, longitude]);
         updateLocCheckInfo();
       },
-      (err) => {
-        if(loadingEl) loadingEl.style.display = "none";
-        alert("GPS қатесі: " + err.message);
-      },
+      (err) => { if(loadingEl) loadingEl.style.display = "none"; alert("GPS қатесі: " + err.message); },
       { enableHighAccuracy: true, timeout: 10000 }
     );
   }
@@ -1535,6 +1437,7 @@
       const title = titleParts.join(" ");
       const fullAddress = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
 
+      /* Негізгі payload — тек бар бағандар */
       const payload = {
         title: title, description: wizData.desc || "",
         property_type: wizData.type || "Пәтер",
@@ -1545,11 +1448,16 @@
         area: (wizData.area || "—") + " м²", area_num: areaNum,
         phone: wizData.phone, owner_email: currentUser.email,
         images: wizData.images || [],
-        floor: parseInt(wizData.floor) || null,
-        floors: parseInt(wizData.floors) || null,
-        year_built: parseInt(wizData.year) || null,
         lat: wizData.lat || null, lng: wizData.lng || null
       };
+
+      /* Қосымша бағандар — тек бар болса қосамыз */
+      const { error: colErr } = await db.from("properties").select("floor").limit(1);
+      if(!colErr){
+        payload.floor = parseInt(wizData.floor) || null;
+        payload.floors = parseInt(wizData.floors) || null;
+        payload.year_built = parseInt(wizData.year) || null;
+      }
 
       const { data, error } = await db.from("properties").insert([payload]).select();
       if(error) throw error;
@@ -1561,47 +1469,6 @@
       console.error(err);
       alert("Қате: " + (err.message || "Белгісіз қате"));
     }
-  }
-
-  /* ===== ІЗДЕУ ЖОЛАҒЫ ===== */
-  function selectSearchDeal(deal){
-    searchDeal = deal;
-    document.querySelectorAll("#searchDealChips .search-chip").forEach(c => {
-      c.classList.toggle("active", c.dataset.deal === deal);
-    });
-  }
-
-  document.querySelectorAll("#searchRoomsChips .search-chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll("#searchRoomsChips .search-chip").forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
-    });
-  });
-
-  function doSearch(){
-    const q = (document.getElementById("searchQuery").value || "").trim().toLowerCase();
-    const type = document.getElementById("searchType").value;
-    const city = document.getElementById("searchCity").value;
-    const min = parseInt(document.getElementById("searchMin").value) || 0;
-    const maxVal = parseInt(document.getElementById("searchMax").value);
-    const max = maxVal ? maxVal : Infinity;
-    const roomsChip = document.querySelector("#searchRoomsChips .search-chip.active");
-    const rooms = roomsChip ? roomsChip.dataset.rooms : "";
-
-    currentDeal = searchDeal;
-    currentType = type;
-    filter.city = city;
-    filter.min = min;
-    filter.max = max;
-    filter.rooms = rooms;
-    filter.areaMin = 0;
-    filter.query = q;
-
-    hideAllViews();
-    document.getElementById("resultsTitle").textContent = type || t("searchResults");
-    document.getElementById("resultsView").classList.add("open");
-    document.body.style.overflow = "hidden";
-    renderResults();
   }
 
   /* ===== НЕГІЗГІ ЛОГИКА ===== */
@@ -1619,7 +1486,7 @@
   let currentDeal = "sat";
   let currentType = "";
   let currentRentPeriod = "monthly";
-  let filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0, query:""};
+  let filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
   let detailPropertyId = null;
 
   function saveUsers(){ try{ localStorage.setItem("qamqor_users", JSON.stringify(users)); }catch(e){} }
@@ -2074,11 +1941,6 @@
       if(filter.min && p.price < filter.min) return false;
       if(filter.max !== Infinity && p.price > filter.max) return false;
       if(filter.areaMin && (p.areaNum || 0) < filter.areaMin) return false;
-      if(filter.query){
-        const q = filter.query;
-        const haystack = [p.title, p.city, p.address, p.desc, p.type].filter(Boolean).join(" ").toLowerCase();
-        if(!haystack.includes(q)) return false;
-      }
       return true;
     });
   }
@@ -2122,7 +1984,7 @@
     closeModal("filterModal"); renderResults();
   }
   function resetFilter(){
-    filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0, query:""};
+    filter = {city:"", rooms:"", min:0, max:Infinity, areaMin:0};
     document.getElementById("fCity").value = "";
     document.getElementById("fMin").value = "";
     document.getElementById("fMax").value = "";
