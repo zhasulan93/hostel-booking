@@ -225,7 +225,7 @@
   .wiz-loc-badge{display:flex;align-items:center;gap:6px;color:#e67e22;font-weight:600;margin-top:8px;}
 
   /* ОРНАЛАСУДЫ ТЕКСЕРУ ҚАДАМЫ */
-  .loc-check-map{position:relative;border-radius:16px;overflow:hidden;height:340px;border:1.5px solid #e3e8f0;margin-bottom:12px;background:#e8eef5;touch-action:none;}
+  .loc-check-map{position:relative;border-radius:16px;overflow:hidden;height:340px;border:1.5px solid #e3e8f0;margin-bottom:12px;background:#e8eef5;touch-action:none;z-index:0;}
   .loc-check-map .leaflet-container{height:100%;width:100%;}
   .loc-back-btn{position:absolute;top:12px;left:12px;z-index:500;width:42px;height:42px;border-radius:50%;background:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#16213e;}
   .loc-gps-btn{position:absolute;top:12px;right:12px;z-index:500;width:42px;height:42px;border-radius:50%;background:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:#2c7be5;}
@@ -309,7 +309,7 @@
   .about-row{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:14px;color:#16213e;}
   .about-row .ico{font-size:20px;width:28px;text-align:center;}
 
-  .detail-map{height:200px;border-radius:12px;overflow:hidden;border:1.5px solid #e3e8f0;margin-bottom:10px;touch-action:none;}
+  .detail-map{height:200px;border-radius:12px;overflow:hidden;border:1.5px solid #e3e8f0;margin-bottom:10px;position:relative;z-index:0;touch-action:none;}
   .nearby-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;}
   .nearby-tab{padding:8px 14px;border-radius:10px;border:1.5px solid #e3e8f0;background:#fff;font-size:12.5px;font-weight:600;color:#5a6b85;white-space:nowrap;cursor:pointer;}
   .nearby-tab.active{background:#dbeafe;border-color:#2c7be5;color:#1e40af;}
@@ -1341,19 +1341,48 @@
     }
   }
 
-  /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ (маркер сүйреу + мекенжай) ===== */
+  /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ (маркер сүйреу + мекенжай + геокодтау) ===== */
   let locCheckMap = null;
   let locCheckMarker = null;
 
-  async function geocodeAddress(fullAddress){
-    try {
-      const url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(fullAddress);
-      const res = await fetch(url, { headers: { "Accept-Language": currentLang === "kk" ? "kk,ru" : currentLang } });
-      const data = await res.json();
-      if(data && data.length){
-        return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
-      }
-    } catch(err){ console.error("Geocode error:", err); }
+  function cleanAddr(s){
+    return (s || "")
+      .replace(/мкр\.?\s*/gi, "микрорайон ")
+      .replace(/р-ны|р-н/gi, "район")
+      .trim();
+  }
+
+  async function findCoords(d){
+    const street = cleanAddr(d.street);
+    const micro = cleanAddr(d.micro);
+    const district = cleanAddr(d.district);
+    const tries = [];
+    if(street && d.house) tries.push([`${street} ${d.house}, ${d.city}`, 18]);
+    if(street) tries.push([`${street}, ${d.city}`, 16]);
+    if(micro) tries.push([`${micro}, ${d.city}`, 15], [`${micro.replace("микрорайон ", "")}, ${d.city}`, 15]);
+    if(district) tries.push([`${district}, ${d.city}`, 13]);
+    tries.push([d.city, 12]);
+
+    const done = new Set();
+    for(const [q, zoom] of tries){
+      if(done.has(q)) continue;
+      if(done.size) await new Promise(r => setTimeout(r, 1100));
+      done.add(q);
+      try {
+        const res = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&countrycodes=kz&q=" + encodeURIComponent(q), {
+          headers: { "Accept-Language": currentLang === "kk" ? "kk,ru" : currentLang }
+        });
+        const data = await res.json();
+        if(data && data.length){
+          return {
+            lat: parseFloat(data[0].lat),
+            lng: parseFloat(data[0].lon),
+            zoom,
+            exact: !!(data[0].address && data[0].address.house_number)
+          };
+        }
+      } catch(err){ console.error("Geocode error:", err); }
+    }
     return null;
   }
 
@@ -1362,54 +1391,48 @@
     if(!mapEl) return;
     if(locCheckMap){ try{ locCheckMap.remove(); }catch(e){} locCheckMap = null; locCheckMarker = null; }
 
+    const key = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].join("|");
+    if(wizData.geoKey !== key){ wizData.lat = null; wizData.lng = null; wizData.geoKey = key; }
+
     const cityCoords = CITY_COORDS[wizData.city] || [48.0, 67.0];
-    let targetCoords = (wizData.lat && wizData.lng) ? [wizData.lat, wizData.lng] : cityCoords;
+    const startCoords = (wizData.lat && wizData.lng) ? [wizData.lat, wizData.lng] : cityCoords;
 
-    locCheckMap = L.map("locCheckMap", {
-      zoomControl: true,
-      attributionControl: false,
-      tap: false
-    }).setView(targetCoords, 15);
-
+    locCheckMap = L.map("locCheckMap", { attributionControl: false, tap: false }).setView(startCoords, 15);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(locCheckMap);
 
-    locCheckMarker = L.marker(targetCoords, {
-      draggable: true,
-      autoPan: true
-    }).addTo(locCheckMap);
+    locCheckMarker = L.marker(startCoords, { draggable: true, autoPan: true }).addTo(locCheckMap);
 
-    locCheckMarker.on("dragend", (e) => {
-      const pos = e.target.getLatLng();
-      wizData.lat = pos.lat;
-      wizData.lng = pos.lng;
+    const move = (ll) => {
+      wizData.lat = ll.lat;
+      wizData.lng = ll.lng;
+      locCheckMarker.setLatLng(ll);
       updateLocCheckInfo();
-    });
+    };
 
-    locCheckMap.on("click", (e) => {
-      locCheckMarker.setLatLng(e.latlng);
-      wizData.lat = e.latlng.lat;
-      wizData.lng = e.latlng.lng;
-      updateLocCheckInfo();
-    });
+    locCheckMarker.on("dragend", () => move(locCheckMarker.getLatLng()));
+    locCheckMap.on("click", (e) => move(e.latlng));
 
-    setTimeout(() => { try{ locCheckMap.invalidateSize(); }catch(e){} }, 300);
+    setTimeout(() => { if(locCheckMap) locCheckMap.invalidateSize(); }, 300);
 
+    const loadingEl = document.getElementById("locLoading");
     if(!wizData.lat || !wizData.lng){
-      const fullAddr = [wizData.city, wizData.district, wizData.micro, wizData.street, wizData.house].filter(Boolean).join(", ");
-      const loadingEl = document.getElementById("locLoading");
       if(loadingEl) loadingEl.style.display = "block";
-      const coords = await geocodeAddress(fullAddr);
+      const found = await findCoords(wizData);
       if(loadingEl) loadingEl.style.display = "none";
-      if(coords){
-        wizData.lat = coords.lat;
-        wizData.lng = coords.lng;
-        locCheckMap.setView([coords.lat, coords.lng], 16);
-        locCheckMarker.setLatLng([coords.lat, coords.lng]);
+      if(found){
+        wizData.lat = found.lat;
+        wizData.lng = found.lng;
+        locCheckMap.setView([found.lat, found.lng], found.zoom);
+        locCheckMarker.setLatLng([found.lat, found.lng]);
+        if(!found.exact){
+          const hint = document.querySelector(".loc-hint");
+          if(hint) hint.textContent = "⚠️ Шамамен табылды. Маркерді дәл үйге жылжытыңыз.";
+        }
       }
     } else {
-      const loadingEl = document.getElementById("locLoading");
       if(loadingEl) loadingEl.style.display = "none";
     }
+
     updateLocCheckInfo();
   }
 
@@ -1418,9 +1441,10 @@
     const cityEl = document.getElementById("locCityLine");
     if(!addrEl || !cityEl) return;
     const streetPart = wizData.street + (wizData.house ? ", д. " + wizData.house : "");
-    addrEl.textContent = streetPart || "—";
     const cityPart = cityLabel(wizData.city) + (wizData.district ? ", " + wizData.district : "");
+    addrEl.textContent = streetPart || "—";
     cityEl.textContent = cityPart;
+    if(locCheckMarker) locCheckMarker.bindPopup(esc(cityPart + ", " + streetPart), { autoPan: false }).openPopup();
   }
 
   function locLocateMe(){
