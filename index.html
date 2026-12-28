@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="ms0SDLDTAaDxwcAGJ4F9x39kuPvr2AV9kPZOKKwexak" />
 <title>Qamqor Home — Қазақстандағы жылжымайтын мүлік</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -598,6 +599,7 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const BUCKET = "property-images";
 
+  /* ===== I18N ===== */
   const I18N = {
     kk: {
       addAd: "+ Жарнама", catSale: "Сату", catNew: "Жаңа ғимараттар", catRent: "Жалға беру",
@@ -1341,7 +1343,7 @@
     }
   }
 
-  /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ (маркер сүйреу + мекенжай + геокодтау) ===== */
+  /* ===== ОРНАЛАСУДЫ ТЕКСЕРУ ===== */
   let locCheckMap = null;
   let locCheckMarker = null;
 
